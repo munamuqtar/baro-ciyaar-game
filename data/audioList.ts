@@ -1,11 +1,13 @@
+import { colors } from './colors';
 import { letters } from './letters';
+import { numbers } from './numbers';
 import { phrases, quizPrompt } from './phrases';
 import { syllables } from './syllables';
 import type { AudioKey } from './types';
 
 export type ExpectedAudio = { group: string; key: AudioKey; say: string };
 
-// Every recording the Xarfaha game expects. Used by scripts/audio.mjs to
+// Every recording the app expects. Used by scripts/audio.mjs to
 // write docs/AUDIO_LIST.md — keep it free of React Native imports.
 export function expectedAudio(): ExpectedAudio[] {
   return [
@@ -18,8 +20,10 @@ export function expectedAudio(): ExpectedAudio[] {
     ...Object.values(phrases).map((p) => ({ group: 'Weedho (phrases)', key: p.audio, say: p.text })),
     ...letters.map((l) => {
       const p = quizPrompt(l);
-      return { group: 'Ciyaar (quiz prompts)', key: p.audio, say: p.text };
+      return { group: 'Xarfaha Ciyaar (quiz prompts)', key: p.audio, say: p.text };
     }),
     ...syllables.map((s) => ({ group: 'Isku dar (syllables)', key: s.audio, say: s.text })),
+    ...numbers.map((n) => ({ group: 'Tirinta (numbers)', key: n.audio, say: `${n.value} — ${n.word}` })),
+    ...colors.map((c) => ({ group: 'Midabada (colors)', key: c.audio, say: c.word })),
   ];
 }

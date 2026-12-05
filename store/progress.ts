@@ -5,11 +5,12 @@ import { useSyncExternalStore } from 'react';
 export type Progress = {
   stars: number; // total stars earned in all games
   openedLetters: string[]; // letter ids the child has looked at, e.g. ["b", "sh"]
-  quizRounds: number; // finished Ciyaar rounds (early rounds are made easier)
+  quizRounds: number; // finished Xarfaha Ciyaar rounds (early rounds are made easier)
+  openedNumbers: number[]; // numbers the child has counted on the Tiri screen
 };
 
 const KEY = 'progress.v1';
-const EMPTY: Progress = { stars: 0, openedLetters: [], quizRounds: 0 };
+const EMPTY: Progress = { stars: 0, openedLetters: [], quizRounds: 0, openedNumbers: [] };
 
 function load(): Progress {
   try {
@@ -20,6 +21,7 @@ function load(): Progress {
       stars: typeof saved.stars === 'number' ? saved.stars : 0,
       openedLetters: Array.isArray(saved.openedLetters) ? saved.openedLetters : [],
       quizRounds: typeof saved.quizRounds === 'number' ? saved.quizRounds : 0,
+      openedNumbers: Array.isArray(saved.openedNumbers) ? saved.openedNumbers : [],
     };
   } catch (error) {
     console.warn('Could not load progress', error);
@@ -45,6 +47,12 @@ export function addStars(count: number) {
 export function markLetterOpened(letterId: string) {
   if (!state.openedLetters.includes(letterId)) {
     update({ ...state, openedLetters: [...state.openedLetters, letterId] });
+  }
+}
+
+export function markNumberOpened(value: number) {
+  if (!state.openedNumbers.includes(value)) {
+    update({ ...state, openedNumbers: [...state.openedNumbers, value] });
   }
 }
 

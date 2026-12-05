@@ -4,9 +4,10 @@ import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-na
 import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import ArrowNav from '@/components/ArrowNav';
 import { letterColor } from '@/components/LetterCard';
 import ScreenHeader from '@/components/ScreenHeader';
-import { colors, MIN_TOUCH } from '@/components/theme';
+import { colors } from '@/components/theme';
 import { consonants, findLetter, letters, vowels } from '@/data/letters';
 import { sfx } from '@/data/phrases';
 import { useBounce } from '@/hooks/useBounce';
@@ -84,26 +85,14 @@ export default function LetterDetailScreen() {
         </Pressable>
       </View>
 
-      <View style={styles.navRow}>
-        <ArrowButton arrow="◀" label="Hore" color={color} onPress={() => goTo(-1)} />
-        <Text style={styles.counter}>
-          {index + 1} / {group.length}
-        </Text>
-        <ArrowButton arrow="▶" label="Xiga" color={color} onPress={() => goTo(1)} />
-      </View>
+      <ArrowNav
+        color={color}
+        position={index + 1}
+        total={group.length}
+        onPrevious={() => goTo(-1)}
+        onNext={() => goTo(1)}
+      />
     </SafeAreaView>
-  );
-}
-
-function ArrowButton({ arrow, label, color, onPress }: { arrow: string; label: string; color: string; onPress: () => void }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      style={({ pressed }) => [styles.arrowButton, { backgroundColor: color }, pressed && styles.pressed]}>
-      <Text style={styles.arrowText}>{arrow}</Text>
-    </Pressable>
   );
 }
 
@@ -141,23 +130,4 @@ const styles = StyleSheet.create({
   },
   emoji: { fontSize: 84 },
   word: { fontSize: 38, fontWeight: '900', color: colors.text },
-  navRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingBottom: 16,
-    paddingTop: 8,
-  },
-  arrowButton: {
-    width: 100,
-    height: Math.max(MIN_TOUCH, 90),
-    borderRadius: 45,
-    alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 4,
-  },
-  pressed: { transform: [{ scale: 0.92 }] },
-  arrowText: { fontSize: 44, color: colors.white, fontWeight: '900' },
-  counter: { fontSize: 22, fontWeight: '800', color: colors.text, opacity: 0.6 },
 });

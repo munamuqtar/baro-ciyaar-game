@@ -33,3 +33,8 @@ export function cardColor(index: number): string {
 
 // Minimum touch target for small fingers (see CLAUDE.md: min 80px).
 export const MIN_TOUCH = 80;
+
+// Each number (1–10) always gets the same bright color.
+export function numberColor(value: number): string {
+  return cardColor(value - 1);
+}

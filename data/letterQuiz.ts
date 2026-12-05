@@ -1,8 +1,9 @@
 import { letters, type Letter } from './letters';
+import { shuffle } from './random';
 
 export type LetterForm = 'upper' | 'lower';
 
-export type Question = {
+export type LetterQuestion = {
   answer: Letter;
   options: Letter[]; // 3 letters, all shown in the same `form`
   form: LetterForm; // never mix "D" and "d" in one question
@@ -46,24 +47,11 @@ export function looksAlike(a: string, b: string): boolean {
   return LOOK_ALIKES.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
 }
 
-export function letterInForm(letter: Letter, form: LetterForm): string {
-  return form === 'upper' ? letter.upper : letter.lower;
-}
-
-export function shuffle<T>(items: T[]): T[] {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 /**
  * One quiz round: 5 different letters to find, each shown with 2 other letters.
  * `roundsPlayed` = rounds the child has finished before; early rounds avoid look-alikes.
  */
-export function makeRound(roundsPlayed: number): Question[] {
+export function makeLetterRound(roundsPlayed: number): LetterQuestion[] {
   const avoidLookAlikes = roundsPlayed < EARLY_ROUNDS;
   return shuffle(letters)
     .slice(0, QUESTIONS_PER_ROUND)

@@ -3,7 +3,7 @@ import type { AudioKey } from './types';
 
 export type Phrase = { text: string; audio: AudioKey };
 
-// Spoken instructions and praise used in the Xarfaha game.
+// Spoken instructions and praise used in the games.
 export const phrases = {
   taaboXaraf: { text: 'Taabo xaraf!', audio: 'phrases/taabo-xaraf' }, // Xarfaha screen opens
   shibbanayaal: { text: 'Shibbanayaal', audio: 'phrases/shibbanayaal' }, // consonants tab
@@ -12,6 +12,9 @@ export const phrases = {
   waaSax: { text: 'Waa sax!', audio: 'phrases/waa-sax' }, // correct answer
   iskuDay: { text: 'Isku day mar kale!', audio: 'phrases/isku-day' }, // wrong answer (gentle)
   hambalyo: { text: 'Hambalyo!', audio: 'phrases/hambalyo' }, // end of quiz round
+  dooroTiro: { text: 'Dooro tiro!', audio: 'phrases/dooro-tiro' }, // Tirinta screen opens
+  tiriGeela: { text: 'Tiri geela!', audio: 'phrases/tiri-geela' }, // counting screen opens
+  imisaAyaaJira: { text: 'Imisa ayaa jira?', audio: 'phrases/imisa-ayaa-jira' }, // counting quiz question
 } satisfies Record<string, Phrase>;
 
 // "Taabo xarafka B" (or "... b") — the quiz question for one letter.

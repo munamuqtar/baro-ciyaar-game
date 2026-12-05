@@ -1,6 +1,7 @@
 import {
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withSequence,
   withSpring,
   withTiming,
@@ -16,8 +17,13 @@ export function useBounce() {
   }));
 
   // Grow from nothing with a springy wobble (when something appears).
-  const popIn = () => {
-    scale.set(withSequence(withTiming(0.3, { duration: 0 }), withSpring(1, { damping: 7, stiffness: 140 })));
+  const popIn = (delayMs = 0) => {
+    scale.set(
+      withSequence(
+        withTiming(delayMs > 0 ? 0 : 0.3, { duration: 0 }),
+        withDelay(delayMs, withSpring(1, { damping: 7, stiffness: 140 })),
+      ),
+    );
   };
 
   // Quick happy jump (when tapped).
