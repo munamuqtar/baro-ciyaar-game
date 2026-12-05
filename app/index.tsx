@@ -1,26 +1,30 @@
 import { router, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Geelo, { type GeeloMood } from '@/components/geelo/Geelo';
 import GameCard from '@/components/home/GameCard';
 import HomeBackground from '@/components/home/HomeBackground';
-import type { IconName } from '@/components/illustrations/Icon';
+import Icon, { type IconName } from '@/components/illustrations/Icon';
 import StarCounter from '@/components/StarCounter';
 import { phrases, sfx } from '@/data/phrases';
+import { unlockedItems } from '@/data/village';
 import { useBounce } from '@/hooks/useBounce';
 import { playSfx, playSound, usePlayOnOpen } from '@/hooks/useSound';
-import { colors, fontSize, radius, SCREEN_PADDING, shadows, spacing, type } from '@/theme';
+import { useProgress } from '@/store/progress';
+import { colors, fontSize, palette, pressedScale, radius, SCREEN_PADDING, shadows, spacing, type } from '@/theme';
 
 const GAMES: { label: string; icon: IconName; color: string; href: Href }[] = [
   { label: 'Xarfaha', icon: 'letters', color: colors.xarfaha, href: '/xarfaha' },
   { label: 'Tirinta', icon: 'abacus', color: colors.tirinta, href: '/tirinta' },
   { label: 'Midabada', icon: 'palette', color: colors.midabada, href: '/midabada' },
+  { label: 'Tuulada', icon: 'village', color: palette.sunsetPink, href: '/tuulada' },
 ];
 
-// Home: sky and sand, Geelo waving hello, and the three learning games.
+// Home: sky and sand, Geelo waving hello, the three learning games and Geelo's village.
+// A small lock (top left) leads to the parent area.
 export default function Home() {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -29,9 +33,11 @@ export default function Home() {
   const [waves, setWaves] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const bubble = useBounce();
+  const { stars, seenVillage } = useProgress();
+  const villageHasNew = unlockedItems(stars).some((i) => !seenVillage.includes(i.id));
   usePlayOnOpen(phrases.sooDhowow.audio);
 
-  const geeloSize = Math.max(130, Math.min(width * 0.5, height * 0.25, 230));
+  const geeloSize = Math.max(120, Math.min(width * 0.45, height * 0.21, 220));
 
   useEffect(() => {
     bubble.popIn(400);
@@ -63,7 +69,15 @@ export default function Home() {
       <SafeAreaView style={styles.safe}>
         <ScrollView contentContainerStyle={styles.content} bounces={false}>
           <View style={styles.topBar}>
-            <Text style={styles.logo}>
+            <Pressable
+              onPress={() => router.push('/waalidka')}
+              accessibilityRole="button"
+              accessibilityLabel="Waalidka"
+              hitSlop={spacing.sm}
+              style={({ pressed }) => [styles.lock, pressed && pressedScale.small]}>
+              <Icon name="lock" size={26} />
+            </Pressable>
+            <Text style={styles.logo} numberOfLines={1} adjustsFontSizeToFit>
               Baro <Text style={styles.logoAnd}>&</Text> Ciyaar
             </Text>
             <StarCounter />
@@ -84,6 +98,7 @@ export default function Home() {
                 label={g.label}
                 icon={g.icon}
                 color={g.color}
+                isNew={g.href === '/tuulada' && villageHasNew}
                 onPress={() => {
                   playSfx(sfx.tap);
                   router.push(g.href);
@@ -104,11 +119,21 @@ const styles = StyleSheet.create({
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: spacing.sm,
     paddingHorizontal: SCREEN_PADDING,
     paddingTop: spacing.sm,
   },
-  logo: { ...type.title, fontSize: fontSize.xl, color: colors.text },
+  // Small and quiet on purpose: it is for grown-ups (a gate protects it).
+  lock: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.round,
+    backgroundColor: colors.overlay,
+    alignItems: 'center',
+    justifyContent: 'center',
+    opacity: 0.8,
+  },
+  logo: { ...type.title, fontSize: fontSize.xl, color: colors.text, flex: 1 },
   logoAnd: { color: colors.xarfaha },
   stage: { alignItems: 'center', paddingTop: spacing.sm },
   bubble: {
@@ -129,5 +154,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     transform: [{ rotate: '45deg' }],
   },
-  cards: { gap: spacing.md, paddingHorizontal: SCREEN_PADDING, paddingTop: spacing.lg },
+  cards: { gap: spacing.sm + 2, paddingHorizontal: SCREEN_PADDING, paddingTop: spacing.md },
 });

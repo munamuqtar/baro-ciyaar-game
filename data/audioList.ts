@@ -3,6 +3,7 @@ import { letters } from './letters';
 import { numbers } from './numbers';
 import { colorPrompt, phrases, quizPrompt } from './phrases';
 import { syllables } from './syllables';
+import { villageItems } from './village';
 import type { AudioKey } from './types';
 
 export type ExpectedAudio = { group: string; key: AudioKey; say: string };
@@ -31,6 +32,8 @@ export function expectedAudio(): ExpectedAudio[] {
       const p = colorPrompt(c);
       return { group: 'Midabada Ciyaar (quiz prompts)', key: p.audio, say: p.text };
     }),
+    ...villageItems.map((i) => ({ group: 'Tuulada Geelo (village names)', key: i.audio, say: i.word })),
+    ...villageItems.map((i) => ({ group: 'Tuulada Geelo (unlocked)', key: i.found.audio, say: i.found.text })),
   ];
   const seen = new Set<string>();
   return all.filter((a) => !seen.has(a.key) && !!seen.add(a.key));

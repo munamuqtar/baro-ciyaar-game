@@ -10,7 +10,7 @@ import { colorPrompt } from '@/data/phrases';
 import { useBounce } from '@/hooks/useBounce';
 import { useCardSize } from '@/hooks/useCardSize';
 import { useQuizRound } from '@/hooks/useQuizRound';
-import { finishQuizRound, quizRoundsPlayed } from '@/store/progress';
+import { quizRoundsPlayed } from '@/store/progress';
 import { borderWidth, colors, fontSize, radius, shadows, spacing, type } from '@/theme';
 
 // Midabada Ciyaar: "Taabo midabka cas" → tap the red circle.
@@ -20,7 +20,7 @@ export default function ColorQuizScreen() {
     makeRound: () => makeColorRound(quizRoundsPlayed('colors')),
     isCorrect: (q, c) => c.id === q.answer.id,
     promptAudio: (q) => colorPrompt(q.answer).audio,
-    onRoundFinished: () => finishQuizRound('colors'),
+    game: 'colors',
   });
   const { cardSize } = useCardSize(3);
   const { question } = quiz;

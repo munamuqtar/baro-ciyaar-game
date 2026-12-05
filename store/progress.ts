@@ -8,12 +8,23 @@ export type Progress = {
   quizRounds: Partial<Record<QuizGame, number>>; // finished Ciyaar rounds per game (early rounds are easier)
   openedNumbers: number[]; // numbers the child has counted on the Tiri screen
   openedColors: string[]; // color ids the child has looked at
+  starsByGame: Partial<Record<StarGame, number>>; // where the stars came from (for parents)
+  seenVillage: string[]; // village items whose "Hambalyo!" the child has already seen
 };
 
 export type QuizGame = 'letters' | 'counting' | 'colors';
+export type StarGame = QuizGame | 'painting';
 
 const KEY = 'progress.v1';
-const EMPTY: Progress = { stars: 0, openedLetters: [], quizRounds: {}, openedNumbers: [], openedColors: [] };
+const EMPTY: Progress = {
+  stars: 0,
+  openedLetters: [],
+  quizRounds: {},
+  openedNumbers: [],
+  openedColors: [],
+  starsByGame: {},
+  seenVillage: [],
+};
 
 function load(): Progress {
   try {
@@ -31,6 +42,8 @@ function load(): Progress {
             : {},
       openedNumbers: Array.isArray(saved.openedNumbers) ? saved.openedNumbers : [],
       openedColors: Array.isArray(saved.openedColors) ? saved.openedColors : [],
+      starsByGame: saved.starsByGame && typeof saved.starsByGame === 'object' ? saved.starsByGame : {},
+      seenVillage: Array.isArray(saved.seenVillage) ? saved.seenVillage : [],
     };
   } catch (error) {
     console.warn('Could not load progress', error);
@@ -49,8 +62,25 @@ function update(next: Progress) {
   );
 }
 
-export function addStars(count: number) {
-  if (count > 0) update({ ...state, stars: state.stars + count });
+// Stars are only ever added — never spent or lost (only a parent can reset them).
+export function addStars(count: number, game: StarGame) {
+  if (count <= 0) return;
+  update({
+    ...state,
+    stars: state.stars + count,
+    starsByGame: { ...state.starsByGame, [game]: (state.starsByGame[game] ?? 0) + count },
+  });
+}
+
+export function markVillageSeen(itemId: string) {
+  if (!state.seenVillage.includes(itemId)) {
+    update({ ...state, seenVillage: [...state.seenVillage, itemId] });
+  }
+}
+
+/** Parent area: start again from zero (settings are kept). */
+export function resetProgress() {
+  update(EMPTY);
 }
 
 export function markLetterOpened(letterId: string) {

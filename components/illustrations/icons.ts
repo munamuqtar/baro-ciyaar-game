@@ -2,6 +2,7 @@
 // They replace emojis, which look different (or show as boxes) on old phones.
 // TINT parts take the color the button asks for (e.g. white arrows).
 import { art as c } from '@/theme/colors';
+import { pictureArt } from './pictures';
 import { blob, circle, ellipse, fill, flat, line, poly, rotate, rrect, shine, star, TINT, tube, type Point, type Shape } from './shapes';
 
 const arrowRight: Point[] = [[12, 38], [50, 38], [50, 18], [88, 50], [50, 82], [50, 62], [12, 62]];
@@ -97,6 +98,17 @@ export const iconArt = {
     flat(circle(84, 16, 4), c.blue),
     flat(star(54, 8, 5, 2), c.orange),
     flat(circle(86, 78, 3.5), c.yellow),
+  ],
+
+  // Home card: Geelo's village (the traditional house)
+  village: pictureArt.aqal,
+
+  // The parent area button
+  lock: [
+    ...tube('M34,48 L34,32 C34,12 66,12 66,32 L66,48', 8, c.grayLight),
+    fill(rrect(20, 44, 60, 46, 10), c.yellow),
+    flat(circle(50, 62, 6), c.outline),
+    flat(rrect(47, 62, 6, 14, 3), c.outline),
   ],
 
   // Home card: Xarfaha — two letter blocks, "A" and "B"

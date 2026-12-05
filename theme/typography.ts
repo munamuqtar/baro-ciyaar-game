@@ -11,6 +11,7 @@ export const fonts = {
 };
 
 export const fontSize = {
+  xs: 14, // small notes for parents only
   sm: 16,
   md: 20,
   lg: 24,

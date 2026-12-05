@@ -38,6 +38,7 @@ export const colors = {
   star: palette.sunYellow,
   success: '#34A853', // "Waa sax!"
   gentle: '#8A63D2', // "Isku day mar kale!" — soft purple, never red
+  danger: '#D84315', // parent area only: "reset progress"
   muted: '#F1E4C8', // unselected tabs, empty dots
   border: 'rgba(59, 42, 32, 0.16)', // soft edge that keeps white/yellow visible
   outline: '#4A3426', // the dark line around every drawing

@@ -4,7 +4,6 @@ import { makeCountingRound, type CountingQuestion } from '@/data/countingQuiz';
 import { phrases } from '@/data/phrases';
 import { useCardSize } from '@/hooks/useCardSize';
 import { useQuizRound } from '@/hooks/useQuizRound';
-import { finishQuizRound } from '@/store/progress';
 import { numberColor } from '@/theme';
 
 // Tirinta Ciyaar: count the animals, then tap the right number.
@@ -14,7 +13,7 @@ export default function CountingQuizScreen() {
     makeRound: makeCountingRound,
     isCorrect: (q, value) => value === q.answer.value,
     promptAudio: () => phrases.imisaAyaaJira.audio,
-    onRoundFinished: () => finishQuizRound('counting'),
+    game: 'counting',
   });
   const { cardSize } = useCardSize(3);
   const { question } = quiz;

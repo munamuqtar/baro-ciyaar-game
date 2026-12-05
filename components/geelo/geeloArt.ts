@@ -4,7 +4,7 @@
 import { art as c } from '@/theme/colors';
 import { blob, circle, ellipse, eye, fill, flat, line, rrect, shine, star, tube, type Shape } from '../illustrations/shapes';
 
-export type GeeloMood = 'idle' | 'happy' | 'cheer' | 'thinking' | 'encourage' | 'wave';
+export type GeeloMood = 'idle' | 'happy' | 'cheer' | 'thinking' | 'encourage' | 'wave' | 'sleep';
 
 export const GEELO_VIEWBOX = '0 0 200 200';
 
@@ -46,7 +46,7 @@ export function geeloFace(mood: GeeloMood = 'idle', blink = false): Shape[] {
 
   const eyes: Shape[] = smiling
     ? [line('M126,62 Q134,51 142,62', 4.5), line('M158,62 Q166,51 174,62', 4.5)] // happy ^ ^
-    : blink
+    : blink || mood === 'sleep'
       ? [line('M126,59 Q134,65 142,59', 4.5), line('M158,59 Q166,65 174,59', 4.5)] // closed
       : [...eye(134 + look.x, 58 + look.y, 8.5), ...eye(166 + look.x, 58 + look.y, 8.5)];
 
@@ -85,6 +85,10 @@ export function geeloHead(mood: GeeloMood, blink: boolean): Shape[] {
     flat(circle(149, 132, 2.6), c.yellow),
     flat(circle(162, 129, 2.6), c.yellow),
     flat(circle(140, 156, 2.4), c.yellow),
+    // "sleep": Z z z
+    ...(mood === 'sleep'
+      ? [line('M171,13 h11 l-11,12 h11', 4.5), line('M188,2 h7 l-7,8 h7', 3.5)]
+      : []),
     // "thinking" bubbles
     ...(mood === 'thinking' ? [fill(circle(186, 30, 5), c.white, 3), fill(circle(191, 14, 6), c.white, 3)] : []),
   ];

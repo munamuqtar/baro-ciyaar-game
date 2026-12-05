@@ -10,7 +10,7 @@ import { quizPrompt } from '@/data/phrases';
 import { useBounce } from '@/hooks/useBounce';
 import { useCardSize } from '@/hooks/useCardSize';
 import { useQuizRound } from '@/hooks/useQuizRound';
-import { finishQuizRound, quizRoundsPlayed } from '@/store/progress';
+import { quizRoundsPlayed } from '@/store/progress';
 import { borderWidth, colors, radius, shadows, type } from '@/theme';
 
 // Xarfaha Ciyaar: a big target letter at the top ("D") → find the same one below.
@@ -20,7 +20,7 @@ export default function LetterQuizScreen() {
     makeRound: () => makeLetterRound(quizRoundsPlayed('letters')),
     isCorrect: (q, letter) => letter.id === q.answer.id,
     promptAudio: (q) => quizPrompt(q.answer, q.form).audio,
-    onRoundFinished: () => finishQuizRound('letters'),
+    game: 'letters',
   });
   const { cardSize } = useCardSize(3);
   const { height } = useWindowDimensions();

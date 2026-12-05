@@ -45,7 +45,7 @@ export default function RinjiScreen() {
     if (complete && !rewarded.includes(picture.id)) {
       setRewarded([...rewarded, picture.id]);
       setRewardKey((k) => k + 1);
-      addStars(1);
+      addStars(1, 'painting');
       playSfx(sfx.success);
     }
   };

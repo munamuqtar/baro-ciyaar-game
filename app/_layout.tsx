@@ -2,8 +2,11 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
 
+import TimeUp from '@/components/TimeUp';
 import { useAppFonts } from '@/hooks/useAppFonts';
+import { usePlayTimeLimit } from '@/hooks/usePlayTimeLimit';
 import { useAudioSetup } from '@/hooks/useSound';
 import { colors } from '@/theme';
 
@@ -14,6 +17,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 export default function RootLayout() {
   useAudioSetup();
   const ready = useAppFonts();
+  const timeUp = usePlayTimeLimit(); // the parent's daily limit (off by default)
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => {});
@@ -22,7 +26,7 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <>
+    <View style={styles.root}>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -31,6 +35,12 @@ export default function RootLayout() {
           animation: 'slide_from_right',
         }}
       />
-    </>
+      {/* Covers everything when play time is over; the game underneath stays where it was. */}
+      {timeUp ? <TimeUp /> : null}
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.background },
+});

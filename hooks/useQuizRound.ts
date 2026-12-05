@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { phrases, sfx } from '@/data/phrases';
 import type { AudioKey } from '@/data/types';
-import { addStars } from '@/store/progress';
+import { addStars, finishQuizRound, type QuizGame } from '@/store/progress';
 import { playSfx, playSound } from './useSound';
 
 export type Feedback = 'none' | 'correct' | 'wrong';
@@ -11,7 +11,7 @@ type Options<Q, C> = {
   makeRound: () => Q[]; // builds a new set of questions
   isCorrect: (question: Q, choice: C) => boolean;
   promptAudio: (question: Q) => AudioKey; // spoken automatically for each question
-  onRoundFinished?: () => void;
+  game: QuizGame; // which game the stars and finished rounds count for
 };
 
 /**
@@ -19,7 +19,7 @@ type Options<Q, C> = {
  * one question at a time, +1 star per right answer, gentle "try again"
  * for wrong answers (never punishes), and a celebration at the end.
  */
-export function useQuizRound<Q, C>({ makeRound, isCorrect, promptAudio, onRoundFinished }: Options<Q, C>) {
+export function useQuizRound<Q, C>({ makeRound, isCorrect, promptAudio, game }: Options<Q, C>) {
   const [round, setRound] = useState<Q[]>(() => makeRound());
   const [roundNumber, setRoundNumber] = useState(0);
   const [qIndex, setQIndex] = useState(0);
@@ -64,7 +64,7 @@ export function useQuizRound<Q, C>({ makeRound, isCorrect, promptAudio, onRoundF
     locked.current = true;
     setFeedback('correct');
     setEarned((n) => n + 1);
-    addStars(1);
+    addStars(1, game);
     playSfx(sfx.success);
     later(() => playSound(phrases.waaSax.audio), 450);
     later(() => {
@@ -73,7 +73,7 @@ export function useQuizRound<Q, C>({ makeRound, isCorrect, promptAudio, onRoundF
       const next = qIndex + 1;
       setQIndex(next);
       if (next >= round.length) {
-        onRoundFinished?.();
+        finishQuizRound(game);
         playSfx(sfx.success);
         later(() => playSound(phrases.hambalyo.audio), 500);
       }

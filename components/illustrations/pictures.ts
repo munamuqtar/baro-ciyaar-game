@@ -68,6 +68,19 @@ const pencil = (): Shape[] => {
   ];
 };
 
+// One flower: 5 round petals and a yellow middle, on a stem.
+const flower = (cx: number, cy: number, color: string): Shape[] => [
+  ...tube(`M${cx},${cy} L${cx},94`, 4, c.green),
+  ...blob(
+    [0, 1, 2, 3, 4].map((i) => {
+      const a = ((-90 + i * 72) * Math.PI) / 180;
+      return circle(cx + 8 * Math.cos(a), cy + 8 * Math.sin(a), 7);
+    }),
+    color,
+  ),
+  fill(circle(cx, cy, 5), c.yellow, 3),
+];
+
 export const pictureArt: Record<IllustrationName, Shape[]> = {
   bisad: [
     ...tube('M70,84 Q92,82 86,60', 7, c.orange), // tail
@@ -117,18 +130,25 @@ export const pictureArt: Record<IllustrationName, Shape[]> = {
   xidig: [fill(star(50, 54, 42, 19), c.yellow), shine(40, 40, 4, 7, 30)],
 
   khudaar: [
-    // carrot
-    ...tube('M30,30 Q24,18 18,12', 4, c.green),
-    ...tube('M31,29 Q32,16 36,8', 4, c.green),
-    ...tube('M33,30 Q40,20 47,16', 4, c.green),
-    fill('M18,36 Q30,24 43,33 L48,86 Q46,93 42,88 Z', c.orange),
-    line('M27,44 L33,44', 3),
-    line('M33,58 L39,58', 3),
-    line('M38,72 L43,72', 3),
-    // tomato
-    fill(circle(68, 66, 22), c.red),
-    fill(star(68, 46, 10, 4.5, 5), c.green, 3),
-    shine(59, 60, 3.5, 6, 25),
+    // a basket full of vegetables: cabbage, carrot, onion, tomato
+    ...blob([circle(30, 46, 15), circle(22, 52, 9), circle(38, 40, 9)], c.greenLight),
+    line('M30,34 Q24,46 30,58', 2.5, c.greenDark),
+    line('M36,36 Q34,48 40,56', 2.5, c.greenDark),
+    ...tube('M64,34 Q58,22 56,12', 3, c.green),
+    ...tube('M64,34 Q66,20 70,10', 3, c.green),
+    ...tube('M64,34 Q72,24 78,20', 3, c.green),
+    fill('M57,58 Q58,38 64,33 Q71,38 72,58 Z', c.orange),
+    line('M60,44 L65,44', 2.5),
+    fill('M82,58 C70,58 70,44 80,38 L82,30 L84,38 C94,44 94,58 82,58 Z', c.purple),
+    line('M82,40 Q78,48 80,56', 2, c.white),
+    fill(circle(48, 50, 11), c.red),
+    fill(star(48, 40, 6, 2.5), c.green, 2.5),
+    fill('M16,60 L84,60 L76,92 L24,92 Z', c.tan),
+    line('M20,72 L80,72', 3, c.brown),
+    line('M22,82 L78,82', 3, c.brown),
+    line('M38,62 L40,90', 3, c.brown),
+    line('M62,62 L60,90', 3, c.brown),
+    fill(rrect(10, 54, 80, 10, 5), c.brown),
   ],
 
   digaag: [
@@ -164,13 +184,24 @@ export const pictureArt: Record<IllustrationName, Shape[]> = {
     ...cheeks(52, 24),
   ],
 
-  subag: [
-    fill(ellipse(50, 74, 42, 13), c.blueLight),
-    flat(ellipse(50, 72, 30, 7), c.white, 0.6),
-    fill('M24,48 L34,36 L84,36 L74,48 Z', c.yellowLight),
-    fill('M74,48 L84,36 L84,60 L74,72 Z', c.yellowDark),
-    fill(rrect(24, 48, 50, 24, 2), c.yellow),
-    shine(33, 56, 3, 5),
+  saacad: [
+    // an alarm clock
+    ...tube('M30,84 L24,93', 4, c.redDark),
+    ...tube('M70,84 L76,93', 4, c.redDark),
+    fill(ellipse(26, 24, 12, 8, -38), c.yellow),
+    fill(ellipse(74, 24, 12, 8, 38), c.yellow),
+    line('M50,20 L50,12', 4),
+    fill(circle(50, 10, 4), c.yellow, 3),
+    fill(circle(50, 56, 35), c.red),
+    fill(circle(50, 56, 26), c.white),
+    line('M50,34 L50,38', 3),
+    line('M50,74 L50,78', 3),
+    line('M28,56 L32,56', 3),
+    line('M68,56 L72,56', 3),
+    line('M50,56 L50,41', 4),
+    line('M50,56 L62,62', 4),
+    flat(circle(50, 56, 3.5), c.outline),
+    shine(30, 40, 3, 6, 40),
   ],
 
   shimbir: [
@@ -416,5 +447,48 @@ export const pictureArt: Record<IllustrationName, Shape[]> = {
     flat(star(30, 70, 4.5, 2), c.yellow),
     flat(circle(48, 82, 1.8), c.yellow),
     flat(circle(18, 52, 1.8), c.yellow),
+  ],
+
+  aqal: [
+    // the traditional Somali house: a dome of woven mats
+    flat(ellipse(50, 88, 44, 5), c.outline, 0.15),
+    fill('M8,86 C8,40 28,22 50,22 C72,22 92,40 92,86 Z', c.camelLight),
+    line('M14,62 Q50,46 86,62', 3, c.brown),
+    line('M10,76 Q50,62 90,76', 3, c.brown),
+    line('M22,42 Q50,30 78,42', 3, c.red),
+    line('M12,70 Q50,55 88,70', 3, c.blue),
+    fill('M40,86 L40,64 Q50,54 60,64 L60,86 Z', c.brownDark),
+  ],
+
+  ceel: [
+    // a water well
+    ...tube('M28,56 L28,20', 5, c.brown),
+    ...tube('M72,56 L72,20', 5, c.brown),
+    fill(poly([[16, 24], [50, 6], [84, 24]]), c.red),
+    line('M28,30 L72,30', 4),
+    line('M50,30 L50,44', 2.5),
+    fill(rrect(44, 42, 12, 10, 2), c.blue, 3),
+    fill(rrect(22, 56, 56, 32, 5), c.gray),
+    line('M22,68 L78,68', 3),
+    line('M22,78 L78,78', 3),
+    line('M40,56 L40,68 M60,56 L60,68 M32,68 L32,78 M50,68 L50,78 M68,68 L68,78 M40,78 L40,88 M60,78 L60,88', 3),
+    fill(ellipse(50, 56, 28, 6), c.grayDark),
+    flat(ellipse(50, 57, 20, 3.5), c.blueDark),
+  ],
+
+  ubax: [...flower(26, 50, c.red), ...flower(50, 34, c.pinkDark), ...flower(74, 52, c.purple), fill(ellipse(40, 76, 8, 4, -30), c.green, 3), fill(ellipse(62, 70, 8, 4, 30), c.green, 3)],
+
+  dugsi: [
+    // a small school with a flag
+    line('M50,24 L50,4', 3.5),
+    fill(rrect(50, 4, 20, 13, 2), c.blue, 3),
+    flat(star(60, 10.5, 4.5, 2), c.white),
+    fill(rrect(12, 46, 76, 44, 4), c.yellowLight),
+    fill(poly([[6, 50], [50, 20], [94, 50]]), c.blue),
+    fill(circle(50, 38, 6), c.white, 3),
+    line('M50,38 L50,34 M50,38 L53,40', 2),
+    fill(rrect(42, 64, 16, 26, 3), c.brown),
+    fill(rrect(20, 58, 14, 14, 2), c.blueLight, 3),
+    fill(rrect(66, 58, 14, 14, 2), c.blueLight, 3),
   ],
 };

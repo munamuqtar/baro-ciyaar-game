@@ -15,7 +15,7 @@ export type IllustrationName =
   | 'khudaar'
   | 'digaag'
   | 'rah'
-  | 'subag'
+  | 'saacad'
   | 'shimbir'
   | 'dhagax'
   | 'caano'
@@ -39,4 +39,9 @@ export type IllustrationName =
   // color example objects (tufaax, moos and caano are shared with the letters)
   | 'biyo'
   | 'geed'
-  | 'habeen';
+  | 'habeen'
+  // Geelo's village (geed, geel, ri, shimbir and faras are shared)
+  | 'aqal'
+  | 'ceel'
+  | 'ubax'
+  | 'dugsi';

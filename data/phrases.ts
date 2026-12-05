@@ -18,6 +18,12 @@ export const phrases = {
   imisaAyaaJira: { text: 'Imisa ayaa jira?', audio: 'phrases/imisa-ayaa-jira' }, // counting quiz question
   dooroMidab: { text: 'Dooro midab!', audio: 'phrases/dooro-midab' }, // Midabada + Rinji open
   sooDhowow: { text: 'Soo dhowow!', audio: 'phrases/soo-dhowow' }, // Geelo says welcome on the home screen
+  tuuladaGeelo: { text: 'Tuulada Geelo', audio: 'phrases/tuulada-geelo' }, // village screen opens
+  xiddigoUruri: { text: 'Xiddigo badan ururi!', audio: 'phrases/xiddigo-ururi' }, // tapping a locked village item
+  geeloDaalay: {
+    text: 'Geelo wuu daalay, berri ayaan ciyaari doonnaa!',
+    audio: 'phrases/geelo-daalay',
+  }, // today's play time is over
 } satisfies Record<string, Phrase>;
 
 // "Taabo xarafka B" (or "... b") — the quiz question for one letter.

@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
 import { borderWidth, colors, MIN_TOUCH, pressedScale, radius, shadows, spacing, type } from '@/theme';
 import Icon, { type IconName } from '../illustrations/Icon';
@@ -8,10 +10,11 @@ type Props = {
   icon: IconName;
   color: string;
   onPress: () => void;
+  isNew?: boolean; // shows a pulsing star: something new is waiting inside
 };
 
 // A big illustrated card on the home screen: drawing in a white circle + name.
-export default function GameCard({ label, icon, color, onPress }: Props) {
+export default function GameCard({ label, icon, color, onPress, isNew }: Props) {
   return (
     <Pressable
       onPress={onPress}
@@ -19,19 +22,35 @@ export default function GameCard({ label, icon, color, onPress }: Props) {
       accessibilityLabel={label}
       style={({ pressed }) => [styles.card, { backgroundColor: color }, pressed && pressedScale.big]}>
       <View style={styles.badge}>
-        <Icon name={icon} size={58} />
+        <Icon name={icon} size={54} />
       </View>
       <Text style={styles.label} numberOfLines={1} adjustsFontSizeToFit>
         {label}
       </Text>
       <Icon name="arrowRight" size={34} tint={colors.white} />
+      {isNew ? <NewStar /> : null}
     </Pressable>
+  );
+}
+
+function NewStar() {
+  const scale = useSharedValue(1);
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+
+  useEffect(() => {
+    scale.set(withRepeat(withTiming(1.25, { duration: 600 }), -1, true));
+  }, [scale]);
+
+  return (
+    <Animated.View style={[styles.newStar, style]}>
+      <Icon name="star" size={40} />
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    minHeight: Math.max(MIN_TOUCH, 92),
+    minHeight: Math.max(MIN_TOUCH, 86),
     borderRadius: radius.xl,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
@@ -43,12 +62,13 @@ const styles = StyleSheet.create({
     ...shadows.md,
   },
   badge: {
-    width: 74,
-    height: 74,
+    width: 68,
+    height: 68,
     borderRadius: radius.round,
     backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   label: { ...type.button, flex: 1 },
+  newStar: { position: 'absolute', top: -spacing.md, right: -spacing.xs },
 });

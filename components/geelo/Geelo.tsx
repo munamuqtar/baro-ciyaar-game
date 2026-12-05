@@ -26,7 +26,7 @@ type Props = {
 
 // Geelo the baby camel, alive: breathes and blinks all the time,
 // hops when happy, jumps when cheering, tilts the head when thinking,
-// nods when encouraging, and waves hello.
+// nods when encouraging, waves hello, and sleeps when play time is over.
 export default function Geelo({ size, mood = 'idle', replay = 0, onPress }: Props) {
   const blink = useBlink(mood === 'idle' || mood === 'thinking' || mood === 'encourage' || mood === 'wave');
   const breathe = useSharedValue(1);
@@ -55,6 +55,8 @@ export default function Geelo({ size, mood = 'idle', replay = 0, onPress }: Prop
       hop.set(withRepeat(up(0.16, 230), 3)); // three big jumps
     } else if (mood === 'happy') {
       hop.set(up(0.07, 150)); // one small hop
+    } else if (mood === 'sleep') {
+      tilt.set(withTiming(10, { duration: 1200 })); // head droops sleepily
     } else if (mood === 'thinking') {
       tilt.set(withSpring(-9, { damping: 9 })); // head to the side: "hmm…"
     } else if (mood === 'encourage') {

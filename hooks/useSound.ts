@@ -3,20 +3,23 @@ import { useEffect } from 'react';
 
 import { audioFiles } from '@/data/audioFiles';
 import type { AudioKey } from '@/data/types';
+import { getSettings } from '@/store/settings';
 
 // Two shared players: one for speech (letters, words, prompts) and one for
 // short sound effects, so a "bloop" never cuts off a spoken word.
 let voicePlayer: AudioPlayer | null = null;
 let sfxPlayer: AudioPlayer | null = null;
 
-/** Is this recording bundled in the app yet? */
+/** Is this recording bundled in the app yet (and is the voice turned on)? */
 export function hasSound(key: AudioKey | null | undefined): boolean {
-  return !!key && audioFiles[key] != null;
+  return !!key && audioFiles[key] != null && getSettings().voice;
 }
 
 function playOn(which: 'voice' | 'sfx', key: AudioKey | null | undefined): boolean {
   const source = key ? audioFiles[key] : undefined;
   if (source == null) return false; // not recorded yet → stay quiet, never crash
+  const settings = getSettings();
+  if (which === 'voice' ? !settings.voice : !settings.sfx) return false; // turned off by a parent
   try {
     let player = which === 'voice' ? voicePlayer : sfxPlayer;
     if (!player) {

@@ -1,6 +1,6 @@
 // Run with: node scripts/make-icons.mjs
 //
-// Makes the app icon, Android adaptive icon, splash image and favicon from
+// Makes the app icon, Android adaptive icon and splash image from
 // Geelo's face (components/geelo/geeloArt.ts), so they always match the app.
 // Writes PNG files to assets/images/.
 import { Resvg } from '@resvg/resvg-js';
@@ -67,7 +67,6 @@ function png(name, svgText, width = 1024) {
 // 1. Main icon (iOS + older Android): sky, sand and a big Geelo face.
 const icon = svg(`${background}${faceAt(860)}`);
 png('icon.png', icon);
-png('favicon.png', icon, 48);
 
 // 2. Android adaptive icon: face (foreground) + sky/sand (background).
 //    Android may crop the outer third, so the face stays in the middle.
