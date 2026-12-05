@@ -11,6 +11,7 @@ import type { Feedback } from '@/hooks/useQuizRound';
 import { hasSound, playSound } from '@/hooks/useSound';
 import BigCard from './BigCard';
 import Celebration from './Celebration';
+import PopBanner from './PopBanner';
 import ScreenHeader from './ScreenHeader';
 import { colors, MIN_TOUCH } from './theme';
 
@@ -76,7 +77,11 @@ export default function QuizScreen({ title, quiz, prompt, promptText, promptAudi
 
       <View style={styles.feedbackArea}>
         {quiz.feedback !== 'none' ? (
-          <FeedbackBanner key={quiz.feedbackCount} correct={quiz.feedback === 'correct'} />
+          <PopBanner
+            key={quiz.feedbackCount}
+            text={quiz.feedback === 'correct' ? 'Waa sax! 🌟' : 'Isku day mar kale!'}
+            color={quiz.feedback === 'correct' ? colors.success : colors.gentle}
+          />
         ) : null}
       </View>
     </SafeAreaView>
@@ -84,16 +89,20 @@ export default function QuizScreen({ title, quiz, prompt, promptText, promptAudi
 }
 
 type AnswerProps = {
-  label: string;
-  color: string;
   size: number;
-  fontRatio?: number;
   onAnswer: () => boolean; // true = right (bounce), false = wrong (gentle wiggle)
+  // Either a colored card with a label (letters, numbers)…
+  label?: string;
+  color?: string;
+  fontRatio?: number;
+  // …or any custom content (e.g. a color circle) with a spoken/accessible name.
+  children?: ReactNode;
+  accessibilityLabel?: string;
 };
 
 // One answer card: pops in, bounces when right, wiggles when wrong.
 // Give it a `key` that changes per question (quiz.questionKey) so it pops in again.
-export function AnswerCard({ label, color, size, fontRatio = 0.55, onAnswer }: AnswerProps) {
+export function AnswerCard({ label, color, size, fontRatio = 0.55, onAnswer, children, accessibilityLabel }: AnswerProps) {
   const { style, popIn, bounce, shake } = useBounce();
 
   useEffect(() => {
@@ -101,31 +110,28 @@ export function AnswerCard({ label, color, size, fontRatio = 0.55, onAnswer }: A
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const onPress = () => (onAnswer() ? bounce() : shake());
+
   return (
     <Animated.View style={style}>
-      <BigCard
-        label={label}
-        color={color}
-        width={size}
-        height={size * 1.3}
-        fontRatio={fontRatio}
-        onPress={() => (onAnswer() ? bounce() : shake())}
-      />
-    </Animated.View>
-  );
-}
-
-function FeedbackBanner({ correct }: { correct: boolean }) {
-  const { style, popIn } = useBounce();
-
-  useEffect(() => {
-    popIn();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return (
-    <Animated.View style={[styles.banner, { backgroundColor: correct ? colors.success : colors.gentle }, style]}>
-      <Text style={styles.bannerText}>{correct ? 'Waa sax! 🌟' : 'Isku day mar kale!'}</Text>
+      {children ? (
+        <Pressable
+          onPress={onPress}
+          accessibilityRole="button"
+          accessibilityLabel={accessibilityLabel}
+          style={[styles.customAnswer, { width: Math.max(size, MIN_TOUCH), minHeight: Math.max(size, MIN_TOUCH) }]}>
+          {children}
+        </Pressable>
+      ) : (
+        <BigCard
+          label={label ?? ''}
+          color={color ?? colors.xarfaha}
+          width={size}
+          height={size * 1.3}
+          fontRatio={fontRatio}
+          onPress={onPress}
+        />
+      )}
     </Animated.View>
   );
 }
@@ -165,7 +171,6 @@ const styles = StyleSheet.create({
     gap: GRID_GAP,
     paddingHorizontal: SCREEN_PADDING,
   },
+  customAnswer: { alignItems: 'center', justifyContent: 'center' },
   feedbackArea: { minHeight: 96, alignItems: 'center', justifyContent: 'center', paddingBottom: 20 },
-  banner: { paddingHorizontal: 28, paddingVertical: 16, borderRadius: 32 },
-  bannerText: { fontSize: 30, fontWeight: '900', color: colors.white },
 });

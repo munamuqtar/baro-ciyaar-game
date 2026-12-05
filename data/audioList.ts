@@ -1,7 +1,7 @@
-import { colors } from './colors';
+import { somaliColors } from './colors';
 import { letters } from './letters';
 import { numbers } from './numbers';
-import { phrases, quizPrompt } from './phrases';
+import { colorPrompt, phrases, quizPrompt } from './phrases';
 import { syllables } from './syllables';
 import type { AudioKey } from './types';
 
@@ -9,8 +9,9 @@ export type ExpectedAudio = { group: string; key: AudioKey; say: string };
 
 // Every recording the app expects. Used by scripts/audio.mjs to
 // write docs/AUDIO_LIST.md — keep it free of React Native imports.
+// A file used in two places (e.g. "words/tufaax") is listed only once.
 export function expectedAudio(): ExpectedAudio[] {
-  return [
+  const all: ExpectedAudio[] = [
     ...letters.map((l) => ({
       group: 'Xarfaha (letters)',
       key: l.audio,
@@ -24,6 +25,13 @@ export function expectedAudio(): ExpectedAudio[] {
     }),
     ...syllables.map((s) => ({ group: 'Isku dar (syllables)', key: s.audio, say: s.text })),
     ...numbers.map((n) => ({ group: 'Tirinta (numbers)', key: n.audio, say: `${n.value} — ${n.word}` })),
-    ...colors.map((c) => ({ group: 'Midabada (colors)', key: c.audio, say: c.word })),
+    ...somaliColors.map((c) => ({ group: 'Midabada (colors)', key: c.audio, say: c.word })),
+    ...somaliColors.map((c) => ({ group: 'Midabada (object words)', key: c.example.audio, say: c.example.word })),
+    ...somaliColors.map((c) => {
+      const p = colorPrompt(c);
+      return { group: 'Midabada Ciyaar (quiz prompts)', key: p.audio, say: p.text };
+    }),
   ];
+  const seen = new Set<string>();
+  return all.filter((a) => !seen.has(a.key) && !!seen.add(a.key));
 }

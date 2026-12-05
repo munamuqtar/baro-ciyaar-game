@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ArrowNav from '@/components/ArrowNav';
 import CountItem from '@/components/CountItem';
+import PopBanner from '@/components/PopBanner';
 import ScreenHeader from '@/components/ScreenHeader';
 import { colors, MIN_TOUCH, numberColor } from '@/components/theme';
 import { findNumber, numbers, type SomaliNumber } from '@/data/numbers';
@@ -188,9 +189,7 @@ function CountingBoard({ number, color, target, onDone }: BoardProps) {
 
         {done ? (
           <View style={styles.doneRow}>
-            <View style={styles.banner}>
-              <Text style={styles.bannerText}>Waa sax! 🌟</Text>
-            </View>
+            <PopBanner text="Waa sax! 🌟" />
             <Pressable
               onPress={restart}
               accessibilityRole="button"
@@ -247,8 +246,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  banner: { backgroundColor: colors.success, paddingHorizontal: 24, paddingVertical: 14, borderRadius: 32 },
-  bannerText: { fontSize: 28, fontWeight: '900', color: colors.white },
   again: {
     width: MIN_TOUCH,
     height: MIN_TOUCH,

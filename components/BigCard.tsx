@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
+import CheckBadge from './CheckBadge';
 import { colors, MIN_TOUCH } from './theme';
 
 type Props = {
@@ -38,11 +39,7 @@ export default function BigCard({ label, sublabel, color, width, height, fontRat
           {sublabel}
         </Text>
       ) : null}
-      {opened ? (
-        <View style={styles.badge}>
-          <Text style={styles.check}>✓</Text>
-        </View>
-      ) : null}
+      {opened ? <CheckBadge /> : null}
     </Pressable>
   );
 }
@@ -62,16 +59,4 @@ const styles = StyleSheet.create({
   pressed: { transform: [{ scale: 0.94 }] },
   label: { color: colors.white, fontWeight: '900' },
   sublabel: { color: colors.white, fontWeight: '800', marginTop: -4 },
-  badge: {
-    position: 'absolute',
-    top: 6,
-    right: 6,
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: colors.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  check: { fontSize: 16, fontWeight: '900', color: colors.success },
 });

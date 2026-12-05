@@ -11,16 +11,16 @@ import { quizPrompt } from '@/data/phrases';
 import { useBounce } from '@/hooks/useBounce';
 import { useCardSize } from '@/hooks/useCardSize';
 import { useQuizRound } from '@/hooks/useQuizRound';
-import { finishQuizRound, getProgress } from '@/store/progress';
+import { finishQuizRound, quizRoundsPlayed } from '@/store/progress';
 
 // Xarfaha Ciyaar: a big target letter at the top ("D") → find the same one below.
 // Works without audio; no losing, only stars.
 export default function LetterQuizScreen() {
   const quiz = useQuizRound<LetterQuestion, Letter>({
-    makeRound: () => makeLetterRound(getProgress().quizRounds),
+    makeRound: () => makeLetterRound(quizRoundsPlayed('letters')),
     isCorrect: (q, letter) => letter.id === q.answer.id,
     promptAudio: (q) => quizPrompt(q.answer, q.form).audio,
-    onRoundFinished: finishQuizRound,
+    onRoundFinished: () => finishQuizRound('letters'),
   });
   const { cardSize } = useCardSize(3);
   const { height } = useWindowDimensions();
