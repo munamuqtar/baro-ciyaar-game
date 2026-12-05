@@ -1,10 +1,11 @@
 // Geelo, the friendly baby camel — an original character, drawn on a 200 × 200 grid.
 // Split into layers so each part can move on its own:
 //   body (breathes), head (tilts), waving leg (waves hello).
+import type { GeeloMoodName } from '@/data/types';
 import { art as c } from '@/theme/colors';
 import { blob, circle, ellipse, eye, fill, flat, line, rrect, shine, star, tube, type Shape } from '../illustrations/shapes';
 
-export type GeeloMood = 'idle' | 'happy' | 'cheer' | 'thinking' | 'encourage' | 'wave' | 'sleep';
+export type GeeloMood = GeeloMoodName;
 
 export const GEELO_VIEWBOX = '0 0 200 200';
 

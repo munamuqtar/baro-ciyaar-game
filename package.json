@@ -34,6 +34,7 @@
   },
   "scripts": {
     "audio": "node scripts/audio.mjs",
+    "audio:generate": "node scripts/generate-audio.mjs",
     "prestart": "node scripts/audio.mjs",
     "icons": "node scripts/make-icons.mjs",
     "start": "expo start",

@@ -62,7 +62,8 @@ function loadTs(file) {
   cache.set(file, mod);
   const req = (spec) => {
     const base = spec.startsWith('@/') ? join(root, spec.slice(2)) : resolve(dirname(file), spec);
-    return loadTs(base.endsWith('.ts') ? base : `${base}.ts`);
+    if (base.endsWith('.ts')) return loadTs(base);
+    return loadTs(existsSync(`${base}.ts`) ? `${base}.ts` : join(base, 'index.ts')); // a folder → its index.ts
   };
   new Function('require', 'module', 'exports', outputText)(req, mod, mod.exports);
   return mod.exports;
@@ -77,6 +78,10 @@ let md = `# Audio recording list
 **Recorded: ${recorded} / ${expected.length}**
 
 ## How to add a recording
+**Automatic:** \`npm run audio:generate\` creates every missing file with the Azure Somali voice
+(see the README). It never overwrites a file that already exists.
+
+**By hand:**
 1. Record the Somali text in the "Say" column (short and clear, no long silence at the start).
 2. Save it as **.mp3** with the exact file name below (lowercase). \`.m4a\` and \`.wav\` also work.
 3. Put it in that folder inside the project, then run \`npm run audio\` (or restart with \`npm start\`).

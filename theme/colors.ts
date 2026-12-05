@@ -13,6 +13,9 @@ export const palette = {
   sunset: '#FF7A45',
   sunsetPink: '#F25C8A',
   sunYellow: '#FFC93C',
+  hotSky: '#FFE08A', // story pages: a hot day
+  eveningSky: '#FF9F6B', // story pages: sunset
+  eveningGlow: '#FFD8C8',
   // Trees
   tree: '#4CB860',
   treeLight: '#9ADB7C',

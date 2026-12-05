@@ -4,7 +4,7 @@
 // Geelo's face (components/geelo/geeloArt.ts), so they always match the app.
 // Writes PNG files to assets/images/.
 import { Resvg } from '@resvg/resvg-js';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
@@ -23,7 +23,8 @@ function loadTs(file) {
   cache.set(file, mod);
   const req = (spec) => {
     const base = spec.startsWith('@/') ? join(root, spec.slice(2)) : resolve(dirname(file), spec);
-    return loadTs(base.endsWith('.ts') ? base : `${base}.ts`);
+    if (base.endsWith('.ts')) return loadTs(base);
+    return loadTs(existsSync(`${base}.ts`) ? `${base}.ts` : join(base, 'index.ts')); // a folder → its index.ts
   };
   new Function('require', 'module', 'exports', outputText)(req, mod, mod.exports);
   return mod.exports;

@@ -103,6 +103,19 @@ export const iconArt = {
   // Home card: Geelo's village (the traditional house)
   village: pictureArt.aqal,
 
+  // Sheekooyin (stories): an open book
+  book: [
+    fill('M50,28 C40,20 22,18 8,22 L8,80 C22,76 40,78 50,86 Z', c.white),
+    fill('M50,28 C60,20 78,18 92,22 L92,80 C78,76 60,78 50,86 Z', c.white),
+    line('M16,36 C26,34 36,35 42,38', 3, c.blue),
+    line('M16,48 C26,46 36,47 42,50', 3, c.blue),
+    line('M16,60 C26,58 36,59 42,62', 3, c.blue),
+    line('M58,38 C64,35 74,34 84,36', 3, c.red),
+    line('M58,50 C64,47 74,46 84,48', 3, c.red),
+    line('M58,62 C64,59 74,58 84,60', 3, c.red),
+    fill('M8,80 C22,76 40,78 50,86 C60,78 78,76 92,80 L92,88 C78,84 60,86 50,94 C40,86 22,84 8,88 Z', c.orange, 3),
+  ],
+
   // The parent area button
   lock: [
     ...tube('M34,48 L34,32 C34,12 66,12 66,32 L66,48', 8, c.grayLight),

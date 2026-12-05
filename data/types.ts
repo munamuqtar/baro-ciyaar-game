@@ -45,3 +45,7 @@ export type IllustrationName =
   | 'ceel'
   | 'ubax'
   | 'dugsi';
+
+// Geelo's moods (drawn in components/geelo/geeloArt.ts). Listed here so
+// content files (like stories) can use them without importing components.
+export type GeeloMoodName = 'idle' | 'happy' | 'cheer' | 'thinking' | 'encourage' | 'wave' | 'sleep';

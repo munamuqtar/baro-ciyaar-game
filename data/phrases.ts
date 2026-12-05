@@ -18,6 +18,8 @@ export const phrases = {
   imisaAyaaJira: { text: 'Imisa ayaa jira?', audio: 'phrases/imisa-ayaa-jira' }, // counting quiz question
   dooroMidab: { text: 'Dooro midab!', audio: 'phrases/dooro-midab' }, // Midabada + Rinji open
   sooDhowow: { text: 'Soo dhowow!', audio: 'phrases/soo-dhowow' }, // Geelo says welcome on the home screen
+  dooroSheeko: { text: 'Dooro sheeko!', audio: 'phrases/dooro-sheeko' }, // stories list opens
+  anigaaAkhrinaya: { text: 'Anigaa akhrinaya', audio: 'phrases/anigaa-akhrinaya' }, // story mode: I read myself
   tuuladaGeelo: { text: 'Tuulada Geelo', audio: 'phrases/tuulada-geelo' }, // village screen opens
   xiddigoUruri: { text: 'Xiddigo badan ururi!', audio: 'phrases/xiddigo-ururi' }, // tapping a locked village item
   geeloDaalay: {

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { somaliColors } from '@/data/colors';
 import { letters } from '@/data/letters';
 import { numbers } from '@/data/numbers';
+import { stories } from '@/data/stories';
 import { resetProgress, useProgress, type StarGame } from '@/store/progress';
 import { usePlayTime } from '@/store/playTime';
 import { DAILY_LIMITS, updateSettings, useSettings } from '@/store/settings';
@@ -26,6 +27,7 @@ const GAMES: { id: StarGame; label: string; rounds: boolean }[] = [
   { id: 'letters', label: 'Xarfaha – Ciyaar', rounds: true },
   { id: 'counting', label: 'Tirinta – Ciyaar', rounds: true },
   { id: 'colors', label: 'Midabada – Ciyaar', rounds: true },
+  { id: 'stories', label: 'Sheekooyin – Su’aalo', rounds: true },
   { id: 'painting', label: 'Rinji', rounds: false },
 ];
 
@@ -62,6 +64,15 @@ export function ProgressSection() {
             <Text style={styles.cell}>–</Text>
           </View>
         ) : null}
+      </View>
+
+      <Text style={styles.label}>
+        Sheekooyinka la dhammeeyay: {p.finishedStories.length} / {stories.length}
+      </Text>
+      <View style={styles.chips}>
+        {stories.map((st) => (
+          <Chip key={st.id} text={st.title} on={p.finishedStories.includes(st.id)} />
+        ))}
       </View>
 
       <Text style={styles.label}>

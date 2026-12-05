@@ -20,10 +20,15 @@ const GAMES: { label: string; icon: IconName; color: string; href: Href }[] = [
   { label: 'Xarfaha', icon: 'letters', color: colors.xarfaha, href: '/xarfaha' },
   { label: 'Tirinta', icon: 'abacus', color: colors.tirinta, href: '/tirinta' },
   { label: 'Midabada', icon: 'palette', color: colors.midabada, href: '/midabada' },
-  { label: 'Tuulada', icon: 'village', color: palette.sunsetPink, href: '/tuulada' },
 ];
 
-// Home: sky and sand, Geelo waving hello, the three learning games and Geelo's village.
+// Smaller, side by side under the games.
+const EXTRAS: { label: string; icon: IconName; color: string; href: Href }[] = [
+  { label: 'Tuulada', icon: 'village', color: palette.sunsetPink, href: '/tuulada' },
+  { label: 'Sheekooyin', icon: 'book', color: colors.back, href: '/sheekooyin' },
+];
+
+// Home: sky and sand, Geelo waving hello, the three learning games, Geelo's village and stories.
 // A small lock (top left) leads to the parent area.
 export default function Home() {
   const { width, height } = useWindowDimensions();
@@ -98,13 +103,28 @@ export default function Home() {
                 label={g.label}
                 icon={g.icon}
                 color={g.color}
-                isNew={g.href === '/tuulada' && villageHasNew}
                 onPress={() => {
                   playSfx(sfx.tap);
                   router.push(g.href);
                 }}
               />
             ))}
+            <View style={styles.extras}>
+              {EXTRAS.map((g) => (
+                <GameCard
+                  key={g.label}
+                  compact
+                  label={g.label}
+                  icon={g.icon}
+                  color={g.color}
+                  isNew={g.href === '/tuulada' && villageHasNew}
+                  onPress={() => {
+                    playSfx(sfx.tap);
+                    router.push(g.href);
+                  }}
+                />
+              ))}
+            </View>
           </View>
         </ScrollView>
       </SafeAreaView>
@@ -154,5 +174,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     transform: [{ rotate: '45deg' }],
   },
+  extras: { flexDirection: 'row', gap: spacing.sm + 2 },
   cards: { gap: spacing.sm + 2, paddingHorizontal: SCREEN_PADDING, paddingTop: spacing.md },
 });

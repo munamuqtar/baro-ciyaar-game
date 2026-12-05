@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
-import { borderWidth, colors, MIN_TOUCH, pressedScale, radius, shadows, spacing, type } from '@/theme';
+import { borderWidth, colors, fontSize, MIN_TOUCH, pressedScale, radius, shadows, spacing, type } from '@/theme';
 import Icon, { type IconName } from '../illustrations/Icon';
 
 type Props = {
@@ -11,23 +11,24 @@ type Props = {
   color: string;
   onPress: () => void;
   isNew?: boolean; // shows a pulsing star: something new is waiting inside
+  compact?: boolean; // half width, smaller name (two cards side by side)
 };
 
 // A big illustrated card on the home screen: drawing in a white circle + name.
-export default function GameCard({ label, icon, color, onPress, isNew }: Props) {
+export default function GameCard({ label, icon, color, onPress, isNew, compact }: Props) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      style={({ pressed }) => [styles.card, { backgroundColor: color }, pressed && pressedScale.big]}>
+      style={({ pressed }) => [styles.card, compact && styles.compact, { backgroundColor: color }, pressed && pressedScale.big]}>
       <View style={styles.badge}>
         <Icon name={icon} size={54} />
       </View>
-      <Text style={styles.label} numberOfLines={1} adjustsFontSizeToFit>
+      <Text style={[styles.label, compact && styles.compactLabel]} numberOfLines={1} adjustsFontSizeToFit>
         {label}
       </Text>
-      <Icon name="arrowRight" size={34} tint={colors.white} />
+      {compact ? null : <Icon name="arrowRight" size={34} tint={colors.white} />}
       {isNew ? <NewStar /> : null}
     </Pressable>
   );
@@ -70,5 +71,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   label: { ...type.button, flex: 1 },
+  compact: { flex: 1, flexDirection: 'row', paddingHorizontal: spacing.sm, gap: spacing.sm },
+  compactLabel: { fontSize: fontSize.lg },
   newStar: { position: 'absolute', top: -spacing.md, right: -spacing.xs },
 });

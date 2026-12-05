@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# Azure key for audio:generate (never commit)
+.env

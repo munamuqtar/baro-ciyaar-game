@@ -63,7 +63,7 @@ export default function QuizScreen({ title, quiz, prompt, promptText, promptAudi
       <View style={styles.prompt}>
         {prompt}
         <View style={styles.promptRow}>
-          <Text style={styles.promptText} numberOfLines={1} adjustsFontSizeToFit>
+          <Text style={styles.promptText} numberOfLines={2} adjustsFontSizeToFit>
             {promptText}
           </Text>
           {/* the speaker only shows when the question is recorded, so it never does nothing */}
