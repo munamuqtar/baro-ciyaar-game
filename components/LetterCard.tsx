@@ -9,18 +9,20 @@ type Props = {
   size: number; // card width (and height)
   onPress: () => void;
   opened?: boolean; // shows a small ✓ badge
+  form?: 'both' | 'upper' | 'lower'; // "B b" (default), only "B", or only "b"
   style?: StyleProp<ViewStyle>;
 };
 
 // A big, rounded, colorful card showing "B b" (or "Sh sh").
-export default function LetterCard({ letter, color, size, onPress, opened, style }: Props) {
+export default function LetterCard({ letter, color, size, onPress, opened, style, form = 'both' }: Props) {
   const s = Math.max(size, MIN_TOUCH);
-  const twoChars = letter.upper.length > 1;
+  const label = form === 'upper' ? letter.upper : form === 'lower' ? letter.lower : `${letter.upper} ${letter.lower}`;
+  const ratio = form === 'both' ? (letter.upper.length > 1 ? 0.3 : 0.38) : letter.upper.length > 1 ? 0.42 : 0.55;
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${letter.upper} ${letter.lower}`}
+      accessibilityLabel={label}
       style={({ pressed }) => [
         styles.card,
         { width: s, height: s, backgroundColor: color },
@@ -28,10 +30,10 @@ export default function LetterCard({ letter, color, size, onPress, opened, style
         style,
       ]}>
       <Text
-        style={[styles.text, { fontSize: s * (twoChars ? 0.3 : 0.38) }]}
+        style={[styles.text, { fontSize: s * ratio }]}
         numberOfLines={1}
         adjustsFontSizeToFit>
-        {letter.upper} {letter.lower}
+        {label}
       </Text>
       {opened ? (
         <View style={styles.badge}>

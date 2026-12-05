@@ -8,41 +8,19 @@ import Celebration from '@/components/Celebration';
 import LetterCard, { letterColor } from '@/components/LetterCard';
 import ScreenHeader from '@/components/ScreenHeader';
 import { colors, MIN_TOUCH } from '@/components/theme';
-import { letters, type Letter } from '@/data/letters';
+import type { Letter } from '@/data/letters';
 import { phrases, quizPrompt, sfx } from '@/data/phrases';
+import { letterInForm, makeRound, type LetterForm } from '@/data/quiz';
 import { useBounce } from '@/hooks/useBounce';
-import { playSfx, playSound } from '@/hooks/useSound';
-import { addStars } from '@/store/progress';
-
-const QUESTIONS_PER_ROUND = 5;
-const OPTIONS_PER_QUESTION = 3;
-
-type Question = { answer: Letter; options: Letter[] };
-
-function shuffle<T>(items: T[]): T[] {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-// 5 different letters to find, each shown with 2 other random letters.
-function makeRound(): Question[] {
-  return shuffle(letters)
-    .slice(0, QUESTIONS_PER_ROUND)
-    .map((answer) => {
-      const others = shuffle(letters.filter((l) => l.id !== answer.id)).slice(0, OPTIONS_PER_QUESTION - 1);
-      return { answer, options: shuffle([answer, ...others]) };
-    });
-}
+import { hasSound, playSfx, playSound } from '@/hooks/useSound';
+import { addStars, finishQuizRound, getProgress } from '@/store/progress';
 
 type Feedback = 'none' | 'correct' | 'wrong';
 
-// Ciyaar: "Taabo xarafka B" → tap the right card. No losing, only stars.
+// Ciyaar: a big target letter at the top ("D") → find the same one below.
+// Works without audio; no losing, only stars.
 export default function CiyaarScreen() {
-  const [round, setRound] = useState(makeRound);
+  const [round, setRound] = useState(() => makeRound(getProgress().quizRounds));
   const [roundNumber, setRoundNumber] = useState(0);
   const [qIndex, setQIndex] = useState(0);
   const [earned, setEarned] = useState(0);
@@ -50,11 +28,12 @@ export default function CiyaarScreen() {
   const [feedbackCount, setFeedbackCount] = useState(0); // re-runs the pop animation
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const locked = useRef(false); // true while showing "Waa sax!" so fast double taps don't count twice
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
 
   const done = qIndex >= round.length;
   const question = round[Math.min(qIndex, round.length - 1)];
-  const prompt = quizPrompt(question.answer);
+  const prompt = quizPrompt(question.answer, question.form);
+  const canReplay = hasSound(prompt.audio);
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(setTimeout(fn, ms));
@@ -95,6 +74,7 @@ export default function CiyaarScreen() {
       const next = qIndex + 1;
       setQIndex(next);
       if (next >= round.length) {
+        finishQuizRound();
         playSfx(sfx.success);
         later(() => playSound(phrases.hambalyo.audio), 500);
       }
@@ -104,7 +84,7 @@ export default function CiyaarScreen() {
 
   const playAgain = () => {
     locked.current = false;
-    setRound(makeRound());
+    setRound(makeRound(getProgress().quizRounds));
     setRoundNumber((n) => n + 1);
     setQIndex(0);
     setEarned(0);
@@ -120,6 +100,7 @@ export default function CiyaarScreen() {
   }
 
   const cardSize = Math.max(MIN_TOUCH, Math.floor((Math.min(width, 600) - 32 - 2 * 14) / 3));
+  const targetSize = Math.max(110, Math.min(150, height * 0.17));
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -132,18 +113,27 @@ export default function CiyaarScreen() {
         ))}
       </View>
 
-      {/* The question, with a big button to hear it again */}
-      <View style={styles.promptRow}>
-        <Text style={styles.prompt} numberOfLines={2} adjustsFontSizeToFit>
-          Taabo xarafka <Text style={{ color: letterColor(question.answer) }}>{question.answer.upper}</Text>
-        </Text>
-        <Pressable
-          onPress={() => playSound(prompt.audio, sfx.tap)}
-          accessibilityRole="button"
-          accessibilityLabel={prompt.text}
-          style={({ pressed }) => [styles.replay, pressed && styles.pressed]}>
-          <Text style={styles.replayIcon}>🔊</Text>
-        </Pressable>
+      {/* The letter to find, big, plus the question text (and 🔊 when recorded) */}
+      <View style={styles.target}>
+        <TargetCard
+          key={`${roundNumber}-${qIndex}`}
+          text={letterInForm(question.answer, question.form)}
+          size={targetSize}
+        />
+        <View style={styles.promptRow}>
+          <Text style={styles.prompt} numberOfLines={1} adjustsFontSizeToFit>
+            {prompt.text}
+          </Text>
+          {canReplay ? (
+            <Pressable
+              onPress={() => playSound(prompt.audio)}
+              accessibilityRole="button"
+              accessibilityLabel={prompt.text}
+              style={({ pressed }) => [styles.replay, pressed && styles.pressed]}>
+              <Text style={styles.replayIcon}>🔊</Text>
+            </Pressable>
+          ) : null}
+        </View>
       </View>
 
       <View style={styles.cards}>
@@ -151,6 +141,7 @@ export default function CiyaarScreen() {
           <QuizOption
             key={`${roundNumber}-${qIndex}-${option.id}`}
             letter={option}
+            form={question.form}
             size={cardSize}
             onAnswer={answer}
           />
@@ -164,7 +155,28 @@ export default function CiyaarScreen() {
   );
 }
 
-function QuizOption({ letter, size, onAnswer }: { letter: Letter; size: number; onAnswer: (l: Letter) => boolean }) {
+// The big letter to find. White on purpose: if it had the answer's card color,
+// children could match colors instead of letter shapes.
+function TargetCard({ text, size }: { text: string; size: number }) {
+  const { style, popIn } = useBounce();
+
+  useEffect(() => {
+    popIn();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <Animated.View style={[styles.targetCard, { width: size, height: size }, style]}>
+      <Text style={[styles.targetText, { fontSize: size * (text.length > 1 ? 0.45 : 0.6) }]} numberOfLines={1} adjustsFontSizeToFit>
+        {text}
+      </Text>
+    </Animated.View>
+  );
+}
+
+type OptionProps = { letter: Letter; form: LetterForm; size: number; onAnswer: (l: Letter) => boolean };
+
+function QuizOption({ letter, form, size, onAnswer }: OptionProps) {
   const { style, popIn, bounce, shake } = useBounce();
 
   useEffect(() => {
@@ -176,6 +188,7 @@ function QuizOption({ letter, size, onAnswer }: { letter: Letter; size: number; 
     <Animated.View style={style}>
       <LetterCard
         letter={letter}
+        form={form}
         color={letterColor(letter)}
         size={size}
         style={{ height: size * 1.3 }}
@@ -206,15 +219,29 @@ const styles = StyleSheet.create({
   dot: { width: 18, height: 18, borderRadius: 9, backgroundColor: colors.muted },
   dotDone: { backgroundColor: colors.star },
   dotNow: { backgroundColor: colors.xarfaha, transform: [{ scale: 1.3 }] },
+  target: { alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 4 },
+  targetCard: {
+    borderRadius: 36,
+    borderWidth: 6,
+    borderColor: colors.xarfaha,
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  targetText: { fontWeight: '900', color: colors.text },
   promptRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    minHeight: MIN_TOUCH,
   },
-  prompt: { flexShrink: 1, fontSize: 34, fontWeight: '900', color: colors.text, textAlign: 'center' },
+  prompt: { flexShrink: 1, fontSize: 30, fontWeight: '900', color: colors.text, textAlign: 'center' },
   replay: {
     width: MIN_TOUCH,
     height: MIN_TOUCH,
@@ -235,7 +262,7 @@ const styles = StyleSheet.create({
     gap: 14,
     paddingHorizontal: 16,
   },
-  feedbackArea: { minHeight: 110, alignItems: 'center', justifyContent: 'center', paddingBottom: 20 },
+  feedbackArea: { minHeight: 96, alignItems: 'center', justifyContent: 'center', paddingBottom: 20 },
   banner: { paddingHorizontal: 28, paddingVertical: 16, borderRadius: 32 },
   bannerText: { fontSize: 30, fontWeight: '900', color: colors.white },
 });

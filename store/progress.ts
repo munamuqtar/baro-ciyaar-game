@@ -5,10 +5,11 @@ import { useSyncExternalStore } from 'react';
 export type Progress = {
   stars: number; // total stars earned in all games
   openedLetters: string[]; // letter ids the child has looked at, e.g. ["b", "sh"]
+  quizRounds: number; // finished Ciyaar rounds (early rounds are made easier)
 };
 
 const KEY = 'progress.v1';
-const EMPTY: Progress = { stars: 0, openedLetters: [] };
+const EMPTY: Progress = { stars: 0, openedLetters: [], quizRounds: 0 };
 
 function load(): Progress {
   try {
@@ -18,6 +19,7 @@ function load(): Progress {
     return {
       stars: typeof saved.stars === 'number' ? saved.stars : 0,
       openedLetters: Array.isArray(saved.openedLetters) ? saved.openedLetters : [],
+      quizRounds: typeof saved.quizRounds === 'number' ? saved.quizRounds : 0,
     };
   } catch (error) {
     console.warn('Could not load progress', error);
@@ -44,6 +46,15 @@ export function markLetterOpened(letterId: string) {
   if (!state.openedLetters.includes(letterId)) {
     update({ ...state, openedLetters: [...state.openedLetters, letterId] });
   }
+}
+
+export function finishQuizRound() {
+  update({ ...state, quizRounds: state.quizRounds + 1 });
+}
+
+/** Current progress, for code outside React (e.g. building a quiz round). */
+export function getProgress(): Progress {
+  return state;
 }
 
 function subscribe(listener: () => void) {
