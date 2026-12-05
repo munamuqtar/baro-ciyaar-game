@@ -6,13 +6,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ArrowNav from '@/components/ArrowNav';
 import ColorCircle from '@/components/ColorCircle';
+import Icon from '@/components/illustrations/Icon';
+import Illustration from '@/components/illustrations/Illustration';
 import ScreenHeader from '@/components/ScreenHeader';
-import { colors } from '@/components/theme';
 import { findColor, somaliColors } from '@/data/colors';
 import { sfx } from '@/data/phrases';
 import { useBounce } from '@/hooks/useBounce';
 import { playSfx, playSound, usePlayOnOpen } from '@/hooks/useSound';
 import { markColorOpened } from '@/store/progress';
+import { borderWidth, colors, fontSize, radius, SCREEN_PADDING, shadows, spacing, type } from '@/theme';
 
 // One color, very big: tap it to hear its name, tap the picture to hear the word.
 export default function ColorDetailScreen() {
@@ -39,7 +41,7 @@ export default function ColorDetailScreen() {
     router.setParams({ id: next.id });
   };
 
-  const bigSize = Math.min(width * 0.62, height * 0.27, 280);
+  const bigSize = Math.min(width * 0.6, height * 0.25, 260);
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -57,7 +59,10 @@ export default function ColorDetailScreen() {
           <Animated.View style={circleAnim.style}>
             <ColorCircle color={color} size={bigSize} />
           </Animated.View>
-          <Text style={styles.colorWord}>{color.word} 🔊</Text>
+          <View style={styles.wordRow}>
+            <Text style={styles.colorWord}>{color.word}</Text>
+            <Icon name="speaker" size={36} tint={colors.midabada} />
+          </View>
         </Pressable>
 
         <Pressable
@@ -68,7 +73,7 @@ export default function ColorDetailScreen() {
           accessibilityRole="button"
           accessibilityLabel={color.example.word}>
           <Animated.View style={[styles.wordCard, wordAnim.style]}>
-            <Text style={styles.emoji}>{color.example.emoji}</Text>
+            <Illustration name={color.example.picture} size={Math.min(120, height * 0.15)} />
             <Text style={styles.word}>{color.example.word}</Text>
           </Animated.View>
         </Pressable>
@@ -88,21 +93,21 @@ export default function ColorDetailScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  middle: { flex: 1, alignItems: 'center', justifyContent: 'space-evenly', paddingHorizontal: 16 },
-  center: { alignItems: 'center', gap: 8 },
-  colorWord: { fontSize: 40, fontWeight: '900', color: colors.text },
+  middle: { flex: 1, alignItems: 'center', justifyContent: 'space-evenly', paddingHorizontal: SCREEN_PADDING },
+  center: { alignItems: 'center', gap: spacing.sm },
+  wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  colorWord: { ...type.title, fontSize: fontSize.xxl },
   wordCard: {
     minWidth: 220,
-    minHeight: 150,
-    paddingHorizontal: 28,
-    paddingVertical: 10,
-    borderRadius: 36,
-    borderWidth: 6,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.xl,
+    borderWidth: borderWidth.thick,
     borderColor: colors.muted,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
+    ...shadows.sm,
   },
-  emoji: { fontSize: 80 },
-  word: { fontSize: 36, fontWeight: '900', color: colors.text },
+  word: { ...type.title, fontSize: fontSize.xxl - 4 },
 });

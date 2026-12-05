@@ -1,18 +1,21 @@
-import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, MIN_TOUCH } from './theme';
+import { borderWidth, colors, fontSize, MIN_TOUCH, pressedScale, radius, shadows, spacing, type } from '@/theme';
+import Icon, { type IconName } from './illustrations/Icon';
 
 type Props = {
   label: string;
   color: string;
-  emoji?: string;
+  icon?: IconName;
   onPress: () => void;
-  stacked?: boolean; // emoji above the label (for two buttons side by side)
+  stacked?: boolean; // icon above the label (for two buttons side by side)
+  iconSize?: number;
   style?: StyleProp<ViewStyle>;
 };
 
 // A big, rounded, colorful button that is easy for small children to tap.
-export default function BigButton({ label, color, emoji, onPress, stacked, style }: Props) {
+// The icon sits in a white circle, so every drawing stays clear on any color.
+export default function BigButton({ label, color, icon, onPress, stacked, iconSize = stacked ? 36 : 44, style }: Props) {
   return (
     <Pressable
       onPress={onPress}
@@ -22,10 +25,14 @@ export default function BigButton({ label, color, emoji, onPress, stacked, style
         styles.button,
         { backgroundColor: color },
         stacked && styles.stacked,
-        pressed && styles.pressed,
+        pressed && pressedScale.big,
         style,
       ]}>
-      {emoji ? <Text style={styles.emoji}>{emoji}</Text> : null}
+      {icon ? (
+        <View style={[styles.badge, { width: iconSize + 16, height: iconSize + 16 }]}>
+          <Icon name={icon} size={iconSize} tint={color} />
+        </View>
+      ) : null}
       <Text style={[styles.label, stacked && styles.stackedLabel]} numberOfLines={1} adjustsFontSizeToFit>
         {label}
       </Text>
@@ -35,41 +42,31 @@ export default function BigButton({ label, color, emoji, onPress, stacked, style
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: Math.max(MIN_TOUCH, 100),
-    borderRadius: 36,
-    paddingHorizontal: 28,
-    paddingVertical: 16,
+    minHeight: Math.max(MIN_TOUCH, 96),
+    borderRadius: radius.xl,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 16,
-    // soft shadow
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 4,
+    gap: spacing.lg,
+    borderBottomWidth: borderWidth.thick, // a darker "edge" makes it look pressable
+    borderColor: colors.border,
+    ...shadows.md,
   },
   stacked: {
     flexDirection: 'column',
-    gap: 2,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 30,
+    gap: spacing.xxs,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.lg,
   },
-  stackedLabel: {
-    fontSize: 26,
+  badge: {
+    borderRadius: radius.round,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  pressed: {
-    transform: [{ scale: 0.96 }],
-    opacity: 0.9,
-  },
-  emoji: {
-    fontSize: 40,
-  },
-  label: {
-    color: colors.white,
-    fontSize: 34,
-    fontWeight: '800',
-  },
+  label: { ...type.button },
+  stackedLabel: { fontSize: fontSize.lg },
 });

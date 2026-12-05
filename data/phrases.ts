@@ -17,6 +17,7 @@ export const phrases = {
   tiriGeela: { text: 'Tiri geela!', audio: 'phrases/tiri-geela' }, // counting screen opens
   imisaAyaaJira: { text: 'Imisa ayaa jira?', audio: 'phrases/imisa-ayaa-jira' }, // counting quiz question
   dooroMidab: { text: 'Dooro midab!', audio: 'phrases/dooro-midab' }, // Midabada + Rinji open
+  sooDhowow: { text: 'Soo dhowow!', audio: 'phrases/soo-dhowow' }, // Geelo says welcome on the home screen
 } satisfies Record<string, Phrase>;
 
 // "Taabo xarafka B" (or "... b") — the quiz question for one letter.

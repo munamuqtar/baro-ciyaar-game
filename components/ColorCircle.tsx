@@ -1,8 +1,8 @@
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import type { SomaliColor } from '@/data/colors';
+import { borderWidth, colors, shadows, spacing, type } from '@/theme';
 import CheckBadge from './CheckBadge';
-import { colors } from './theme';
 
 type Props = {
   color: SomaliColor;
@@ -36,16 +36,12 @@ export default function ColorCircle({ color, size, label, opened, selected, styl
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignItems: 'center', gap: 6 },
+  wrap: { alignItems: 'center', gap: spacing.xs },
   circle: {
-    borderWidth: 4,
-    borderColor: 'rgba(62, 39, 35, 0.18)',
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOpacity: 0.18,
-    shadowRadius: 5,
-    shadowOffset: { width: 0, height: 3 },
+    borderWidth: borderWidth.regular,
+    borderColor: colors.border,
+    ...shadows.md,
   },
-  selected: { borderWidth: 7, borderColor: colors.text },
-  label: { fontSize: 24, fontWeight: '900', color: colors.text },
+  selected: { borderWidth: borderWidth.thick + 1, borderColor: colors.text },
+  label: { ...type.heading },
 });

@@ -5,12 +5,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import BigButton from '@/components/BigButton';
 import ColorCircle from '@/components/ColorCircle';
 import ScreenHeader from '@/components/ScreenHeader';
-import { colors } from '@/components/theme';
 import { somaliColors, type SomaliColor } from '@/data/colors';
 import { phrases, sfx } from '@/data/phrases';
-import { GRID_GAP, SCREEN_PADDING, useCardSize } from '@/hooks/useCardSize';
+import { useCardSize } from '@/hooks/useCardSize';
 import { playSfx, usePlayOnOpen } from '@/hooks/useSound';
 import { useProgress } from '@/store/progress';
+import { colors, GRID_GAP, pressedScale, SCREEN_PADDING, spacing } from '@/theme';
 
 // Midabada: 6 big color circles with their Somali names. Tap one to learn it.
 export default function MidabadaScreen() {
@@ -35,7 +35,7 @@ export default function MidabadaScreen() {
             onPress={() => openColor(c)}
             accessibilityRole="button"
             accessibilityLabel={c.word}
-            style={({ pressed }) => pressed && styles.pressed}>
+            style={({ pressed }) => pressed && pressedScale.small}>
             <ColorCircle color={c} size={cardSize} label opened={openedColors.includes(c.id)} />
           </Pressable>
         ))}
@@ -45,7 +45,7 @@ export default function MidabadaScreen() {
         <BigButton
           stacked
           label="Ciyaar"
-          emoji="🎮"
+          icon="play"
           color={colors.midabada}
           style={styles.bottomButton}
           onPress={() => {
@@ -56,7 +56,7 @@ export default function MidabadaScreen() {
         <BigButton
           stacked
           label="Rinji"
-          emoji="🖌️"
+          icon="brush"
           color={colors.xarfaha}
           style={styles.bottomButton}
           onPress={() => {
@@ -76,19 +76,18 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     columnGap: GRID_GAP * 1.5,
-    rowGap: 20,
+    rowGap: spacing.xl,
     paddingHorizontal: SCREEN_PADDING,
-    paddingTop: 12,
-    paddingBottom: 16,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
     alignSelf: 'center',
   },
-  pressed: { transform: [{ scale: 0.94 }] },
   bottom: {
     flexDirection: 'row',
-    gap: 12,
+    gap: spacing.md,
     paddingHorizontal: SCREEN_PADDING,
-    paddingTop: 8,
-    paddingBottom: 12,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
   },
   bottomButton: { flex: 1 },
 });

@@ -1,8 +1,8 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 
 import { letters, type Letter } from '@/data/letters';
+import { cardColor } from '@/theme';
 import BigCard from './BigCard';
-import { cardColor } from './theme';
 
 export type LetterDisplay = 'both' | 'upper' | 'lower';
 

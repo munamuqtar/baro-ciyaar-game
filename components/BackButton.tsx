@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { playSfx } from '@/hooks/useSound';
 import { sfx } from '@/data/phrases';
-import { colors, MIN_TOUCH } from './theme';
+import { playSfx } from '@/hooks/useSound';
+import { colors, MIN_TOUCH, pressedScale, radius, shadows, spacing, type } from '@/theme';
+import Icon from './illustrations/Icon';
 
 export function goBack() {
   if (router.canGoBack()) router.back();
@@ -20,9 +21,11 @@ export default function BackButton() {
       }}
       accessibilityRole="button"
       accessibilityLabel="Dib u noqo"
-      hitSlop={8}
-      style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-      <Text style={styles.arrow}>⬅️</Text>
+      hitSlop={spacing.sm}
+      style={({ pressed }) => [styles.button, pressed && pressedScale.small]}>
+      <View style={styles.badge}>
+        <Icon name="arrowLeft" size={28} tint={colors.back} />
+      </View>
       <Text style={styles.label}>Dib u noqo</Text>
     </Pressable>
   );
@@ -32,15 +35,22 @@ const styles = StyleSheet.create({
   button: {
     minHeight: MIN_TOUCH,
     minWidth: MIN_TOUCH,
-    borderRadius: 40,
-    paddingHorizontal: 16,
+    borderRadius: radius.round,
+    paddingLeft: spacing.sm,
+    paddingRight: spacing.lg,
     backgroundColor: colors.back,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    elevation: 3,
+    gap: spacing.sm,
+    ...shadows.sm,
   },
-  pressed: { transform: [{ scale: 0.95 }] },
-  arrow: { fontSize: 26 },
-  label: { fontSize: 20, fontWeight: '800', color: colors.white },
+  badge: {
+    width: 46,
+    height: 46,
+    borderRadius: radius.round,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  label: { ...type.label, color: colors.white },
 });

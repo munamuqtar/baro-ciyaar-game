@@ -4,7 +4,6 @@ import Animated from 'react-native-reanimated';
 
 import ColorCircle from '@/components/ColorCircle';
 import QuizScreen, { AnswerCard } from '@/components/QuizScreen';
-import { colors } from '@/components/theme';
 import type { SomaliColor } from '@/data/colors';
 import { makeColorRound, type ColorQuestion } from '@/data/colorQuiz';
 import { colorPrompt } from '@/data/phrases';
@@ -12,6 +11,7 @@ import { useBounce } from '@/hooks/useBounce';
 import { useCardSize } from '@/hooks/useCardSize';
 import { useQuizRound } from '@/hooks/useQuizRound';
 import { finishQuizRound, quizRoundsPlayed } from '@/store/progress';
+import { borderWidth, colors, fontSize, radius, shadows, spacing, type } from '@/theme';
 
 // Midabada Ciyaar: "Taabo midabka cas" → tap the red circle.
 // The color is also shown at the top, so it works without audio.
@@ -67,14 +67,14 @@ const styles = StyleSheet.create({
   target: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
-    paddingHorizontal: 24,
-    paddingVertical: 14,
-    borderRadius: 36,
-    borderWidth: 6,
+    gap: spacing.lg,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    borderRadius: radius.xl,
+    borderWidth: borderWidth.thick,
     borderColor: colors.midabada,
-    backgroundColor: colors.white,
-    elevation: 5,
+    backgroundColor: colors.surface,
+    ...shadows.md,
   },
-  targetWord: { fontSize: 42, fontWeight: '900', color: colors.text },
+  targetWord: { ...type.title, fontSize: fontSize.huge - 6 },
 });

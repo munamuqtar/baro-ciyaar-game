@@ -1,4 +1,4 @@
-import type { AudioKey } from './types';
+import type { AudioKey, IllustrationName } from './types';
 
 export type Letter = {
   id: string; // also used in audio file names, e.g. "sh" → assets/audio/letters/sh.mp3
@@ -6,7 +6,7 @@ export type Letter = {
   lower: string; // e.g. "b" or "kh"
   type: 'shibbane' | 'shaqal'; // consonant | vowel
   word: string; // simple Somali example word
-  emoji: string; // placeholder picture for the word (until real drawings exist)
+  picture: IllustrationName; // drawing of the word (components/illustrations/pictures.ts)
   english: string; // developer note only — never shown to children
   audio: AudioKey; // the letter sound
   wordAudio: AudioKey; // the example word spoken
@@ -15,8 +15,7 @@ export type Letter = {
 const letter = (
   upper: string,
   type: Letter['type'],
-  word: string,
-  emoji: string,
+  word: IllustrationName, // the word is also the drawing's name
   english: string,
 ): Letter => {
   const id = upper.toLowerCase();
@@ -26,7 +25,7 @@ const letter = (
     lower: id,
     type,
     word,
-    emoji,
+    picture: word,
     english,
     audio: `letters/${id}`,
     wordAudio: `words/${word}`,
@@ -35,36 +34,36 @@ const letter = (
 
 // The 21 Somali consonants (shibbanayaal), in alphabet order.
 export const consonants: Letter[] = [
-  letter('B', 'shibbane', 'bisad', '🐱', 'cat'),
-  letter('T', 'shibbane', 'tufaax', '🍎', 'apple'),
-  letter('J', 'shibbane', 'jiir', '🐭', 'mouse'),
-  letter('X', 'shibbane', 'xidig', '⭐', 'star'),
-  letter('Kh', 'shibbane', 'khudaar', '🥕', 'vegetables'),
-  letter('D', 'shibbane', 'digaag', '🐔', 'chicken'),
-  letter('R', 'shibbane', 'rah', '🐸', 'frog'),
-  letter('S', 'shibbane', 'subag', '🧈', 'butter'),
-  letter('Sh', 'shibbane', 'shimbir', '🐦', 'bird'),
-  letter('Dh', 'shibbane', 'dhagax', '🪨', 'stone'),
-  letter('C', 'shibbane', 'caano', '🥛', 'milk'),
-  letter('G', 'shibbane', 'geel', '🐪', 'camel'),
-  letter('F', 'shibbane', 'faras', '🐎', 'horse'),
-  letter('Q', 'shibbane', 'qalin', '✏️', 'pen'),
-  letter('K', 'shibbane', 'kubad', '⚽', 'ball'),
-  letter('L', 'shibbane', 'libaax', '🦁', 'lion'),
-  letter('M', 'shibbane', 'moos', '🍌', 'banana'),
-  letter('N', 'shibbane', 'nal', '💡', 'lamp'),
-  letter('W', 'shibbane', 'wan', '🐏', 'ram (male sheep)'),
-  letter('H', 'shibbane', 'hooyo', '👩', 'mother'),
-  letter('Y', 'shibbane', 'yaxaas', '🐊', 'crocodile'),
+  letter('B', 'shibbane', 'bisad', 'cat'),
+  letter('T', 'shibbane', 'tufaax', 'apple'),
+  letter('J', 'shibbane', 'jiir', 'mouse'),
+  letter('X', 'shibbane', 'xidig', 'star'),
+  letter('Kh', 'shibbane', 'khudaar', 'vegetables'),
+  letter('D', 'shibbane', 'digaag', 'chicken'),
+  letter('R', 'shibbane', 'rah', 'frog'),
+  letter('S', 'shibbane', 'subag', 'butter'),
+  letter('Sh', 'shibbane', 'shimbir', 'bird'),
+  letter('Dh', 'shibbane', 'dhagax', 'stone'),
+  letter('C', 'shibbane', 'caano', 'milk'),
+  letter('G', 'shibbane', 'geel', 'camel'),
+  letter('F', 'shibbane', 'faras', 'horse'),
+  letter('Q', 'shibbane', 'qalin', 'pen'),
+  letter('K', 'shibbane', 'kubad', 'ball'),
+  letter('L', 'shibbane', 'libaax', 'lion'),
+  letter('M', 'shibbane', 'moos', 'banana'),
+  letter('N', 'shibbane', 'nal', 'lamp'),
+  letter('W', 'shibbane', 'wan', 'ram (male sheep)'),
+  letter('H', 'shibbane', 'hooyo', 'mother'),
+  letter('Y', 'shibbane', 'yaxaas', 'crocodile'),
 ];
 
 // The 5 Somali vowels (shaqallo).
 export const vowels: Letter[] = [
-  letter('A', 'shaqal', 'aabbe', '👨', 'father'),
-  letter('E', 'shaqal', 'eey', '🐕', 'dog'),
-  letter('I', 'shaqal', 'ilig', '🦷', 'tooth'),
-  letter('O', 'shaqal', 'oday', '👴', 'old man'),
-  letter('U', 'shaqal', 'ukun', '🥚', 'egg'),
+  letter('A', 'shaqal', 'aabbe', 'father'),
+  letter('E', 'shaqal', 'eey', 'dog'),
+  letter('I', 'shaqal', 'ilig', 'tooth'),
+  letter('O', 'shaqal', 'oday', 'old man'),
+  letter('U', 'shaqal', 'ukun', 'egg'),
 ];
 
 export const letters: Letter[] = [...consonants, ...vowels];

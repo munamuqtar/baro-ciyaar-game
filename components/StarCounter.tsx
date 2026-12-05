@@ -4,9 +4,10 @@ import Animated from 'react-native-reanimated';
 
 import { useBounce } from '@/hooks/useBounce';
 import { useProgress } from '@/store/progress';
-import { colors } from './theme';
+import { borderWidth, colors, fontSize, radius, spacing, type } from '@/theme';
+import Icon from './illustrations/Icon';
 
-// "⭐ 12" — total stars. Jumps a little whenever the number goes up.
+// "★ 12" — total stars. Jumps a little whenever the number goes up.
 export default function StarCounter() {
   const { stars } = useProgress();
   const { style, bounce } = useBounce();
@@ -18,7 +19,7 @@ export default function StarCounter() {
 
   return (
     <Animated.View style={[styles.pill, style]} accessibilityLabel={`${stars} xiddigood`}>
-      <Text style={styles.star}>⭐</Text>
+      <Icon name="star" size={32} />
       <Text style={styles.count}>{stars}</Text>
     </Animated.View>
   );
@@ -28,14 +29,14 @@ const styles = StyleSheet.create({
   pill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 30,
-    backgroundColor: colors.white,
-    borderWidth: 4,
+    gap: spacing.xs,
+    paddingLeft: spacing.sm,
+    paddingRight: spacing.lg,
+    paddingVertical: spacing.xs,
+    borderRadius: radius.round,
+    backgroundColor: colors.surface,
+    borderWidth: borderWidth.regular,
     borderColor: colors.star,
   },
-  star: { fontSize: 26 },
-  count: { fontSize: 26, fontWeight: '900', color: colors.text },
+  count: { ...type.title, fontSize: fontSize.lg },
 });

@@ -7,17 +7,16 @@ import BigButton from '@/components/BigButton';
 import ColorCircle from '@/components/ColorCircle';
 import PopBanner from '@/components/PopBanner';
 import ScreenHeader from '@/components/ScreenHeader';
-import { colors, MIN_TOUCH } from '@/components/theme';
 import { findColor, somaliColors, type SomaliColor } from '@/data/colors';
 import { phrases, sfx } from '@/data/phrases';
 import { PICTURE_SIZE, pictures } from '@/data/pictures';
-import { SCREEN_PADDING } from '@/hooks/useCardSize';
 import { playSfx, playSound, usePlayOnOpen } from '@/hooks/useSound';
 import { addStars } from '@/store/progress';
+import { colors, MIN_TOUCH, radius, SCREEN_PADDING, shadows, spacing } from '@/theme';
 
-const UNPAINTED = '#ECE6D8'; // light sand, so white paint still looks different
-const OUTLINE = colors.text;
-const PALETTE_GAP = 12;
+const UNPAINTED = colors.unpainted; // light sand, so white paint still looks different
+const OUTLINE = colors.outline;
+const PALETTE_GAP = spacing.md;
 
 // Rinji: free painting. Pick a color, tap an area to fill it. No right or wrong.
 // Coloring every area of a picture gives 1 star (once per picture per visit).
@@ -68,7 +67,7 @@ export default function RinjiScreen() {
     const { width, height } = e.nativeEvent.layout;
     setBox({ width, height });
   };
-  const size = Math.max(0, Math.min(box.width - SCREEN_PADDING * 2, box.height - 8, 520));
+  const size = Math.max(0, Math.min(box.width - SCREEN_PADDING * 2, box.height - spacing.sm, 520));
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -78,7 +77,7 @@ export default function RinjiScreen() {
       <View style={styles.pictureArea} onLayout={onLayout}>
         {size > 0 ? (
           <View style={[styles.paper, { width: size, height: size }]}>
-            <Svg width={size - 16} height={size - 16} viewBox={`0 0 ${PICTURE_SIZE} ${PICTURE_SIZE}`}>
+            <Svg width={size - spacing.lg} height={size - spacing.lg} viewBox={`0 0 ${PICTURE_SIZE} ${PICTURE_SIZE}`}>
               {picture.areas.map((a) => (
                 <Path
                   key={a.id}
@@ -95,14 +94,14 @@ export default function RinjiScreen() {
         ) : null}
         {rewardKey > 0 ? (
           <View style={styles.reward} pointerEvents="none">
-            <PopBanner key={rewardKey} text="Hambalyo! +1 ⭐" />
+            <PopBanner key={rewardKey} text="Hambalyo! +1" icon="star" />
           </View>
         ) : null}
       </View>
 
       <View style={styles.actions}>
-        <BigButton label="Tirtir" emoji="🧽" color={colors.back} onPress={clear} style={styles.action} />
-        <BigButton label="Sawir kale" emoji="➡️" color={colors.tirinta} onPress={nextPicture} style={styles.action} />
+        <BigButton label="Tirtir" icon="eraser" iconSize={30} color={colors.back} onPress={clear} style={styles.action} />
+        <BigButton label="Sawir kale" icon="picture" iconSize={30} color={colors.tirinta} onPress={nextPicture} style={styles.action} />
       </View>
 
       {/* Palette: 6 colors in 2 rows of 3 */}
@@ -131,26 +130,28 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   pictureArea: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   paper: {
-    backgroundColor: colors.white,
-    borderRadius: 28,
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOpacity: 0.12,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 3 },
+    ...shadows.md,
   },
-  reward: { position: 'absolute', bottom: 12 },
-  actions: { flexDirection: 'row', gap: 12, paddingHorizontal: SCREEN_PADDING, paddingTop: 10 },
-  action: { flex: 1, minHeight: MIN_TOUCH, paddingHorizontal: 12, paddingVertical: 6, gap: 8, borderRadius: 30 },
+  reward: { position: 'absolute', bottom: spacing.md },
+  actions: { flexDirection: 'row', gap: spacing.md, paddingHorizontal: SCREEN_PADDING, paddingTop: spacing.sm },
+  action: {
+    flex: 1,
+    minHeight: MIN_TOUCH,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    gap: spacing.sm,
+    borderRadius: radius.round,
+  },
   palette: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: PALETTE_GAP,
     alignSelf: 'center',
-    paddingTop: 12,
-    paddingBottom: 12,
+    paddingVertical: spacing.md,
   },
   selected: { transform: [{ scale: 1.08 }] },
 });

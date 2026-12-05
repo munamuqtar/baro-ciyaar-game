@@ -6,12 +6,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import BigButton from '@/components/BigButton';
 import LetterCard, { letterColor } from '@/components/LetterCard';
 import ScreenHeader from '@/components/ScreenHeader';
-import { colors, MIN_TOUCH } from '@/components/theme';
 import { consonants, vowels, type Letter } from '@/data/letters';
 import { phrases, sfx } from '@/data/phrases';
-import { SCREEN_PADDING as PADDING, useCardSize } from '@/hooks/useCardSize';
+import { useCardSize } from '@/hooks/useCardSize';
 import { playSfx, playSound, usePlayOnOpen } from '@/hooks/useSound';
 import { useProgress } from '@/store/progress';
+import { colors, GRID_GAP as GAP, MIN_TOUCH, radius, SCREEN_PADDING as PADDING, shadows, spacing, type } from '@/theme';
 
 type Tab = Letter['type'];
 
@@ -19,8 +19,6 @@ const TABS: { id: Tab; label: string; sample: string; phrase: { audio: string } 
   { id: 'shibbane', label: 'Shibbanayaal', sample: 'B T J', phrase: phrases.shibbanayaal },
   { id: 'shaqal', label: 'Shaqallo', sample: 'A E I', phrase: phrases.shaqallo },
 ];
-
-const GAP = 12;
 
 // Xarfaha: pick consonants or vowels, then tap a big letter card.
 export default function XarfahaScreen() {
@@ -80,7 +78,7 @@ export default function XarfahaScreen() {
         <BigButton
           stacked
           label="Isku dar"
-          emoji="🧩"
+          icon="puzzle"
           color={colors.tirinta}
           style={styles.bottomButton}
           onPress={() => {
@@ -91,7 +89,7 @@ export default function XarfahaScreen() {
         <BigButton
           stacked
           label="Ciyaar"
-          emoji="🎮"
+          icon="play"
           color={colors.midabada}
           style={styles.bottomButton}
           onPress={() => {
@@ -108,37 +106,37 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   tabs: {
     flexDirection: 'row',
-    gap: 10,
+    gap: spacing.sm,
     paddingHorizontal: PADDING,
-    paddingBottom: 12,
+    paddingBottom: spacing.md,
   },
   tab: {
     flex: 1,
     minHeight: MIN_TOUCH,
-    borderRadius: 24,
+    borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 8,
+    paddingHorizontal: spacing.sm,
   },
-  tabActive: { backgroundColor: colors.xarfaha, elevation: 3 },
+  tabActive: { backgroundColor: colors.xarfaha, ...shadows.sm },
   tabIdle: { backgroundColor: colors.muted },
-  tabLabel: { fontSize: 22, fontWeight: '900', color: colors.text },
-  tabSample: { fontSize: 16, fontWeight: '800', color: colors.text, opacity: 0.8 },
-  tabLabelActive: { color: colors.white, opacity: 1 },
+  tabLabel: { ...type.heading },
+  tabSample: { ...type.small, color: colors.textSoft },
+  tabLabelActive: { color: colors.white },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: GAP,
     paddingHorizontal: PADDING,
-    paddingBottom: 16,
+    paddingBottom: spacing.lg,
     alignSelf: 'center',
   },
   bottom: {
     flexDirection: 'row',
-    gap: 12,
+    gap: spacing.md,
     paddingHorizontal: PADDING,
-    paddingTop: 8,
-    paddingBottom: 12,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
   },
   bottomButton: { flex: 1 },
 });

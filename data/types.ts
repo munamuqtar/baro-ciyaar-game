@@ -3,3 +3,40 @@
 // If that file does not exist yet, the app simply stays silent.
 // Run `npm run audio` after adding recordings (see docs/AUDIO_LIST.md).
 export type AudioKey = string;
+
+// The name of a drawing in components/illustrations/pictures.ts.
+// Data files point to a drawing by name, so content stays separate from art.
+export type IllustrationName =
+  // letter example words
+  | 'bisad'
+  | 'tufaax'
+  | 'jiir'
+  | 'xidig'
+  | 'khudaar'
+  | 'digaag'
+  | 'rah'
+  | 'subag'
+  | 'shimbir'
+  | 'dhagax'
+  | 'caano'
+  | 'geel'
+  | 'faras'
+  | 'qalin'
+  | 'kubad'
+  | 'libaax'
+  | 'moos'
+  | 'nal'
+  | 'wan'
+  | 'hooyo'
+  | 'yaxaas'
+  | 'aabbe'
+  | 'eey'
+  | 'ilig'
+  | 'oday'
+  | 'ukun'
+  // counting animals (geel and shimbir are shared with the letters)
+  | 'ri'
+  // color example objects (tufaax, moos and caano are shared with the letters)
+  | 'biyo'
+  | 'geed'
+  | 'habeen';

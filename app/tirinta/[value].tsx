@@ -6,15 +6,27 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ArrowNav from '@/components/ArrowNav';
 import CountItem from '@/components/CountItem';
+import Icon from '@/components/illustrations/Icon';
 import PopBanner from '@/components/PopBanner';
 import ScreenHeader from '@/components/ScreenHeader';
-import { colors, MIN_TOUCH, numberColor } from '@/components/theme';
 import { findNumber, numbers, type SomaliNumber } from '@/data/numbers';
 import { phrases, sfx } from '@/data/phrases';
 import { useBounce } from '@/hooks/useBounce';
-import { SCREEN_PADDING } from '@/hooks/useCardSize';
 import { playSfx, playSound, usePlayOnOpen } from '@/hooks/useSound';
 import { markNumberOpened } from '@/store/progress';
+import {
+  borderWidth,
+  colors,
+  fontSize,
+  MIN_TOUCH,
+  numberColor,
+  pressedScale,
+  radius,
+  SCREEN_PADDING,
+  shadows,
+  spacing,
+  type,
+} from '@/theme';
 
 // Tiri: the number big at the top, and that many camels to count by tapping.
 export default function CountScreen() {
@@ -81,7 +93,7 @@ type BoardProps = {
   onDone: () => void;
 };
 
-const GAP = 10;
+const GAP = spacing.sm;
 
 // Neat rows of at most 4, at most 3 rows: 5 → 3+2, 7 → 4+3, 9 → 3+3+3, 10 → 4+4+2.
 function layoutFor(count: number) {
@@ -165,7 +177,7 @@ function CountingBoard({ number, color, target, onDone }: BoardProps) {
               <Text style={[styles.counterWord, done && styles.white]}>{shown.word}</Text>
             </>
           ) : (
-            <Text style={styles.counterHint}>👆</Text>
+            <Icon name="hand" size={56} />
           )}
         </Animated.View>
       </View>
@@ -176,7 +188,7 @@ function CountingBoard({ number, color, target, onDone }: BoardProps) {
             {order.map((o, i) => (
               <CountItem
                 key={i}
-                emoji="🐪"
+                picture="geel"
                 size={size}
                 color={color}
                 order={o}
@@ -189,13 +201,13 @@ function CountingBoard({ number, color, target, onDone }: BoardProps) {
 
         {done ? (
           <View style={styles.doneRow}>
-            <PopBanner text="Waa sax! 🌟" />
+            <PopBanner text="Waa sax!" icon="star" />
             <Pressable
               onPress={restart}
               accessibilityRole="button"
               accessibilityLabel="Mar kale"
-              style={({ pressed }) => [styles.again, pressed && { transform: [{ scale: 0.92 }] }]}>
-              <Text style={styles.againIcon}>🔁</Text>
+              style={({ pressed }) => [styles.again, pressed && pressedScale.small]}>
+              <Icon name="again" size={46} />
             </Pressable>
           </View>
         ) : null}
@@ -210,51 +222,51 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 20,
+    gap: spacing.xl,
     paddingHorizontal: SCREEN_PADDING,
-    paddingBottom: 8,
+    paddingBottom: spacing.sm,
   },
   digitCard: {
     width: 130,
     height: 120,
-    borderRadius: 32,
+    borderRadius: radius.xl,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 5,
+    borderBottomWidth: borderWidth.thick,
+    borderColor: colors.border,
+    ...shadows.md,
   },
-  digit: { fontSize: 64, fontWeight: '900', color: colors.white, lineHeight: 70 },
-  digitWord: { fontSize: 22, fontWeight: '900', color: colors.white },
+  digit: { ...type.display, fontSize: fontSize.giant },
+  digitWord: { ...type.label, color: colors.white, marginTop: -spacing.sm },
   counter: {
     width: 110,
     height: 110,
-    borderRadius: 55,
-    borderWidth: 6,
-    backgroundColor: colors.white,
+    borderRadius: radius.round,
+    borderWidth: borderWidth.thick,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  counterDigit: { fontSize: 44, fontWeight: '900', color: colors.text, lineHeight: 50 },
-  counterWord: { fontSize: 18, fontWeight: '800', color: colors.text },
-  counterHint: { fontSize: 44 },
+  counterDigit: { ...type.title, fontSize: fontSize.huge, marginBottom: -spacing.sm },
+  counterWord: { ...type.small, marginTop: -spacing.xs },
   white: { color: colors.white },
   area: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: SCREEN_PADDING },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
   doneRow: {
     position: 'absolute',
-    bottom: 4,
+    bottom: spacing.xs,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: spacing.md,
   },
   again: {
     width: MIN_TOUCH,
     height: MIN_TOUCH,
-    borderRadius: MIN_TOUCH / 2,
-    backgroundColor: colors.white,
-    borderWidth: 4,
+    borderRadius: radius.round,
+    backgroundColor: colors.surface,
+    borderWidth: borderWidth.regular,
     borderColor: colors.success,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  againIcon: { fontSize: 34 },
 });

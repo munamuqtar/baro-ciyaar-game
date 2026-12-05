@@ -9,11 +9,13 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import type { IllustrationName } from '@/data/types';
 import { useBounce } from '@/hooks/useBounce';
-import { colors } from './theme';
+import { borderWidth, colors, fontSize, radius, type } from '@/theme';
+import Illustration from './illustrations/Illustration';
 
 type Props = {
-  emoji: string;
+  picture: IllustrationName;
   size: number;
   color: string;
   order: number | null; // which number this one got when counted (null = not counted yet)
@@ -23,7 +25,7 @@ type Props = {
 
 // One thing to count (a camel): faded until tapped, then it lights up,
 // bounces and shows its number.
-export default function CountItem({ emoji, size, color, order, hint, onPress }: Props) {
+export default function CountItem({ picture, size, color, order, hint, onPress }: Props) {
   const { style: bounceStyle, bounce, popIn } = useBounce();
   const pulse = useSharedValue(1);
   const pulseStyle = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }] }));
@@ -59,7 +61,9 @@ export default function CountItem({ emoji, size, color, order, hint, onPress }: 
             counted ? { backgroundColor: color } : styles.idle,
             bounceStyle,
           ]}>
-          <Text style={[{ fontSize: size * 0.55 }, !counted && styles.faded]}>{emoji}</Text>
+          <View style={!counted && styles.faded}>
+            <Illustration name={picture} size={size * 0.72} />
+          </View>
           {counted ? (
             <View style={[styles.badge, { borderColor: color }]}>
               <Text style={[styles.badgeText, { color }]}>{order}</Text>
@@ -73,20 +77,25 @@ export default function CountItem({ emoji, size, color, order, hint, onPress }: 
 
 const styles = StyleSheet.create({
   item: { alignItems: 'center', justifyContent: 'center' },
-  idle: { backgroundColor: colors.muted, borderWidth: 3, borderColor: colors.white, borderStyle: 'dashed' },
-  faded: { opacity: 0.3 },
+  idle: {
+    backgroundColor: colors.muted,
+    borderWidth: borderWidth.thin + 1,
+    borderColor: colors.surface,
+    borderStyle: 'dashed',
+  },
+  faded: { opacity: 0.45 },
   badge: {
     position: 'absolute',
     bottom: -4,
     right: -4,
-    minWidth: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 3,
-    backgroundColor: colors.white,
+    minWidth: 34,
+    height: 34,
+    borderRadius: radius.round,
+    borderWidth: borderWidth.thin + 1,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 4,
   },
-  badgeText: { fontSize: 18, fontWeight: '900' },
+  badgeText: { ...type.title, fontSize: fontSize.md },
 });

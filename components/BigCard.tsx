@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
+import { borderWidth, colors, fontSize, MIN_TOUCH, pressedScale, radius, shadows, spacing, type } from '@/theme';
 import CheckBadge from './CheckBadge';
-import { colors, MIN_TOUCH } from './theme';
 
 type Props = {
   label: string; // the big text, e.g. "B b" or "3"
@@ -28,14 +28,14 @@ export default function BigCard({ label, sublabel, color, width, height, fontRat
       style={({ pressed }) => [
         styles.card,
         { width: w, height: h, backgroundColor: color },
-        pressed && styles.pressed,
+        pressed && pressedScale.small,
         style,
       ]}>
       <Text style={[styles.label, { fontSize: w * fontRatio }]} numberOfLines={1} adjustsFontSizeToFit>
         {label}
       </Text>
       {sublabel ? (
-        <Text style={[styles.sublabel, { fontSize: Math.max(16, w * 0.17) }]} numberOfLines={1} adjustsFontSizeToFit>
+        <Text style={[styles.sublabel, { fontSize: Math.max(fontSize.sm, w * 0.17) }]} numberOfLines={1} adjustsFontSizeToFit>
           {sublabel}
         </Text>
       ) : null}
@@ -46,17 +46,14 @@ export default function BigCard({ label, sublabel, color, width, height, fontRat
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 24,
+    borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 6,
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 3 },
+    paddingHorizontal: spacing.xs,
+    borderBottomWidth: borderWidth.thick, // darker bottom edge: looks like a toy block
+    borderColor: colors.border,
+    ...shadows.md,
   },
-  pressed: { transform: [{ scale: 0.94 }] },
-  label: { color: colors.white, fontWeight: '900' },
-  sublabel: { color: colors.white, fontWeight: '800', marginTop: -4 },
+  label: { ...type.display },
+  sublabel: { ...type.label, color: colors.white, marginTop: -spacing.sm },
 });

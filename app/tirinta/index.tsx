@@ -5,12 +5,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import BigButton from '@/components/BigButton';
 import BigCard from '@/components/BigCard';
 import ScreenHeader from '@/components/ScreenHeader';
-import { colors, numberColor } from '@/components/theme';
 import { numbers, type SomaliNumber } from '@/data/numbers';
 import { phrases, sfx } from '@/data/phrases';
-import { GRID_GAP, SCREEN_PADDING, useCardSize } from '@/hooks/useCardSize';
+import { useCardSize } from '@/hooks/useCardSize';
 import { playSfx, usePlayOnOpen } from '@/hooks/useSound';
 import { useProgress } from '@/store/progress';
+import { colors, GRID_GAP, numberColor, SCREEN_PADDING, spacing } from '@/theme';
 
 // Tirinta: 10 big number cards ("3" / "saddex"). Tap one to count camels.
 export default function TirintaScreen() {
@@ -46,7 +46,7 @@ export default function TirintaScreen() {
       <View style={styles.bottom}>
         <BigButton
           label="Ciyaar"
-          emoji="🎮"
+          icon="play"
           color={colors.midabada}
           onPress={() => {
             playSfx(sfx.tap);
@@ -66,9 +66,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center', // the 10 sits in the middle of the last row
     gap: GRID_GAP,
     paddingHorizontal: SCREEN_PADDING,
-    paddingTop: 4,
-    paddingBottom: 16,
+    paddingTop: spacing.xs,
+    paddingBottom: spacing.lg,
     alignSelf: 'center',
   },
-  bottom: { paddingHorizontal: SCREEN_PADDING, paddingTop: 8, paddingBottom: 12 },
+  bottom: { paddingHorizontal: SCREEN_PADDING, paddingTop: spacing.sm, paddingBottom: spacing.md },
 });

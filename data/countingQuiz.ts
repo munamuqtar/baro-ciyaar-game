@@ -1,10 +1,11 @@
 import { numbers, type SomaliNumber } from './numbers';
 import { pickOne, shuffle } from './random';
+import type { IllustrationName } from './types';
 
 export type CountingQuestion = {
   answer: SomaliNumber; // how many animals are shown
   options: number[]; // 3 numbers, smallest first (e.g. 2, 4, 5)
-  animal: string; // emoji shown `answer.value` times
+  animal: IllustrationName; // drawing shown `answer.value` times
 };
 
 export const COUNTING_QUESTIONS_PER_ROUND = 5;
@@ -12,8 +13,8 @@ export const COUNTING_QUESTIONS_PER_ROUND = 5;
 // Highest number for each question: start easy (1–5), then 1–10.
 export const COUNTING_RANGES = [5, 5, 5, 10, 10];
 
-// Old, widely supported emojis only (they show on cheap/old Android phones too).
-export const ANIMALS = ['🐪', '🐐', '🐦'];
+// Camel, goat, bird.
+export const ANIMALS: IllustrationName[] = ['geel', 'ri', 'shimbir'];
 
 export function makeCountingRound(): CountingQuestion[] {
   const used = new Set<number>();

@@ -4,7 +4,6 @@ import Animated from 'react-native-reanimated';
 
 import { letterColor, letterFontRatio, letterLabel } from '@/components/LetterCard';
 import QuizScreen, { AnswerCard } from '@/components/QuizScreen';
-import { colors } from '@/components/theme';
 import type { Letter } from '@/data/letters';
 import { makeLetterRound, type LetterQuestion } from '@/data/letterQuiz';
 import { quizPrompt } from '@/data/phrases';
@@ -12,6 +11,7 @@ import { useBounce } from '@/hooks/useBounce';
 import { useCardSize } from '@/hooks/useCardSize';
 import { useQuizRound } from '@/hooks/useQuizRound';
 import { finishQuizRound, quizRoundsPlayed } from '@/store/progress';
+import { borderWidth, colors, radius, shadows, type } from '@/theme';
 
 // Xarfaha Ciyaar: a big target letter at the top ("D") → find the same one below.
 // Works without audio; no losing, only stars.
@@ -37,7 +37,7 @@ export default function LetterQuizScreen() {
         <TargetCard
           key={quiz.questionKey}
           text={letterLabel(question.answer, question.form)}
-          size={Math.max(110, Math.min(150, height * 0.17))}
+          size={Math.max(100, Math.min(140, height * 0.15))}
         />
       }>
       {question.options.map((option) => (
@@ -75,17 +75,13 @@ function TargetCard({ text, size }: { text: string; size: number }) {
 
 const styles = StyleSheet.create({
   targetCard: {
-    borderRadius: 36,
-    borderWidth: 6,
+    borderRadius: radius.xl,
+    borderWidth: borderWidth.thick,
     borderColor: colors.xarfaha,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 4 },
+    ...shadows.md,
   },
-  targetText: { fontWeight: '900', color: colors.text },
+  targetText: { ...type.display, color: colors.text },
 });

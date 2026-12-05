@@ -6,14 +6,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { AudioKey } from '@/data/types';
 import { useBounce } from '@/hooks/useBounce';
-import { GRID_GAP, SCREEN_PADDING } from '@/hooks/useCardSize';
 import type { Feedback } from '@/hooks/useQuizRound';
 import { hasSound, playSound } from '@/hooks/useSound';
+import { borderWidth, colors, GRID_GAP, MIN_TOUCH, pressedScale, radius, SCREEN_PADDING, spacing, type } from '@/theme';
 import BigCard from './BigCard';
 import Celebration from './Celebration';
+import Geelo, { type GeeloMood } from './geelo/Geelo';
+import Icon from './illustrations/Icon';
 import PopBanner from './PopBanner';
 import ScreenHeader from './ScreenHeader';
-import { colors, MIN_TOUCH } from './theme';
 
 type Props = {
   title: string;
@@ -32,8 +33,13 @@ type Props = {
   children: ReactNode; // the answer cards (use <AnswerCard />)
 };
 
+// Geelo reacts to the child: thinks while waiting, hops when right,
+// and nods kindly ("you can do it!") when wrong.
+const GEELO_MOOD: Record<Feedback, GeeloMood> = { none: 'thinking', correct: 'happy', wrong: 'encourage' };
+const GEELO_SIZE = 104;
+
 // Shared layout for every Ciyaar quiz: header, progress dots, the prompt,
-// the answer cards, gentle feedback — and the Hambalyo! screen at the end.
+// the answer cards, Geelo with gentle feedback — and the Hambalyo! screen at the end.
 export default function QuizScreen({ title, quiz, prompt, promptText, promptAudio, children }: Props) {
   if (quiz.done) {
     return (
@@ -60,14 +66,14 @@ export default function QuizScreen({ title, quiz, prompt, promptText, promptAudi
           <Text style={styles.promptText} numberOfLines={1} adjustsFontSizeToFit>
             {promptText}
           </Text>
-          {/* 🔊 only when the question is recorded, so it never does nothing */}
+          {/* the speaker only shows when the question is recorded, so it never does nothing */}
           {hasSound(promptAudio) ? (
             <Pressable
               onPress={() => playSound(promptAudio)}
               accessibilityRole="button"
               accessibilityLabel={promptText}
-              style={({ pressed }) => [styles.replay, pressed && styles.pressed]}>
-              <Text style={styles.replayIcon}>🔊</Text>
+              style={({ pressed }) => [styles.replay, pressed && pressedScale.small]}>
+              <Icon name="speaker" size={44} tint={colors.xarfaha} />
             </Pressable>
           ) : null}
         </View>
@@ -76,13 +82,17 @@ export default function QuizScreen({ title, quiz, prompt, promptText, promptAudi
       <View style={styles.answers}>{children}</View>
 
       <View style={styles.feedbackArea}>
-        {quiz.feedback !== 'none' ? (
-          <PopBanner
-            key={quiz.feedbackCount}
-            text={quiz.feedback === 'correct' ? 'Waa sax! 🌟' : 'Isku day mar kale!'}
-            color={quiz.feedback === 'correct' ? colors.success : colors.gentle}
-          />
-        ) : null}
+        <Geelo size={GEELO_SIZE} mood={GEELO_MOOD[quiz.feedback]} replay={quiz.feedbackCount} />
+        <View style={styles.bubble}>
+          {quiz.feedback !== 'none' ? (
+            <PopBanner
+              key={quiz.feedbackCount}
+              text={quiz.feedback === 'correct' ? 'Waa sax!' : 'Isku day mar kale!'}
+              icon={quiz.feedback === 'correct' ? 'star' : undefined}
+              color={quiz.feedback === 'correct' ? colors.success : colors.gentle}
+            />
+          ) : null}
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -127,7 +137,7 @@ export function AnswerCard({ label, color, size, fontRatio = 0.55, onAnswer, chi
           label={label ?? ''}
           color={color ?? colors.xarfaha}
           width={size}
-          height={size * 1.3}
+          height={size * 1.25}
           fontRatio={fontRatio}
           onPress={onPress}
         />
@@ -138,31 +148,29 @@ export function AnswerCard({ label, color, size, fontRatio = 0.55, onAnswer, chi
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  dots: { flexDirection: 'row', justifyContent: 'center', gap: 10, paddingVertical: 8 },
-  dot: { width: 18, height: 18, borderRadius: 9, backgroundColor: colors.muted },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: spacing.sm, paddingVertical: spacing.xs },
+  dot: { width: 18, height: 18, borderRadius: radius.round, backgroundColor: colors.muted },
   dotDone: { backgroundColor: colors.star },
   dotNow: { backgroundColor: colors.xarfaha, transform: [{ scale: 1.3 }] },
-  prompt: { alignItems: 'center', gap: 8, paddingHorizontal: SCREEN_PADDING, paddingTop: 4 },
+  prompt: { alignItems: 'center', gap: spacing.xs, paddingHorizontal: SCREEN_PADDING, paddingTop: spacing.xs },
   promptRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 12,
+    gap: spacing.md,
     minHeight: MIN_TOUCH,
   },
-  promptText: { flexShrink: 1, fontSize: 30, fontWeight: '900', color: colors.text, textAlign: 'center' },
+  promptText: { ...type.title, flexShrink: 1, textAlign: 'center' },
   replay: {
     width: MIN_TOUCH,
     height: MIN_TOUCH,
-    borderRadius: MIN_TOUCH / 2,
-    backgroundColor: colors.white,
-    borderWidth: 4,
+    borderRadius: radius.round,
+    backgroundColor: colors.surface,
+    borderWidth: borderWidth.regular,
     borderColor: colors.xarfaha,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  replayIcon: { fontSize: 34 },
-  pressed: { transform: [{ scale: 0.92 }] },
   answers: {
     flex: 1,
     flexDirection: 'row',
@@ -172,5 +180,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: SCREEN_PADDING,
   },
   customAnswer: { alignItems: 'center', justifyContent: 'center' },
-  feedbackArea: { minHeight: 96, alignItems: 'center', justifyContent: 'center', paddingBottom: 20 },
+  feedbackArea: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: SCREEN_PADDING,
+    paddingBottom: spacing.md,
+    minHeight: GEELO_SIZE + spacing.md,
+  },
+  bubble: { flex: 1, alignItems: 'flex-start' },
 });

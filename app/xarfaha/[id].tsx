@@ -6,13 +6,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ArrowNav from '@/components/ArrowNav';
 import { letterColor } from '@/components/LetterCard';
+import Icon from '@/components/illustrations/Icon';
+import Illustration from '@/components/illustrations/Illustration';
 import ScreenHeader from '@/components/ScreenHeader';
-import { colors } from '@/components/theme';
 import { consonants, findLetter, letters, vowels } from '@/data/letters';
 import { sfx } from '@/data/phrases';
 import { useBounce } from '@/hooks/useBounce';
 import { playSfx, playSound, usePlayOnOpen } from '@/hooks/useSound';
 import { markLetterOpened } from '@/store/progress';
+import { borderWidth, colors, fontSize, radius, SCREEN_PADDING, shadows, spacing, type } from '@/theme';
 
 // One letter, very big: tap it to hear it, tap the picture to hear the word.
 export default function LetterDetailScreen() {
@@ -45,6 +47,7 @@ export default function LetterDetailScreen() {
 
   const bigSize = Math.min(width * 0.72, height * 0.3, 320);
   const twoChars = letter.upper.length > 1;
+  const pictureSize = Math.min(130, height * 0.16);
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -64,7 +67,9 @@ export default function LetterDetailScreen() {
               {letter.upper}
               <Text style={styles.letterLower}> {letter.lower}</Text>
             </Text>
-            <Text style={styles.speaker}>🔊</Text>
+            <View style={styles.speaker}>
+              <Icon name="speaker" size={30} tint={colors.white} />
+            </View>
           </Animated.View>
         </Pressable>
 
@@ -76,7 +81,7 @@ export default function LetterDetailScreen() {
           accessibilityRole="button"
           accessibilityLabel={letter.word}>
           <Animated.View style={[styles.wordCard, { borderColor: color }, wordAnim.style]}>
-            <Text style={styles.emoji}>{letter.emoji}</Text>
+            <Illustration name={letter.picture} size={pictureSize} />
             <Text style={styles.word}>
               <Text style={{ color }}>{letter.lower}</Text>
               {letter.word.slice(letter.lower.length)}
@@ -102,32 +107,29 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'space-evenly',
-    paddingHorizontal: 16,
+    paddingHorizontal: SCREEN_PADDING,
   },
   letterBox: {
-    borderRadius: 48,
+    borderRadius: radius.xxl,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
-    shadowColor: '#000',
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 5 },
+    borderBottomWidth: borderWidth.thick + 2,
+    borderColor: colors.border,
+    ...shadows.lg,
   },
-  letterText: { color: colors.white, fontWeight: '900' },
+  letterText: { ...type.display },
   letterLower: { opacity: 0.85 },
-  speaker: { position: 'absolute', bottom: 10, right: 14, fontSize: 26 },
+  speaker: { position: 'absolute', bottom: spacing.sm, right: spacing.md },
   wordCard: {
     minWidth: 220,
-    minHeight: 160,
-    paddingHorizontal: 28,
-    paddingVertical: 12,
-    borderRadius: 36,
-    borderWidth: 6,
-    backgroundColor: colors.white,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.xl,
+    borderWidth: borderWidth.thick,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
+    ...shadows.sm,
   },
-  emoji: { fontSize: 84 },
-  word: { fontSize: 38, fontWeight: '900', color: colors.text },
+  word: { ...type.title, fontSize: fontSize.xxl },
 });

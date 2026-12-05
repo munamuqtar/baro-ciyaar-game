@@ -1,12 +1,13 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { colors } from './theme';
+import { borderWidth, colors, radius, spacing } from '@/theme';
+import Icon from './illustrations/Icon';
 
 // Small ✓ in the corner of something the child has already opened.
 export default function CheckBadge() {
   return (
     <View style={styles.badge}>
-      <Text style={styles.check}>✓</Text>
+      <Icon name="check" size={20} />
     </View>
   );
 }
@@ -14,16 +15,15 @@ export default function CheckBadge() {
 const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
-    top: 6,
-    right: 6,
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: colors.white,
-    borderWidth: 1,
+    top: spacing.xs,
+    right: spacing.xs,
+    width: 28,
+    height: 28,
+    borderRadius: radius.round,
+    backgroundColor: colors.surface,
+    borderWidth: borderWidth.thin,
     borderColor: colors.muted,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  check: { fontSize: 16, fontWeight: '900', color: colors.success },
 });

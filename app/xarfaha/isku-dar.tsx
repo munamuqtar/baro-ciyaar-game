@@ -5,12 +5,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import LetterCard, { letterColor } from '@/components/LetterCard';
 import ScreenHeader from '@/components/ScreenHeader';
-import { colors, MIN_TOUCH } from '@/components/theme';
 import { consonants, findLetter } from '@/data/letters';
 import { phrases, sfx } from '@/data/phrases';
 import { syllableRowsFor, type Syllable } from '@/data/syllables';
 import { useBounce } from '@/hooks/useBounce';
 import { playSound, usePlayOnOpen } from '@/hooks/useSound';
+import { borderWidth, colors, fontSize, MIN_TOUCH, radius, SCREEN_PADDING, shadows, spacing, type } from '@/theme';
 
 // Isku dar: pick a consonant, then tap the syllables it makes with each vowel.
 export default function IskuDarScreen() {
@@ -128,29 +128,29 @@ function SyllableTile({ syllable, color, selected, flex, onPress }: TileProps) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  picker: { gap: 10, paddingHorizontal: 16, paddingVertical: 8 },
-  pickerActive: { borderWidth: 5, borderColor: colors.text, transform: [{ scale: 1.05 }] },
+  picker: { gap: spacing.sm, paddingHorizontal: SCREEN_PADDING, paddingVertical: spacing.sm },
+  pickerActive: { borderWidth: borderWidth.thick - 1, borderColor: colors.text, transform: [{ scale: 1.05 }] },
   pickerIdle: { opacity: 0.75 },
   equation: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
-    paddingVertical: 6,
+    gap: spacing.sm,
+    paddingVertical: spacing.xs,
   },
-  eqPart: { fontSize: 40, fontWeight: '900', color: colors.text },
-  eqSign: { fontSize: 32, fontWeight: '900', color: colors.text, opacity: 0.5 },
-  eqResult: { fontSize: 46, fontWeight: '900', color: colors.text },
-  rows: { gap: 12, paddingHorizontal: 16, paddingBottom: 20, paddingTop: 4 },
-  row: { flexDirection: 'row', gap: 12 },
+  eqPart: { ...type.title, fontSize: fontSize.huge - 8 },
+  eqSign: { ...type.title, color: colors.textSoft },
+  eqResult: { ...type.title, fontSize: fontSize.huge },
+  rows: { gap: spacing.md, paddingHorizontal: SCREEN_PADDING, paddingBottom: spacing.xl, paddingTop: spacing.xs },
+  row: { flexDirection: 'row', gap: spacing.md },
   tile: {
     minHeight: MIN_TOUCH + 4,
-    borderRadius: 26,
+    borderRadius: radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 3,
+    ...shadows.sm,
   },
-  tileIdle: { borderWidth: 5, borderColor: 'transparent' },
-  tileSelected: { borderWidth: 5, borderColor: colors.text },
-  tileText: { fontSize: 38, fontWeight: '900', color: colors.white },
+  tileIdle: { borderWidth: borderWidth.thick - 1, borderColor: 'transparent' },
+  tileSelected: { borderWidth: borderWidth.thick - 1, borderColor: colors.text },
+  tileText: { ...type.display, fontSize: fontSize.xxl },
 });
