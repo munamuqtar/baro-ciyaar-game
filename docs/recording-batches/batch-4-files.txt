@@ -1,0 +1,15 @@
+assets/audio/words/aqal.mp3
+assets/audio/words/ceel.mp3
+assets/audio/words/ari.mp3
+assets/audio/words/ubax.mp3
+assets/audio/words/dugsi.mp3
+assets/audio/words/shimbiro.mp3
+assets/audio/prompts/heshay-aqal.mp3
+assets/audio/prompts/heshay-geed.mp3
+assets/audio/prompts/heshay-ceel.mp3
+assets/audio/prompts/heshay-ari.mp3
+assets/audio/prompts/heshay-geel.mp3
+assets/audio/prompts/heshay-ubax.mp3
+assets/audio/prompts/heshay-dugsi.mp3
+assets/audio/prompts/heshay-shimbiro.mp3
+assets/audio/prompts/heshay-faras.mp3

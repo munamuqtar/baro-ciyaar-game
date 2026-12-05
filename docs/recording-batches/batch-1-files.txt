@@ -1,0 +1,16 @@
+assets/audio/phrases/taabo-xaraf.mp3
+assets/audio/phrases/shibbanayaal.mp3
+assets/audio/phrases/shaqallo.mp3
+assets/audio/phrases/dooro-xaraf.mp3
+assets/audio/phrases/waa-sax.mp3
+assets/audio/phrases/isku-day.mp3
+assets/audio/phrases/hambalyo.mp3
+assets/audio/phrases/dooro-tiro.mp3
+assets/audio/phrases/tiri-geela.mp3
+assets/audio/phrases/dooro-midab.mp3
+assets/audio/phrases/soo-dhowow.mp3
+assets/audio/phrases/dooro-sheeko.mp3
+assets/audio/phrases/anigaa-akhrinaya.mp3
+assets/audio/phrases/tuulada-geelo.mp3
+assets/audio/phrases/xiddigo-ururi.mp3
+assets/audio/phrases/geelo-daalay.mp3

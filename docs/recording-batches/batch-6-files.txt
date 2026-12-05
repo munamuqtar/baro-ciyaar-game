@@ -1,0 +1,17 @@
+assets/audio/stories/waxarka/p1_s1.mp3
+assets/audio/stories/waxarka/p1_s2.mp3
+assets/audio/stories/waxarka/p2_s1.mp3
+assets/audio/stories/waxarka/p2_s2.mp3
+assets/audio/stories/waxarka/p3_s1.mp3
+assets/audio/stories/waxarka/p4_s1.mp3
+assets/audio/stories/waxarka/p4_s2.mp3
+assets/audio/stories/waxarka/p5_s1.mp3
+assets/audio/stories/waxarka/p5_s2.mp3
+assets/audio/stories/waxarka/p6_s1.mp3
+assets/audio/stories/waxarka/p6_s2.mp3
+assets/audio/stories/waxarka/p7_s1.mp3
+assets/audio/stories/waxarka/p7_s2.mp3
+assets/audio/stories/waxarka/p8_s1.mp3
+assets/audio/stories/waxarka/p8_s2.mp3
+assets/audio/stories/waxarka/q1.mp3
+assets/audio/stories/waxarka/q2.mp3

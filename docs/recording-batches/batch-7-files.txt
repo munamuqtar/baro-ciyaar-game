@@ -1,0 +1,17 @@
+assets/audio/stories/dugsi/p1_s1.mp3
+assets/audio/stories/dugsi/p2_s1.mp3
+assets/audio/stories/dugsi/p2_s2.mp3
+assets/audio/stories/dugsi/p3_s1.mp3
+assets/audio/stories/dugsi/p4_s1.mp3
+assets/audio/stories/dugsi/p4_s2.mp3
+assets/audio/stories/dugsi/p5_s1.mp3
+assets/audio/stories/dugsi/p5_s2.mp3
+assets/audio/stories/dugsi/p6_s1.mp3
+assets/audio/stories/dugsi/p6_s2.mp3
+assets/audio/stories/dugsi/p7_s1.mp3
+assets/audio/stories/dugsi/p7_s2.mp3
+assets/audio/stories/dugsi/p8_s1.mp3
+assets/audio/stories/dugsi/p8_s2.mp3
+assets/audio/stories/dugsi/q1.mp3
+assets/audio/stories/dugsi/q2.mp3
+assets/audio/stories/dugsi/q3.mp3
