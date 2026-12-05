@@ -1,7 +1,7 @@
-import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { goBack } from './BackButton';
 import BigButton from './BigButton';
 import { colors } from './theme';
 
@@ -13,14 +13,6 @@ type Props = {
 
 // Shared layout for a topic screen: big title + "Dib u noqo" (go back) button.
 export default function TopicScreen({ title, color, emoji }: Props) {
-  const goBack = () => {
-    if (router.canGoBack()) {
-      router.back();
-    } else {
-      router.replace('/');
-    }
-  };
-
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: color }]}>
       <View style={styles.center}>

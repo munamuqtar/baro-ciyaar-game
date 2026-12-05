@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors, MIN_TOUCH } from './theme';
 
@@ -7,10 +7,12 @@ type Props = {
   color: string;
   emoji?: string;
   onPress: () => void;
+  stacked?: boolean; // emoji above the label (for two buttons side by side)
+  style?: StyleProp<ViewStyle>;
 };
 
 // A big, rounded, colorful button that is easy for small children to tap.
-export default function BigButton({ label, color, emoji, onPress }: Props) {
+export default function BigButton({ label, color, emoji, onPress, stacked, style }: Props) {
   return (
     <Pressable
       onPress={onPress}
@@ -19,10 +21,14 @@ export default function BigButton({ label, color, emoji, onPress }: Props) {
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: color },
+        stacked && styles.stacked,
         pressed && styles.pressed,
+        style,
       ]}>
       {emoji ? <Text style={styles.emoji}>{emoji}</Text> : null}
-      <Text style={styles.label}>{label}</Text>
+      <Text style={[styles.label, stacked && styles.stackedLabel]} numberOfLines={1} adjustsFontSizeToFit>
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -43,6 +49,16 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 4 },
     elevation: 4,
+  },
+  stacked: {
+    flexDirection: 'column',
+    gap: 2,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 30,
+  },
+  stackedLabel: {
+    fontSize: 26,
   },
   pressed: {
     transform: [{ scale: 0.96 }],
