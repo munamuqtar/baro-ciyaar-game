@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { somaliColors } from '@/data/colors';
 import { letters } from '@/data/letters';
 import { numbers } from '@/data/numbers';
+import { ENGINE_CATEGORIES } from '@/data/categories';
 import { stories } from '@/data/stories';
 import { resetProgress, useProgress, type StarGame } from '@/store/progress';
 import { usePlayTime } from '@/store/playTime';
@@ -29,6 +30,7 @@ const GAMES: { id: StarGame; label: string; rounds: boolean }[] = [
   { id: 'colors', label: 'Midabada – Ciyaar', rounds: true },
   { id: 'stories', label: 'Sheekooyin – Su’aalo', rounds: true },
   { id: 'painting', label: 'Rinji', rounds: false },
+  ...ENGINE_CATEGORIES.map((c) => ({ id: `cat:${c.id}` as StarGame, label: `${c.title} – Ciyaar`, rounds: true })),
 ];
 
 export function ProgressSection() {
@@ -65,6 +67,22 @@ export function ProgressSection() {
           </View>
         ) : null}
       </View>
+
+      {ENGINE_CATEGORIES.map((c) => {
+        const opened = p.openedItems[c.id] ?? [];
+        return (
+          <View key={c.id} style={styles.chipsBlock}>
+            <Text style={styles.label}>
+              {c.title}: {opened.length} / {c.items.length}
+            </Text>
+            <View style={styles.chips}>
+              {c.items.map((i) => (
+                <Chip key={i.id} text={i.word} on={opened.includes(i.id)} />
+              ))}
+            </View>
+          </View>
+        );
+      })}
 
       <Text style={styles.label}>
         Sheekooyinka la dhammeeyay: {p.finishedStories.length} / {stories.length}
@@ -249,6 +267,7 @@ const styles = StyleSheet.create({
   cellWide: { ...type.small, flex: 2 },
   cell: { ...type.small, flex: 1, textAlign: 'center' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
+  chipsBlock: { gap: spacing.xs },
   chip: { minWidth: 36, height: 36, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xs },
   chipOn: { backgroundColor: colors.success },
   chipOff: { backgroundColor: colors.muted },

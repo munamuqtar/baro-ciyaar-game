@@ -1,0 +1,27 @@
+import { item, type EngineCategory } from './types';
+
+// Jirkayga (my body). DRAFT word list — waiting for corrections.
+const C = 'jirkayga';
+
+export const jirkayga: EngineCategory = {
+  kind: 'engine',
+  id: C,
+  title: 'Jirkayga',
+  color: 'pink',
+  ages: ['3-5'],
+  art: { picture: 'gacan' },
+  quizTarget: 'picture',
+  intro: { text: 'Jirkayga', audio: `categories/${C}/title` },
+  items: [
+    item(C, 'madax', 'madax', 'madax', 'madaxa'),
+    item(C, 'indho', 'indho', 'indho', 'indhaha'),
+    item(C, 'dheg', 'dheg', 'dheg', 'dhegta'),
+    item(C, 'san', 'san', 'san', 'sanka'),
+    item(C, 'af', 'af', 'af', 'afka'),
+    item(C, 'gacan', 'gacan', 'gacan', 'gacanta'),
+    item(C, 'cag', 'cag', 'cag', 'cagta'),
+    item(C, 'ilig', 'ilig', 'ilig', 'iligga'),
+    item(C, 'timo', 'timo', 'timo', 'timaha'),
+    item(C, 'calool', 'calool', 'calool', 'caloosha'),
+  ],
+};

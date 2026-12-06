@@ -10,12 +10,13 @@ type Props = {
   onPress: () => void;
   stacked?: boolean; // icon above the label (for two buttons side by side)
   iconSize?: number;
+  textColor?: string; // default white (use dark text on light colors such as yellow)
   style?: StyleProp<ViewStyle>;
 };
 
 // A big, rounded, colorful button that is easy for small children to tap.
 // The icon sits in a white circle, so every drawing stays clear on any color.
-export default function BigButton({ label, color, icon, onPress, stacked, iconSize = stacked ? 36 : 44, style }: Props) {
+export default function BigButton({ label, color, icon, onPress, stacked, iconSize = stacked ? 36 : 44, textColor, style }: Props) {
   return (
     <Pressable
       onPress={onPress}
@@ -33,7 +34,7 @@ export default function BigButton({ label, color, icon, onPress, stacked, iconSi
           <Icon name={icon} size={iconSize} tint={color} />
         </View>
       ) : null}
-      <Text style={[styles.label, stacked && styles.stackedLabel]} numberOfLines={1} adjustsFontSizeToFit>
+      <Text style={[styles.label, stacked && styles.stackedLabel, textColor ? { color: textColor } : null]} numberOfLines={1} adjustsFontSizeToFit>
         {label}
       </Text>
     </Pressable>

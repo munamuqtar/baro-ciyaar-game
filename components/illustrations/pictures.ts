@@ -81,6 +81,22 @@ const flower = (cx: number, cy: number, color: string): Shape[] => [
   fill(circle(cx, cy, 5), c.yellow, 3),
 ];
 
+// A soft yellow glow behind the body part a picture is about.
+const glow = (cx: number, cy: number, rx: number, ry: number): Shape[] => [
+  flat(ellipse(cx, cy, rx + 6, ry + 6), c.yellow, 0.35),
+  flat(ellipse(cx, cy, rx, ry), c.yellow, 0.55),
+];
+
+// A child's face (front), used by the body pictures.
+const childFace = (cx: number, cy: number, r: number): Shape[] => [
+  fill(circle(cx - r * 0.98, cy + r * 0.05, r * 0.2), c.skin, 3),
+  fill(circle(cx + r * 0.98, cy + r * 0.05, r * 0.2), c.skin, 3),
+  fill(circle(cx, cy, r), c.skin),
+  ...eye(cx - r * 0.35, cy, r * 0.12),
+  ...eye(cx + r * 0.35, cy, r * 0.12),
+  smile(cx, cy + r * 0.42, r * 0.25),
+];
+
 export const pictureArt: Record<IllustrationName, Shape[]> = {
   bisad: [
     ...tube('M70,84 Q92,82 86,60', 7, c.orange), // tail
@@ -496,5 +512,168 @@ export const pictureArt: Record<IllustrationName, Shape[]> = {
     fill(rrect(42, 64, 16, 26, 3), c.brown),
     fill(rrect(20, 58, 14, 14, 2), c.blueLight, 3),
     fill(rrect(66, 58, 14, 14, 2), c.blueLight, 3),
+  ],
+
+  lo: [
+    ...tube('M20,46 Q12,56 14,72', 3, c.white),
+    fill(ellipse(14, 74, 3, 5), c.hair, 2.5),
+    ...legs([28, 38, 60, 70], 58, 88, c.white, 7),
+    ...[28, 38, 60, 70].map((x) => flat(rrect(x - 4.5, 85, 9, 6, 2), c.grayDark)),
+    fill(ellipse(48, 50, 30, 17), c.white),
+    flat(ellipse(36, 46, 9, 7, -20), c.brownDark),
+    flat(ellipse(58, 56, 8, 6, 15), c.brownDark),
+    fill(ellipse(50, 67, 7, 4), c.pink, 3),
+    fill(ellipse(80, 40, 13, 11), c.white),
+    flat(ellipse(84, 36, 6, 6), c.brownDark),
+    fill(ellipse(88, 50, 10, 7), c.pink),
+    flat(circle(85, 50, 1.6), c.outline),
+    flat(circle(91, 50, 1.6), c.outline),
+    ...tube('M72,31 Q66,24 70,20', 3, c.cream),
+    ...tube('M88,30 Q94,23 90,19', 3, c.cream),
+    fill(ellipse(68, 36, 7, 3.5, -20), c.white, 3),
+    ...eye(78, 38, 2.6),
+  ],
+
+  maroodi: [
+    ...tube('M14,48 Q8,56 10,64', 3, c.gray),
+    ...legs([28, 42, 58, 70], 60, 86, c.gray, 11),
+    ...[28, 42, 58, 70].map((x) => flat(rrect(x - 6.5, 84, 13, 5, 2), c.grayLight)),
+    fill(ellipse(46, 50, 33, 22), c.gray),
+    ...tube('M84,52 Q90,72 80,80 Q74,82 74,76', 8, c.gray),
+    fill(ellipse(80, 40, 16, 15), c.gray),
+    fill('M70,30 C54,26 50,52 64,60 C72,62 74,50 72,40 Z', c.grayLight),
+    fill('M86,56 Q92,58 94,54 L90,52 Z', c.white, 2.5),
+    ...eye(84, 36, 2.8),
+  ],
+
+  madax: [...glow(50, 46, 34, 34), fill('M24,40 C22,14 78,14 76,40 C70,28 30,28 24,40 Z', c.hair), ...childFace(50, 48, 26), fill(rrect(36, 76, 28, 20, 8), c.blue)],
+
+  indho: [
+    fill(rrect(8, 26, 84, 48, 22), c.skin),
+    line('M18,36 Q30,28 42,36', 4, c.hair),
+    line('M58,36 Q70,28 82,36', 4, c.hair),
+    fill('M16,52 Q30,38 44,52 Q30,64 16,52 Z', c.white, 3),
+    fill('M56,52 Q70,38 84,52 Q70,64 56,52 Z', c.white, 3),
+    flat(circle(30, 52, 6.5), c.brown),
+    flat(circle(70, 52, 6.5), c.brown),
+    flat(circle(30, 52, 3.5), c.outline),
+    flat(circle(70, 52, 3.5), c.outline),
+    flat(circle(32, 50, 1.6), c.white),
+    flat(circle(72, 50, 1.6), c.white),
+  ],
+
+  san: [
+    fill(ellipse(50, 50, 38, 42), c.skin),
+    flat(circle(50, 52, 18), c.yellow, 0.45),
+    fill('M44,26 C44,42 34,52 36,60 C38,68 62,68 64,60 C66,52 56,42 56,26 Z', c.tan),
+    flat(ellipse(43, 60, 3.5, 2.5), c.brownDark),
+    flat(ellipse(57, 60, 3.5, 2.5), c.brownDark),
+    shine(52, 40, 2, 5),
+  ],
+
+  af: [
+    fill(ellipse(50, 50, 40, 36), c.skin),
+    fill('M24,44 Q50,34 76,44 Q72,76 50,78 Q28,76 24,44 Z', c.redDark),
+    fill('M30,46 Q50,40 70,46 L68,54 Q50,50 32,54 Z', c.white, 2.5),
+    flat(ellipse(50, 68, 12, 6), c.pinkDark),
+    line('M24,44 Q50,34 76,44', 4),
+    ...cheeks(40, 34),
+  ],
+
+  gacan: [
+    ...glow(50, 56, 34, 36),
+    fill(
+      'M30,92 L30,58 Q20,46 14,40 Q10,34 16,32 Q22,30 28,40 L32,44 L32,18 Q32,12 37,12 Q42,12 42,18 L42,40 L44,12 Q44,6 49,6 Q54,6 54,12 L54,40 L56,16 Q56,10 61,10 Q66,10 66,16 L66,42 L68,24 Q68,18 73,18 Q78,18 78,24 L76,62 Q74,84 64,92 Z',
+      c.skin,
+    ),
+    line('M42,40 L42,52', 2.5),
+    line('M54,40 L54,52', 2.5),
+    line('M66,42 L66,52', 2.5),
+  ],
+
+  cag: [
+    ...glow(50, 56, 36, 30),
+    fill('M20,72 C16,56 28,46 40,48 L74,52 C86,52 92,60 90,70 C88,80 78,82 66,80 L32,80 C24,80 21,78 20,72 Z', c.skin),
+    fill(circle(80, 48, 6.5), c.skin, 3),
+    fill(circle(70, 44, 5.5), c.skin, 3),
+    fill(circle(61, 43, 5), c.skin, 3),
+    fill(circle(53, 43, 4.5), c.skin, 3),
+    fill(circle(46, 44, 4), c.skin, 3),
+  ],
+
+  timo: [
+    ...glow(50, 34, 40, 26),
+    ...childFace(50, 54, 24),
+    ...blob([circle(50, 30, 18), circle(32, 36, 12), circle(68, 36, 12), circle(38, 22, 11), circle(62, 22, 11), circle(26, 48, 8), circle(74, 48, 8)], c.hair),
+    fill(rrect(38, 80, 24, 16, 7), c.green),
+  ],
+
+  calool: [
+    fill(circle(50, 18, 14), c.skin),
+    flat('M36,14 C36,2 64,2 64,14 C58,8 42,8 36,14 Z', c.hair),
+    ...eye(45, 18, 2),
+    ...eye(55, 18, 2),
+    smile(50, 24, 4),
+    ...tube('M32,40 L20,58', 6, c.skin),
+    ...tube('M68,40 L80,58', 6, c.skin),
+    ...glow(50, 60, 20, 18),
+    fill('M32,36 C28,56 30,76 50,78 C70,76 72,56 68,36 Q50,30 32,36 Z', c.skin),
+    fill('M32,36 Q50,30 68,36 L68,46 Q50,42 32,46 Z', c.orange),
+    flat(circle(50, 62, 2.2), c.brownDark),
+    fill(rrect(32, 76, 36, 14, 4), c.blue),
+    ...tube('M40,90 L40,96', 6, c.skin),
+    ...tube('M60,90 L60,96', 6, c.skin),
+  ],
+
+  wiil: [
+    fill('M18,100 C18,80 30,74 50,74 C70,74 82,80 82,100 Z', c.orange),
+    ...childFace(50, 46, 26),
+    fill('M24,42 C22,16 78,16 76,42 C72,30 60,24 50,26 C40,24 28,30 24,42 Z', c.hair),
+  ],
+
+  gabar: [
+    fill('M18,100 C18,80 30,74 50,74 C70,74 82,80 82,100 Z', c.purple),
+    fill(ellipse(50, 46, 32, 34), c.orange),
+    fill('M26,52 C24,72 36,80 50,80 C64,80 76,72 74,52 Z', c.orange),
+    fill(ellipse(50, 50, 20, 22), c.skin),
+    ...eye(43, 48, 3),
+    ...eye(57, 48, 3),
+    smile(50, 58, 5),
+    ...cheeks(56, 11),
+    flat(circle(32, 30, 2.5), c.yellow),
+    flat(circle(68, 30, 2.5), c.yellow),
+    flat(circle(50, 18, 2.5), c.yellow),
+  ],
+
+  ayeeyo: [
+    fill('M24,50 C22,72 34,82 50,82 C66,82 78,72 76,50 Z', c.navy),
+    shoulders(c.green),
+    fill(ellipse(50, 42, 27, 29), c.navy),
+    fill(ellipse(50, 47, 15, 17), c.skin),
+    line(circle(43, 45, 5), 2.5),
+    line(circle(57, 45, 5), 2.5),
+    line('M48,45 L52,45', 2.5),
+    flat(circle(43, 45, 1.8), c.outline),
+    flat(circle(57, 45, 1.8), c.outline),
+    smile(50, 55, 5),
+    line('M37,51 Q39,53 38,56', 2),
+    line('M63,51 Q61,53 62,56', 2),
+    flat(circle(31, 30, 2.5), c.white),
+    flat(circle(69, 30, 2.5), c.white),
+    flat(circle(50, 17, 2.5), c.white),
+  ],
+
+  ilmo: [
+    fill(ellipse(50, 62, 34, 30), c.blueLight),
+    fill(circle(50, 40, 22), c.skin),
+    line('M50,18 Q56,12 52,8', 3, c.hair),
+    line('M42,40 Q45,43 48,40', 3),
+    line('M52,40 Q55,43 58,40', 3),
+    fill(ellipse(50, 50, 3.5, 2.5), c.pink, 2.5),
+    ...cheeks(46, 12),
+    fill('M18,58 Q50,46 82,58 L82,70 Q50,60 18,70 Z', c.white, 3),
+    flat(circle(36, 76, 3), c.yellow),
+    flat(circle(50, 80, 3), c.yellow),
+    flat(circle(64, 76, 3), c.yellow),
   ],
 };

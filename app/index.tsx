@@ -1,141 +1,152 @@
 import { router, type Href } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
-import Animated from 'react-native-reanimated';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useEffect, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import Geelo, { type GeeloMood } from '@/components/geelo/Geelo';
-import GameCard from '@/components/home/GameCard';
+import CategoryCard from '@/components/home/CategoryCard';
 import HomeBackground from '@/components/home/HomeBackground';
-import Icon, { type IconName } from '@/components/illustrations/Icon';
+import Welcome from '@/components/home/Welcome';
+import Icon from '@/components/illustrations/Icon';
 import StarCounter from '@/components/StarCounter';
-import { phrases, sfx } from '@/data/phrases';
+import { categoriesFor } from '@/data/categories';
+import type { Category } from '@/data/categories/types';
+import { sfx } from '@/data/phrases';
 import { unlockedItems } from '@/data/village';
-import { useBounce } from '@/hooks/useBounce';
-import { playSfx, playSound, usePlayOnOpen } from '@/hooks/useSound';
+import { useCardSize } from '@/hooks/useCardSize';
+import { playSfx } from '@/hooks/useSound';
 import { useProgress } from '@/store/progress';
-import { colors, fontSize, palette, pressedScale, radius, SCREEN_PADDING, shadows, spacing, type } from '@/theme';
+import { updateSettings, useSettings } from '@/store/settings';
+import {
+  borderWidth,
+  categoryColors,
+  colors,
+  fontSize,
+  GRID_GAP,
+  MIN_TOUCH,
+  pressedScale,
+  radius,
+  SCREEN_PADDING,
+  shadows,
+  spacing,
+  type,
+} from '@/theme';
 
-const GAMES: { label: string; icon: IconName; color: string; href: Href }[] = [
-  { label: 'Xarfaha', icon: 'letters', color: colors.xarfaha, href: '/xarfaha' },
-  { label: 'Tirinta', icon: 'abacus', color: colors.tirinta, href: '/tirinta' },
-  { label: 'Midabada', icon: 'palette', color: colors.midabada, href: '/midabada' },
+const AGES: { id: 'all' | '3-5' | '6-9'; label: string }[] = [
+  { id: 'all', label: 'Dhammaan' },
+  { id: '3-5', label: '3–5 sano' },
+  { id: '6-9', label: '6–9 sano' },
 ];
 
-// Smaller, side by side under the games.
-const EXTRAS: { label: string; icon: IconName; color: string; href: Href }[] = [
-  { label: 'Tuulada', icon: 'village', color: palette.sunsetPink, href: '/tuulada' },
-  { label: 'Sheekooyin', icon: 'book', color: colors.back, href: '/sheekooyin' },
-];
+// The welcome screen is shown once each time the app is opened.
+let welcomedThisLaunch = false;
 
-// Home: sky and sand, Geelo waving hello, the three learning games, Geelo's village and stories.
-// A small lock (top left) leads to the parent area.
+// Home: a grid of big category cards, filtered by age. Stars and Geelo's village at
+// the top; a small lock (top left corner) leads to the parent area.
 export default function Home() {
+  const [welcome, setWelcome] = useState(!welcomedThisLaunch);
   const { width, height } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const [groundY, setGroundY] = useState(height * 0.42);
-  const [mood, setMood] = useState<GeeloMood>('wave');
-  const [waves, setWaves] = useState(0);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const bubble = useBounce();
+  const { homeAge } = useSettings();
   const { stars, seenVillage } = useProgress();
+  const { cardSize } = useCardSize(2);
   const villageHasNew = unlockedItems(stars).some((i) => !seenVillage.includes(i.id));
-  usePlayOnOpen(phrases.sooDhowow.audio);
+  const categories = categoriesFor(homeAge);
 
-  const geeloSize = Math.max(120, Math.min(width * 0.45, height * 0.21, 220));
-
-  useEffect(() => {
-    bubble.popIn(400);
-    return () => clearTimeout(timer.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Tap Geelo: a happy jump, then waves again.
-  const tapGeelo = () => {
-    setMood('cheer');
-    bubble.bounce();
-    playSound(phrases.sooDhowow.audio, sfx.success);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      setMood('wave');
-      setWaves((n) => n + 1);
-    }, 1500);
-  };
-
-  // The sand starts just under Geelo's feet.
-  const onStageLayout = (e: LayoutChangeEvent) => {
-    const { y, height: h } = e.nativeEvent.layout;
-    setGroundY(insets.top + y + h - geeloSize * 0.07);
+  const open = (c: Category) => {
+    playSfx(sfx.tap);
+    if (c.kind === 'screen') router.push(c.href as Href);
+    else router.push({ pathname: '/qayb/[category]', params: { category: c.id } });
   };
 
   return (
     <View style={styles.screen}>
-      <HomeBackground width={width} height={height} groundY={groundY} />
+      <HomeBackground width={width} height={height} groundY={190} />
       <SafeAreaView style={styles.safe}>
-        <ScrollView contentContainerStyle={styles.content} bounces={false}>
-          <View style={styles.topBar}>
-            <Pressable
-              onPress={() => router.push('/waalidka')}
-              accessibilityRole="button"
-              accessibilityLabel="Waalidka"
-              hitSlop={spacing.sm}
-              style={({ pressed }) => [styles.lock, pressed && pressedScale.small]}>
-              <Icon name="lock" size={26} />
-            </Pressable>
-            <Text style={styles.logo} numberOfLines={1} adjustsFontSizeToFit>
-              Baro <Text style={styles.logoAnd}>&</Text> Ciyaar
-            </Text>
-            <StarCounter />
-          </View>
+        <View style={styles.topBar}>
+          <Pressable
+            onPress={() => router.push('/waalidka')}
+            accessibilityRole="button"
+            accessibilityLabel="Waalidka"
+            hitSlop={spacing.sm}
+            style={({ pressed }) => [styles.lock, pressed && pressedScale.small]}>
+            <Icon name="lock" size={24} />
+          </Pressable>
+          <Text style={styles.logo} numberOfLines={1} adjustsFontSizeToFit>
+            Baro <Text style={styles.logoAnd}>&</Text> Ciyaar
+          </Text>
+          <VillageButton isNew={villageHasNew} />
+          <StarCounter />
+        </View>
 
-          <View style={styles.stage} onLayout={onStageLayout}>
-            <Animated.View style={[styles.bubble, bubble.style]}>
-              <Text style={styles.bubbleText}>{phrases.sooDhowow.text}</Text>
-              <View style={styles.bubbleTail} />
-            </Animated.View>
-            <Geelo size={geeloSize} mood={mood} replay={waves} onPress={tapGeelo} />
-          </View>
-
-          <View style={styles.cards}>
-            {GAMES.map((g) => (
-              <GameCard
-                key={g.label}
-                label={g.label}
-                icon={g.icon}
-                color={g.color}
+        <View style={styles.chips}>
+          {AGES.map((a) => {
+            const on = a.id === homeAge;
+            return (
+              <Pressable
+                key={a.id}
                 onPress={() => {
                   playSfx(sfx.tap);
-                  router.push(g.href);
+                  updateSettings({ homeAge: a.id });
                 }}
-              />
-            ))}
-            <View style={styles.extras}>
-              {EXTRAS.map((g) => (
-                <GameCard
-                  key={g.label}
-                  compact
-                  label={g.label}
-                  icon={g.icon}
-                  color={g.color}
-                  isNew={g.href === '/tuulada' && villageHasNew}
-                  onPress={() => {
-                    playSfx(sfx.tap);
-                    router.push(g.href);
-                  }}
-                />
-              ))}
-            </View>
-          </View>
+                accessibilityRole="tab"
+                accessibilityState={{ selected: on }}
+                style={({ pressed }) => [styles.chip, on && styles.chipOn, pressed && pressedScale.small]}>
+                <Text style={[styles.chipText, on && styles.chipTextOn]}>{a.label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        <ScrollView contentContainerStyle={styles.grid}>
+          {categories.map((c) => (
+            <CategoryCard key={c.id} title={c.title} art={c.art} color={categoryColors[c.color]} size={cardSize} onPress={() => open(c)} />
+          ))}
         </ScrollView>
       </SafeAreaView>
+
+      {welcome ? (
+        <Welcome
+          onStart={() => {
+            welcomedThisLaunch = true;
+            setWelcome(false);
+          }}
+        />
+      ) : null}
     </View>
+  );
+}
+
+// Geelo's village: a round button with the house; a pulsing star when something new is waiting.
+function VillageButton({ isNew }: { isNew: boolean }) {
+  const scale = useSharedValue(1);
+  const starStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+
+  useEffect(() => {
+    if (isNew) scale.set(withRepeat(withTiming(1.25, { duration: 600 }), -1, true));
+  }, [isNew, scale]);
+
+  return (
+    <Pressable
+      onPress={() => {
+        playSfx(sfx.tap);
+        router.push('/tuulada');
+      }}
+      accessibilityRole="button"
+      accessibilityLabel="Tuulada Geelo"
+      style={({ pressed }) => [styles.village, pressed && pressedScale.small]}>
+      <Icon name="village" size={48} />
+      {isNew ? (
+        <Animated.View style={[styles.newStar, starStyle]}>
+          <Icon name="star" size={26} />
+        </Animated.View>
+      ) : null}
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   safe: { flex: 1 },
-  content: { flexGrow: 1, justifyContent: 'space-between', paddingBottom: spacing.lg },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -153,27 +164,39 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     opacity: 0.8,
   },
-  logo: { ...type.title, fontSize: fontSize.xl, color: colors.text, flex: 1 },
+  logo: { ...type.title, fontSize: fontSize.lg, flex: 1 },
   logoAnd: { color: colors.xarfaha },
-  stage: { alignItems: 'center', paddingTop: spacing.sm },
-  bubble: {
+  village: {
+    width: MIN_TOUCH - 8,
+    height: MIN_TOUCH - 8,
+    borderRadius: radius.round,
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.sm,
-    marginBottom: -spacing.xs,
+    borderWidth: borderWidth.regular,
+    borderColor: categoryColors.pink,
+    alignItems: 'center',
+    justifyContent: 'center',
     ...shadows.sm,
   },
-  bubbleText: { ...type.heading },
-  bubbleTail: {
-    position: 'absolute',
-    bottom: -9,
-    alignSelf: 'center',
-    width: 18,
-    height: 18,
-    backgroundColor: colors.surface,
-    transform: [{ rotate: '45deg' }],
+  newStar: { position: 'absolute', top: -spacing.sm, right: -spacing.sm },
+  chips: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: SCREEN_PADDING, paddingVertical: spacing.md },
+  chip: {
+    flex: 1,
+    minHeight: 52,
+    borderRadius: radius.round,
+    backgroundColor: colors.overlay,
+    borderWidth: borderWidth.regular,
+    borderColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  extras: { flexDirection: 'row', gap: spacing.sm + 2 },
-  cards: { gap: spacing.sm + 2, paddingHorizontal: SCREEN_PADDING, paddingTop: spacing.md },
+  chipOn: { backgroundColor: colors.star, borderColor: colors.star },
+  chipText: { ...type.label },
+  chipTextOn: { color: colors.text },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: GRID_GAP,
+    paddingHorizontal: SCREEN_PADDING,
+    paddingBottom: spacing.xl,
+  },
 });

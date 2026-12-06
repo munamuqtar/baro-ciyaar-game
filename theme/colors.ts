@@ -49,6 +49,18 @@ export const colors = {
   overlay: 'rgba(255, 255, 255, 0.85)',
 };
 
+// Home category cards (keys used in data/categories: CategoryColor).
+export const categoryColors: Record<string, string> = {
+  sunset: palette.sunset,
+  ocean: palette.ocean,
+  tree: palette.tree,
+  berry: palette.berry,
+  pink: palette.sunsetPink,
+  teal: '#00A99D',
+  gold: '#E8A400',
+  indigo: '#5C6BC0',
+};
+
 // Bright card colors (deep enough for white letters to stay readable).
 export const cardColors = [
   '#E53935', // red

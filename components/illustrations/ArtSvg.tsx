@@ -10,14 +10,16 @@ type Props = {
   height?: number; // defaults to a square
   viewBox?: string;
   tint?: string; // color for TINT parts
+  silhouette?: boolean; // one dark shape (quiz target); soft glows and shines are left out
 };
 
 // Draws a list of shapes (see shapes.ts). Touches pass through to the parent.
-function ArtSvg({ shapes, width, height = width, viewBox = '0 0 100 100', tint = colors.text }: Props) {
-  const paint = (v?: string) => (v === TINT ? tint : v);
+function ArtSvg({ shapes, width, height = width, viewBox = '0 0 100 100', tint = colors.text, silhouette }: Props) {
+  const paint = (v?: string) => (silhouette ? (v ? colors.text : v) : v === TINT ? tint : v);
+  const visible = silhouette ? shapes.filter((s) => s.opacity === undefined) : shapes;
   return (
     <Svg width={width} height={height} viewBox={viewBox} pointerEvents="none">
-      {shapes.map((s, i) => (
+      {visible.map((s, i) => (
         <Path
           key={i}
           d={s.d}

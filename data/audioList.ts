@@ -1,3 +1,4 @@
+import { ENGINE_CATEGORIES } from './categories';
 import { somaliColors } from './colors';
 import { letters } from './letters';
 import { numbers } from './numbers';
@@ -38,6 +39,11 @@ export function expectedAudio(): ExpectedAudio[] {
     }),
     ...villageItems.map((i) => ({ group: 'Tuulada Geelo (village names)', key: i.audio, say: i.word })),
     ...villageItems.map((i) => ({ group: 'Tuulada Geelo (unlocked)', key: i.found.audio, say: i.found.text })),
+    ...ENGINE_CATEGORIES.flatMap((c) => [
+      { group: `Qayb: ${c.title}`, key: c.intro.audio, say: c.intro.text },
+      ...c.items.map((i) => ({ group: `Qayb: ${c.title}`, key: i.audio, say: i.word })),
+      ...c.items.map((i) => ({ group: `Qayb: ${c.title}`, key: i.prompt.audio, say: i.prompt.text })),
+    ]),
     ...stories.flatMap((story) => [
       ...story.pages.flatMap((page, p) =>
         page.sentences.map((text, s) => ({

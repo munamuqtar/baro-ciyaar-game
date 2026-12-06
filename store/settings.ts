@@ -8,9 +8,10 @@ export type Settings = {
   sfx: boolean; // short sound effects (taps, "bloop")
   voice: boolean; // spoken letters, words and instructions
   dailyLimit: DailyLimit;
+  homeAge: 'all' | '3-5' | '6-9'; // the age chip chosen on the home screen
 };
 
-const store = createPersistedStore<Settings>('settings.v1', { sfx: true, voice: true, dailyLimit: 0 });
+const store = createPersistedStore<Settings>('settings.v1', { sfx: true, voice: true, dailyLimit: 0, homeAge: 'all' });
 
 export const getSettings = store.get;
 export const useSettings = store.use;

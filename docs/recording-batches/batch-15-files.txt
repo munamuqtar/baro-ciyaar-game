@@ -1,0 +1,13 @@
+assets/audio/categories/qoyskayga/title.mp3
+assets/audio/words/walaal-wiil.mp3
+assets/audio/words/walaal-gabar.mp3
+assets/audio/words/ayeeyo.mp3
+assets/audio/words/awoowe.mp3
+assets/audio/words/ilmo.mp3
+assets/audio/categories/qoyskayga/taabo-hooyo.mp3
+assets/audio/categories/qoyskayga/taabo-aabbe.mp3
+assets/audio/categories/qoyskayga/taabo-walaal-wiil.mp3
+assets/audio/categories/qoyskayga/taabo-walaal-gabar.mp3
+assets/audio/categories/qoyskayga/taabo-ayeeyo.mp3
+assets/audio/categories/qoyskayga/taabo-awoowe.mp3
+assets/audio/categories/qoyskayga/taabo-ilmo.mp3

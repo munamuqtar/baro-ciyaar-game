@@ -11,9 +11,11 @@ export type Progress = {
   starsByGame: Partial<Record<StarGame, number>>; // where the stars came from (for parents)
   seenVillage: string[]; // village items whose "Hambalyo!" the child has already seen
   finishedStories: string[]; // stories read to the end (shown with a ✓)
+  openedItems: Record<string, string[]>; // category id → item ids the child has opened
 };
 
-export type QuizGame = 'letters' | 'counting' | 'colors' | 'stories';
+// Category quizzes use their category id, e.g. "cat:xayawaanka".
+export type QuizGame = 'letters' | 'counting' | 'colors' | 'stories' | `cat:${string}`;
 export type StarGame = QuizGame | 'painting';
 
 const KEY = 'progress.v1';
@@ -26,6 +28,7 @@ const EMPTY: Progress = {
   starsByGame: {},
   seenVillage: [],
   finishedStories: [],
+  openedItems: {},
 };
 
 function load(): Progress {
@@ -47,6 +50,7 @@ function load(): Progress {
       starsByGame: saved.starsByGame && typeof saved.starsByGame === 'object' ? saved.starsByGame : {},
       seenVillage: Array.isArray(saved.seenVillage) ? saved.seenVillage : [],
       finishedStories: Array.isArray(saved.finishedStories) ? saved.finishedStories : [],
+      openedItems: saved.openedItems && typeof saved.openedItems === 'object' ? saved.openedItems : {},
     };
   } catch (error) {
     console.warn('Could not load progress', error);
@@ -78,6 +82,13 @@ export function addStars(count: number, game: StarGame) {
 export function markVillageSeen(itemId: string) {
   if (!state.seenVillage.includes(itemId)) {
     update({ ...state, seenVillage: [...state.seenVillage, itemId] });
+  }
+}
+
+export function markItemOpened(categoryId: string, itemId: string) {
+  const list = state.openedItems[categoryId] ?? [];
+  if (!list.includes(itemId)) {
+    update({ ...state, openedItems: { ...state.openedItems, [categoryId]: [...list, itemId] } });
   }
 }
 

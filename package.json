@@ -36,6 +36,7 @@
     "audio": "node scripts/audio.mjs",
     "audio:generate": "node scripts/generate-audio.mjs",
     "audio:split": "node scripts/split-audio.mjs",
+    "audio:batches": "node scripts/recording-batches.mjs",
     "deen:review": "node scripts/deen-review.mjs",
     "deen:check": "node scripts/deen-check.mjs",
     "deen:pdf": "node scripts/deen-pdf.mjs",

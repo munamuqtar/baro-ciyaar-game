@@ -44,7 +44,22 @@ export type IllustrationName =
   | 'aqal'
   | 'ceel'
   | 'ubax'
-  | 'dugsi';
+  | 'dugsi'
+  // Phase 8 categories (Xayawaanka, Jirkayga, Qoyskayga)
+  | 'lo'
+  | 'maroodi'
+  | 'madax'
+  | 'indho'
+  | 'san'
+  | 'af'
+  | 'gacan'
+  | 'cag'
+  | 'timo'
+  | 'calool'
+  | 'wiil'
+  | 'gabar'
+  | 'ayeeyo'
+  | 'ilmo';
 
 // Geelo's moods (drawn in components/geelo/geeloArt.ts). Listed here so
 // content files (like stories) can use them without importing components.

@@ -1,0 +1,13 @@
+assets/audio/categories/xayawaanka/title.mp3
+assets/audio/words/lo.mp3
+assets/audio/words/maroodi.mp3
+assets/audio/categories/xayawaanka/taabo-geel.mp3
+assets/audio/categories/xayawaanka/taabo-libaax.mp3
+assets/audio/categories/xayawaanka/taabo-ari.mp3
+assets/audio/categories/xayawaanka/taabo-lo.mp3
+assets/audio/categories/xayawaanka/taabo-faras.mp3
+assets/audio/categories/xayawaanka/taabo-eey.mp3
+assets/audio/categories/xayawaanka/taabo-bisad.mp3
+assets/audio/categories/xayawaanka/taabo-shimbir.mp3
+assets/audio/categories/xayawaanka/taabo-maroodi.mp3
+assets/audio/categories/xayawaanka/taabo-jiir.mp3
