@@ -44,3 +44,7 @@ example
 
 # Azure key for audio:generate (never commit)
 .env
+
+# Diinteyda: private reviewer records and printable review sheets (never in git)
+docs/private/
+docs/print/

@@ -43,6 +43,11 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
+function fail(message) {
+  console.error(message);
+  process.exit(1);
+}
+
 // "assets/audio/letters/b.mp3", "letters/b.mp3" or "letters/b" → "letters/b"
 function toKey(value) {
   return value
@@ -50,6 +55,12 @@ function toKey(value) {
     .replace(/^\.?\/?assets\/audio\//, '')
     .replace(/\.(mp3|m4a|wav|aac)$/i, '')
     .toLowerCase();
+}
+
+// Religious audio (Diinteyda) is NEVER made with text-to-speech: Arabic is recorded
+// by a person, and everything needs written permission (see data/deen/model.ts).
+for (const k of force) {
+  if (k.startsWith('deen/')) fail(`"${k}" is Diinteyda audio: it must be recorded by a person, not generated.`);
 }
 
 // ---- 1. Read the list (refresh it first) ------------------------------------
@@ -77,6 +88,7 @@ const existing = (key) => EXTS.map((ext) => join(audioDir, `${key}${ext}`)).find
 
 const todo = [];
 for (const row of rows) {
+  if (row.key.startsWith('deen/')) continue; // never generate religious audio
   if (only && row.group !== only && !force.has(row.key)) continue;
   const file = existing(row.key);
   if (force.has(row.key)) {
