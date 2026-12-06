@@ -463,17 +463,17 @@ Tip: a letter sound and its short syllable can be the same recording (e.g. `lett
 | | File | Say |
 |---|---|---|
 | ⬜ | `assets/audio/categories/qoyskayga/title.mp3` | Qoyskayga |
-| ⬜ | `assets/audio/words/walaal-wiil.mp3` | walaal |
-| ⬜ | `assets/audio/words/walaal-gabar.mp3` | walaal |
+| ⬜ | `assets/audio/words/walaalkay.mp3` | walaalkay |
+| ⬜ | `assets/audio/words/walaashay.mp3` | walaashay |
 | ⬜ | `assets/audio/words/ayeeyo.mp3` | ayeeyo |
 | ⬜ | `assets/audio/words/awoowe.mp3` | awoowe |
 | ⬜ | `assets/audio/words/ilmo.mp3` | ilmo |
-| ⬜ | `assets/audio/categories/qoyskayga/taabo-hooyo.mp3` | Taabo hooyo |
-| ⬜ | `assets/audio/categories/qoyskayga/taabo-aabbe.mp3` | Taabo aabbe |
-| ⬜ | `assets/audio/categories/qoyskayga/taabo-walaal-wiil.mp3` | Taabo walaalka |
-| ⬜ | `assets/audio/categories/qoyskayga/taabo-walaal-gabar.mp3` | Taabo walaasha |
-| ⬜ | `assets/audio/categories/qoyskayga/taabo-ayeeyo.mp3` | Taabo ayeeyo |
-| ⬜ | `assets/audio/categories/qoyskayga/taabo-awoowe.mp3` | Taabo awoowe |
+| ⬜ | `assets/audio/categories/qoyskayga/taabo-hooyo.mp3` | Taabo hooyada |
+| ⬜ | `assets/audio/categories/qoyskayga/taabo-aabbe.mp3` | Taabo aabbaha |
+| ⬜ | `assets/audio/categories/qoyskayga/taabo-walaalkay.mp3` | Taabo walaalka |
+| ⬜ | `assets/audio/categories/qoyskayga/taabo-walaashay.mp3` | Taabo walaasha |
+| ⬜ | `assets/audio/categories/qoyskayga/taabo-ayeeyo.mp3` | Taabo ayeeyada |
+| ⬜ | `assets/audio/categories/qoyskayga/taabo-awoowe.mp3` | Taabo awoowaha |
 | ⬜ | `assets/audio/categories/qoyskayga/taabo-ilmo.mp3` | Taabo ilmaha |
 
 ## Sheeko: Geelo iyo ceelka

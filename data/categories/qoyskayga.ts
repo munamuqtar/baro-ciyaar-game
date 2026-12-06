@@ -1,6 +1,6 @@
 import { item, type EngineCategory } from './types';
 
-// Qoyskayga (my family). DRAFT word list — waiting for corrections.
+// Qoyskayga (my family). Word list corrected by the owner (2026-12-06).
 const C = 'qoyskayga';
 
 export const qoyskayga: EngineCategory = {
@@ -13,12 +13,12 @@ export const qoyskayga: EngineCategory = {
   quizTarget: 'picture',
   intro: { text: 'Qoyskayga', audio: `categories/${C}/title` },
   items: [
-    item(C, 'hooyo', 'hooyo', 'hooyo', 'hooyo'),
-    item(C, 'aabbe', 'aabbe', 'aabbe', 'aabbe'),
-    item(C, 'walaal-wiil', 'walaal', 'wiil', 'walaalka', { sublabel: '(wiil)' }),
-    item(C, 'walaal-gabar', 'walaal', 'gabar', 'walaasha', { sublabel: '(gabar)' }),
-    item(C, 'ayeeyo', 'ayeeyo', 'ayeeyo', 'ayeeyo'),
-    item(C, 'awoowe', 'awoowe', 'oday', 'awoowe'),
+    item(C, 'hooyo', 'hooyo', 'hooyo', 'hooyada'),
+    item(C, 'aabbe', 'aabbe', 'aabbe', 'aabbaha'),
+    item(C, 'walaalkay', 'walaalkay', 'wiil', 'walaalka'),
+    item(C, 'walaashay', 'walaashay', 'gabar', 'walaasha'),
+    item(C, 'ayeeyo', 'ayeeyo', 'ayeeyo', 'ayeeyada'),
+    item(C, 'awoowe', 'awoowe', 'oday', 'awoowaha'),
     item(C, 'ilmo', 'ilmo', 'ilmo', 'ilmaha'),
   ],
 };

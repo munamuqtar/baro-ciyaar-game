@@ -45,4 +45,4 @@ These batches are a snapshot: after adding recordings, rebuild them so they only
 | 12 | Isku dar (syllables) 5/5: mu … yuu | 42 | 188 |
 | 13 | Qayb: Xayawaanka | 13 | 170 |
 | 14 | Qayb: Jirkayga | 19 | 198 |
-| 15 | Qayb: Qoyskayga | 13 | 148 |
+| 15 | Qayb: Qoyskayga | 13 | 162 |

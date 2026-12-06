@@ -1,6 +1,6 @@
 import { item, type EngineCategory } from './types';
 
-// Jirkayga (my body). DRAFT word list — waiting for corrections.
+// Jirkayga (my body). Word list approved by the owner (2026-12-06).
 const C = 'jirkayga';
 
 export const jirkayga: EngineCategory = {

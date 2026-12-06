@@ -1,6 +1,6 @@
 import { item, type EngineCategory } from './types';
 
-// Xayawaanka (animals). DRAFT word list — waiting for corrections.
+// Xayawaanka (animals). Word list approved by the owner (2026-12-06).
 const C = 'xayawaanka';
 
 export const xayawaanka: EngineCategory = {
