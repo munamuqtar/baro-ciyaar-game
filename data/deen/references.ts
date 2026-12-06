@@ -8,7 +8,43 @@ const inReview = (notes: string[]): Review => ({
   history: [{ status: 'in_review', by: 'developer', at: '2026-12-06', note: 'Filled from the sources; not yet checked.' }],
 });
 
+// The curriculum is Shafi'i (as taught in Somalia): Safinat an-Naja and Matn Abi
+// Shuja' are the fiqh sources; Hisn al-Muslim gives the vocalized adhkar;
+// Al-Albani is a SECONDARY reference only (his differing positions are kept in
+// the sheikh's notes, never in the children's text).
 export const REFERENCES: Reference[] = [
+  {
+    id: 'safina',
+    kind: 'book',
+    title: 'متن سفينة النجاة — Matn Safinat an-Naja',
+    author: 'سالم بن عبد الله بن سمير الحضرمي — Salim ibn Sumayr al-Hadrami',
+    edition:
+      'Digital text: usul.ai, source OpenITI (1271SalimHadrami.MatnSafinatNaja), version taiBJemAqn. No printed page numbers: "page" = page of the digital file.',
+    volume: null,
+    review: inReview([
+      'Main Shafi\'i source. The digital text has no harakat and no publisher details — please compare with a printed copy (usul.ai also has a PDF of Dar al-Minhaj, Jeddah, 1st ed. 1430).',
+      'The digital file contains ANOTHER treatise after file page 10 (it starts again with "أول ما يجب على كل مسلم…" and says the pillars are 19). That part is NOT used.',
+    ]),
+  },
+  {
+    id: 'abishuja',
+    kind: 'book',
+    title: 'متن أبي شجاع (الغاية والتقريب) — Matn Abi Shuja\'',
+    author: 'القاضي أبو شجاع أحمد بن الحسين الأصفهاني — al-Qadi Abu Shuja\' al-Asfahani',
+    edition: 'عالم الكتب — digital text: usul.ai, source "turath", version kXe8YCV2ss. Page numbers as in this edition.',
+    volume: null,
+    review: inReview(['Shafi\'i source where Safinat does not cover a point. The digital text has no harakat.', 'Edition year not given in the digital metadata.']),
+  },
+  {
+    id: 'hisn',
+    kind: 'book',
+    title: 'حصن المسلم من أذكار الكتاب والسنة — Hisn al-Muslim (Fortress of the Muslim)',
+    author: 'سعيد بن علي بن وهف القحطاني — Sa\'id ibn Wahf al-Qahtani',
+    edition:
+      'مطبعة سفير، الرياض (Safir press, Riyadh) — "ترقيم الكتاب موافق للمطبوع" (page numbers match the print). Digital text: usul.ai, source "turath", version UL6fC6YePu.',
+    volume: null,
+    review: inReview(['Vocalized: the source of the harakat for the adhkar. Cited by chapter, entry number and page.', 'Edition year not given in the digital metadata.']),
+  },
   {
     id: 'kitaab-1',
     kind: 'book',
@@ -18,10 +54,9 @@ export const REFERENCES: Reference[] = [
       'مكتبة المعارف للنشر والتوزيع، الرياض (Maktabat al-Ma\'arif, Riyadh). Digital text: usul.ai, source "turath", version v-UT59iuzu. Page numbers are those of this Arabic edition.',
     volume: null,
     review: inReview([
-      'Page numbers refer to the ARABIC original. The English translation "The Prophet\'s Prayer Described" has different page numbers.',
-      'The digital text has NO harakat on the du\'as, so the Arabic was copied without harakat. Please add them (or tell us which vocalized source to use).',
-      'The digital text has typing errors, e.g. p.133 "سبوح قدوح" and p.185 "يفغر" — please compare every text with the printed book.',
-      'Edition year not given in the digital metadata — please check the printed copy.',
+      'SECONDARY reference (not the curriculum). Where he differs from the Shafi\'i position, his view is only in the sheikh\'s notes.',
+      'Page numbers refer to the ARABIC original; the English translation has different page numbers.',
+      'The digital text has NO harakat and some typing errors (e.g. p.133 "سبوح قدوح", p.185 "يفغر").',
     ]),
   },
   {

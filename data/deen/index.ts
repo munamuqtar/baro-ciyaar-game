@@ -1,9 +1,12 @@
 // Diinteyda (my religion) — all content and rules in one place.
-// ⚠️ Structure only: every religious text is empty until it is filled from the
-// approved book and checked by the scholar (see docs/DEEN_REVIEW.md).
+// ⚠️ Draft content "in_review": copied from the sources (Safinat an-Naja, Matn Abi
+// Shuja', Hisn al-Muslim, the Qur'an; Al-Albani as secondary reference) and not yet
+// checked by the scholar. Nothing is shown to children (see docs/DEEN_REVIEW.md).
 export * from './config';
+export * from './differences';
 export * from './lessons';
 export * from './model';
 export * from './recitations';
 export * from './references';
 export * from './rules';
+export * from './sourceTexts';

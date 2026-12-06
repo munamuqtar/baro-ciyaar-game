@@ -12,14 +12,20 @@ import { runCheck } from './deen-check.mjs';
 import { loadTs, root } from './lib/load-ts.mjs';
 
 const deen = loadTs(join(root, 'data', 'deen', 'index.ts'));
-const { LESSONS, RECITATIONS, REFERENCES, CURRICULA, DEFAULT_CURRICULUM, reviewerLabel } = deen;
+const { LESSONS, RECITATIONS, REFERENCES, CURRICULA, DEFAULT_CURRICULUM, DIFFERENCES, SOURCE_QUOTES, reviewerLabel } = deen;
 
 // ---- 1. Build the sheet: sections → items → fields ---------------------------
 // field: { label, value (null = empty), kind: 'fill' | 'check', arabic?, lines? }
 const fill = (label, value, opts = {}) => ({ label, value: value ?? null, kind: 'fill', ...opts });
 const check = (label, value = null, opts = {}) => ({ label, value, kind: 'check', ...opts });
 
-const REF_NAMES = { 'kitaab-1': 'Al-Albani, Sifat Salat an-Nabi (Arabic ed.)', quran: "Qur'an (Uthmani, Quran.com)" };
+const REF_NAMES = {
+  safina: 'Safinat an-Naja',
+  abishuja: "Matn Abi Shuja'",
+  hisn: 'Hisn al-Muslim',
+  'kitaab-1': 'Al-Albani, Sifat Salat an-Nabi (secondary)',
+  quran: "Qur'an (Uthmani, Quran.com)",
+};
 const citeText = (c) =>
   [REF_NAMES[c.referenceId] ?? c.referenceId, c.chapter && (c.referenceId === 'quran' ? c.chapter : `«${c.chapter}»`), c.page && `p. ${c.page}`, c.note]
     .filter(Boolean)
@@ -149,6 +155,32 @@ sections.push({
     if (l.kind === 'recitations') fields.push(check('The list and order of recitations in section B is complete'));
     return { heading: `${l.title}  (${l.id}, age ${l.ageLevel})`, status: statusOf(l.review), intro: kindIntro[l.kind], fields };
   }),
+});
+
+// Section: where Al-Albani and the Shafi'i texts differ.
+const quoteField = (label, quote) => fill(`${label} — ${citeText(quote.citation)}`, quote.arabic, { arabic: true });
+sections.push({
+  title: "G. Differences: Al-Albani (secondary) and the Shafi'i curriculum",
+  intro:
+    "The children's lessons follow the Shafi'i position. Al-Albani's view is shown only here, for you. Where the Shafi'i texts we used do not settle the point, please write the Shafi'i position with its source.",
+  items: DIFFERENCES.map((d, i) => ({
+    heading: `${i + 1}. ${d.topic}`,
+    status: statusOf(d.review),
+    fields: [
+      quoteField("Al-Albani's position (for the sheikh only)", d.albani),
+      ...d.shafii.map((qt) => quoteField('Shafi\'i text', qt)),
+      ...(d.shafiiComplete ? [] : [fill(`Shafi'i position with its source — missing: ${d.missing}`, null, { lines: 3 })]),
+      check(`What the children's lesson does now: ${d.childText} (correct?)`),
+    ],
+  })),
+});
+
+// Section: the exact Shafi'i texts used (for reference; nothing to fill).
+const shafiiQuotes = Object.entries(SOURCE_QUOTES).filter(([id]) => id.startsWith('safina.') || (id.startsWith('abishuja.') && !id.startsWith('abishuja.name.')));
+sections.push({
+  title: "H. The Shafi'i texts used (exact quotes)",
+  intro: 'Copied by script from the digital texts (no harakat). Please compare with your printed copies.',
+  items: shafiiQuotes.map(([id, qt]) => ({ heading: `${citeText(qt.citation)}  (${id})`, fields: [fill('Text', qt.arabic, { arabic: true })] })),
 });
 
 // Section for the app owner (not the scholar): audio permissions.

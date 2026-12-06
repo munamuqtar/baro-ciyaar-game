@@ -1,14 +1,26 @@
 import { DEFAULT_CURRICULUM } from './config';
-import { draft, emptyStep, emptyText, type Citation, type Lesson, type PrayerSlot, type Posture, type Review, type Step } from './model';
+import {
+  draft,
+  emptyStep,
+  emptyText,
+  type Citation,
+  type Lesson,
+  type PrayerSlot,
+  type Posture,
+  type Review,
+  type Step,
+} from './model';
+import { SOURCE_QUOTES } from './sourceTexts';
 
-// All Diinteyda lessons.
-// Filled from Al-Albani, "Sifat Salat an-Nabi" (kitaab-1, Arabic page numbers) where
-// the book says it; everything else stays EMPTY. Filled parts are "in_review":
-// nothing here is shown to children. Somali explanations are draft translations.
+// All Diinteyda lessons. Curriculum: Shafi'i (as taught in Somalia).
+// Rulings and the order of steps come from Safinat an-Naja and Matn Abi Shuja';
+// Al-Albani is a SECONDARY reference (details the Shafi'i texts do not describe,
+// marked as such; where he differs, see differences.ts). Filled parts are
+// "in_review": nothing here is shown to children. Somali texts are drafts.
 
 const FILLED_ON = '2026-12-06';
 const DRAFT_TRANSLATION = 'Somali: draft explanation for children, based on the cited pages — sheikh to check.';
-const ALBANI_VS_SHAFII = "The Shafi'i curriculum may differ here — please write the Shafi'i position with its source.";
+const FROM_ALBANI = 'Detail taken from Al-Albani (secondary reference); the Shafi\'i texts used here do not describe it.';
 
 const inReview = (notes: string[]): Review => ({
   status: 'in_review',
@@ -18,7 +30,20 @@ const inReview = (notes: string[]): Review => ({
   history: [{ status: 'in_review', by: 'developer', at: FILLED_ON, note: 'Filled from the sources; not yet checked by the scholar.' }],
 });
 
-const albani = (page: string, chapter: string | null = null): Citation => ({ referenceId: 'kitaab-1', chapter, page, note: null });
+const c = (referenceId: string, page: string, chapter: string | null = null, note: string | null = null): Citation => ({
+  referenceId,
+  chapter,
+  page,
+  note,
+});
+const SAFINA_FILE = 'OpenITI digital text: page = file page';
+const safina = (page: string, chapter: string) => c('safina', page, chapter, SAFINA_FILE);
+const abishuja = (page: string, chapter: string | null = null) => c('abishuja', page, chapter);
+const albani = (page: string, chapter: string | null = null) => c('kitaab-1', page, chapter);
+const hisn = (page: string, chapter: string, entry: number) => c('hisn', page, chapter, `no. ${entry}`);
+
+const ARKAN = [safina('4', 'Fasl: the pillars of the prayer'), abishuja('9', 'Fasl: the pillars of the prayer')];
+const HAYAT = abishuja('9', 'Fasl: pillars, sunnahs and recommended acts of the prayer');
 
 const lesson = (
   id: string,
@@ -42,119 +67,224 @@ const lesson = (
 
 type StepFill = { title: string; somali: string; citations: Citation[]; notes?: string[] };
 
-// One lesson per position in salah, with one step filled from the book.
-function position(
-  id: string,
-  title: string,
-  posture: Posture,
-  recitationIds: string[],
-  picture: string,
-  fill: StepFill,
-): Lesson {
-  const empty = emptyStep(`${id}.1`, 1, posture, recitationIds, picture);
-  const step: Step = {
+function filledStep(id: string, order: number, posture: Posture, recitationIds: string[], picture: string, fill: StepFill): Step {
+  const empty = emptyStep(id, order, posture, recitationIds, picture);
+  return {
     ...empty,
     title: fill.title,
     explanation: { ...empty.explanation, somali: fill.somali, citations: fill.citations, review: inReview([DRAFT_TRANSLATION]) },
     review: inReview(fill.notes ?? []),
   };
-  return lesson(id, 'position', title, 'all', { steps: [step], citations: fill.citations, review: inReview([]) });
 }
 
-const prayer = (id: PrayerSlot['id']): PrayerSlot => ({
-  id,
-  name: emptyText(`salaadaha.${id}.name`, true),
-  rakahs: null,
-  citations: [],
-  review: draft(),
-});
+// One lesson per position in salah, with one step.
+function position(id: string, title: string, posture: Posture, recitationIds: string[], picture: string, fill: StepFill): Lesson {
+  return lesson(id, 'position', title, 'all', {
+    steps: [filledStep(`${id}.1`, 1, posture, recitationIds, picture, fill)],
+    citations: fill.citations,
+    review: inReview([]),
+  });
+}
 
-// One rak'ah, as the book describes it (pp.86–155).
-const RAKAH = ['qiyaam', 'rukuuc', 'ictidaal', 'sujuud', 'jalsa', 'sujuud'];
-const STRUCTURE_NOTES = [
-  'Order of positions as described in the book: one rak\'ah pp.86–155, the first tashahhud after the second rak\'ah (p.156), standing up for the third (p.177), the final tashahhud (p.183) and the salam (p.187).',
-  "The book also describes a short sitting before standing up (jalsat al-istiraha, p.154). It is not in our list of positions — add it as a position?",
-  `Qunut: the book says it was done in the five prayers only for a calamity (p.178). ${ALBANI_VS_SHAFII}`,
+// ---- Wudu (Safinat: the obligatory parts and their order; Abi Shuja': the sunnahs) ----
+const WUDU_FARD = safina('1', 'Fasl: the obligatory parts of wudu');
+const WUDU_NIYYA = safina('1', 'Fasl: the intention');
+const WUDU_FARD_AS = abishuja('3–4', 'Fasl: the obligatory parts of wudu');
+const WUDU_SUNAN = abishuja('4', 'Fasl: the sunnahs of wudu');
+
+const wuduStep = (n: number, key: string, recitationIds: string[], picture: string, fill: StepFill) =>
+  filledStep(`weyso.${key}`, n, 'wudu', recitationIds, picture, fill);
+
+const WUDU_STEPS: Step[] = [
+  wuduStep(1, 'bismillaah', ['wudu-bilow'], 'A child at a water tap, ready to start', {
+    title: 'Ku bilow magaca Alle',
+    somali: 'Ku bilow magaca Alle.',
+    citations: [WUDU_SUNAN, hisn('19', 'ch. 8: dhikr before wudu', 12)],
+    notes: ['A sunnah of wudu (Abi Shuja\' p.4).'],
+  }),
+  wuduStep(2, 'calaacalaha', [], 'A child washing both palms', {
+    title: 'Calaacalaha dhaq',
+    somali: 'Labada calaacal saddex jeer dhaq.',
+    citations: [WUDU_SUNAN],
+    notes: ['A sunnah of wudu (Abi Shuja\' p.4).'],
+  }),
+  wuduStep(3, 'afka', [], 'A child rinsing the mouth', {
+    title: 'Afka luqluq',
+    somali: 'Biyo afka ku qaado oo saddex jeer luqluq.',
+    citations: [WUDU_SUNAN],
+    notes: ['A sunnah of wudu (Abi Shuja\' p.4).'],
+  }),
+  wuduStep(4, 'sanka', [], 'A child putting water in the nose', {
+    title: 'Sanka biyo gali',
+    somali: 'Biyo sanka saddex jeer gali.',
+    citations: [WUDU_SUNAN],
+    notes: ['A sunnah of wudu (Abi Shuja\' p.4).'],
+  }),
+  wuduStep(5, 'wejiga', [], 'A child washing the face', {
+    title: 'Wejiga dhaq',
+    somali: 'Wejiga saddex jeer dhaq. Marka aad wejiga bilaabayso, qalbigaaga ku niyayso weysada.',
+    citations: [WUDU_FARD, WUDU_NIYYA, WUDU_FARD_AS],
+    notes: ['Obligatory (Safinat file p.1). The intention is in the heart, at the first washing of the face (Safinat file p.1, fasl on the intention).'],
+  }),
+  wuduStep(6, 'gacmaha', [], 'A child washing the right arm up to the elbow', {
+    title: 'Gacmaha ilaa xusulka',
+    somali: 'Gacmaha saddex jeer dhaq ilaa xusulada. Gacanta midig ka hor gacanta bidix.',
+    citations: [WUDU_FARD, WUDU_FARD_AS, WUDU_SUNAN],
+    notes: ['Obligatory (Safinat file p.1). Right before left is a sunnah (Abi Shuja\' p.4).'],
+  }),
+  wuduStep(7, 'madaxa', [], 'A child wiping the head with a wet hand', {
+    title: 'Madaxa mari',
+    somali: 'Gacan qoyan madaxa qayb ka mid ah ku mari.',
+    citations: [WUDU_FARD, WUDU_FARD_AS],
+    notes: ['Obligatory: wiping part of the head (Safinat file p.1). Abi Shuja\' p.4 lists doing each part three times as a sunnah — does that apply to the head for children\'s teaching?'],
+  }),
+  wuduStep(8, 'dhegaha', [], 'A child wiping the ears', {
+    title: 'Dhegaha mari',
+    somali: 'Dhegaha gudaha iyo dibadda ku mari biyo cusub.',
+    citations: [WUDU_SUNAN],
+    notes: ['A sunnah of wudu: inside and outside, with new water (Abi Shuja\' p.4).'],
+  }),
+  wuduStep(9, 'cagaha', [], 'A child washing the right foot up to the ankle', {
+    title: 'Cagaha dhaq',
+    somali: 'Cagaha saddex jeer dhaq ilaa canqowyada. Cagta midig ka hor cagta bidix.',
+    citations: [WUDU_FARD, WUDU_FARD_AS, WUDU_SUNAN],
+    notes: ['Obligatory (Safinat file p.1). Right before left is a sunnah (Abi Shuja\' p.4).'],
+  }),
+  wuduStep(10, 'ducada', ['wudu-dhammaad'], 'A child finished with wudu, smiling', {
+    title: 'Ducada weysada kadib',
+    somali: 'Markaad dhammayso, dheh ducada.',
+    citations: [hisn('19', 'ch. 9: dhikr after wudu', 13)],
+    notes: ['The du\'a is from Hisn al-Muslim no. 13. It is not in Safinat or Abi Shuja\'.'],
+  }),
 ];
-const structureCitations = [albani('86–155'), albani('156', 'التشهد الأول'), albani('177'), albani('183', 'التشهد الأخير'), albani('187', 'التسليم')];
+
+const WUDU_NOTES = [
+  'The six obligatory parts and their order (tartib) come from Safinat (file p.1); the ten sunnahs from Abi Shuja\' (p.4).',
+  'The texts do not say where each sunnah comes between the obligatory parts. The order here follows the order of the lists — please confirm.',
+  'Not shown to children (yet): running the fingers through a thick beard and between the fingers and toes, and doing it without pause (muwalat) — all sunnahs in Abi Shuja\' p.4.',
+  '"Saddex jeer" (three times) follows Abi Shuja\' p.4, where doing each part three times is a sunnah.',
+];
+
+// ---- The five prayers (names: Abi Shuja' p.8) --------------------------------------
+function prayer(id: PrayerSlot['id'], somali: string, rakahs: number | null, extra: Citation[] = [], notes: string[] = []): PrayerSlot {
+  const name = SOURCE_QUOTES[`abishuja.name.${id}`];
+  return {
+    id,
+    name: {
+      ...emptyText(`salaadaha.${id}.name`, true),
+      arabic: name.arabic,
+      harakat: 'none',
+      somali,
+      citations: [name.citation],
+      review: inReview(['Arabic name copied from Matn Abi Shuja\' p.8 (no harakat).', 'Somali name: draft — sheikh to check.']),
+    },
+    rakahs,
+    citations: extra,
+    review: inReview(
+      rakahs === null
+        ? ['Number of rak\'ahs: not given in Safinat or Abi Shuja\' — needs a source.', ...notes]
+        : notes,
+    ),
+  };
+}
+
+// ---- Structure of 2, 3, 4 rak'ahs -----------------------------------------------------
+const RAKAH = ['qiyaam', 'rukuuc', 'ictidaal', 'sujuud', 'jalsa', 'sujuud'];
+const STRUCTURE_CITATIONS = [...ARKAN, albani('156', 'the first tashahhud'), albani('177'), albani('183', 'the final tashahhud')];
+const STRUCTURE_NOTES = [
+  'The order of the pillars follows Safinat (file p.4) and Abi Shuja\' (p.9): ...the second sujud, the final sitting, the tashahhud, the salawat, the salam, in order (tartib).',
+  'Where the first tashahhud comes (after the second rak\'ah) and standing up for the third: from Al-Albani (secondary: p.156, p.177) — the Shafi\'i texts used here only say the first tashahhud is a sunnah.',
+  'Qunut and the short sitting before standing up: see "Differences".',
+];
 
 export const LESSONS: Lesson[] = [
-  // Wudu: not in Sifat Salat an-Nabi (it starts at the takbir) — needs another source.
   lesson('weyso', 'wudu', 'Weysada', 'all', {
-    review: { ...draft(), notes: ['Not in Sifat Salat an-Nabi (it starts at the takbir). Needs another source.'] },
+    steps: WUDU_STEPS,
+    citations: [WUDU_FARD, WUDU_FARD_AS, WUDU_SUNAN],
+    review: inReview(WUDU_NOTES),
   }),
 
-  // The 5 daily prayers. The book only says (p.156) that Subh has two rak'ahs.
   lesson('salaadaha', 'daily-prayers', 'Shanta salaadood', 'all', {
     prayers: [
-      {
-        ...prayer('subax'),
-        rakahs: 2,
-        citations: [albani('156', 'التشهد الأول')],
-        review: inReview(['p.156: "if the prayer is two rak\'ahs, like Subh". Names and the other prayers are not listed in this book — need another source.']),
-      },
-      prayer('duhur'),
-      prayer('casar'),
-      prayer('maqrib'),
-      prayer('cishaa'),
+      prayer('subax', 'Subax', 2, [albani('156', 'the first tashahhud')], [
+        'Two rak\'ahs: from Al-Albani p.156 (secondary reference) — no Shafi\'i source found in Safinat or Abi Shuja\'.',
+      ]),
+      prayer('duhur', 'Duhur', null),
+      prayer('casar', 'Casar', null),
+      prayer('maqrib', 'Maqrib', null),
+      prayer('cishaa', 'Cishaa', null),
     ],
+    citations: [abishuja('8', 'Book of the prayer')],
+    review: inReview(['The five obligatory prayers are listed in Matn Abi Shuja\' p.8 (with their times).']),
   }),
 
-  // How a 2, 3 and 4 rak'ah prayer is built.
   lesson('rakac-2', 'rakah-structure', 'Salaad laba rakcadood ah', '6-9', {
     rakahCount: 2,
     sequence: ['takbiir', ...RAKAH, ...RAKAH, 'tashahhud', 'salaanta'],
-    citations: structureCitations,
+    citations: STRUCTURE_CITATIONS,
     review: inReview(STRUCTURE_NOTES),
   }),
   lesson('rakac-3', 'rakah-structure', 'Salaad saddex rakcadood ah', '6-9', {
     rakahCount: 3,
     sequence: ['takbiir', ...RAKAH, ...RAKAH, 'tashahhud', ...RAKAH, 'tashahhud', 'salaanta'],
-    citations: structureCitations,
+    citations: STRUCTURE_CITATIONS,
     review: inReview(STRUCTURE_NOTES),
   }),
   lesson('rakac-4', 'rakah-structure', 'Salaad afar rakcadood ah', '6-9', {
     rakahCount: 4,
     sequence: ['takbiir', ...RAKAH, ...RAKAH, 'tashahhud', ...RAKAH, ...RAKAH, 'tashahhud', 'salaanta'],
-    citations: structureCitations,
-    review: inReview([...STRUCTURE_NOTES, 'In the 3rd and 4th rak\'ahs the book mentions Al-Fatiha only, sometimes a few more verses in Zuhr (p.177).']),
+    citations: STRUCTURE_CITATIONS,
+    review: inReview(STRUCTURE_NOTES),
   }),
 
-  // The positions.
+  // The positions — children's text follows the Shafi'i texts.
   position('takbiir', 'Takbiiratul-ixraam', 'takbir', ['takbiiratul-ixraam'], 'A child raising both hands for the opening takbir', {
     title: 'Takbiirka',
-    somali: 'Labada gacmood kor u qaad, faraha oo toosan, ilaa garbaha ama ilaa dhegaha. Kadib dheh takbiirka.',
-    citations: [albani('86')],
-    notes: ['The book (p.86): the hands are raised with, after or before the takbir, to the shoulders or sometimes to the ears.'],
+    somali: 'Labada gacmood kor u qaad oo dheh takbiirka.',
+    citations: [...ARKAN, HAYAT, albani('86')],
+    notes: [
+      'Takbiratul ihram is a pillar; raising the hands with it is a recommended act (Abi Shuja\' p.9).',
+      `How high the hands are raised is not described in the Shafi'i texts used here. Al-Albani (p.86): to the shoulders or the ears. ${FROM_ALBANI}`,
+    ],
   }),
   position('qiyaam', 'Istaagga (Qiyaam)', 'standing', ['istiftaax', 'tacawwudh', 'faatixa', 'suurad-gaaban'], 'A child standing on a prayer mat', {
     title: 'Istaagga',
-    somali: 'Gacanta midig saar gacanta bidix, xabadka dushiisa. Indhaha u jeedi meesha aad ku sujuudayso.',
-    citations: [albani('87–88'), albani('89')],
-    notes: [`Hands on the chest (p.88). ${ALBANI_VS_SHAFII}`],
+    somali: 'Si toos ah u istaag. Gacanta midig saar gacanta bidix.',
+    citations: [...ARKAN, HAYAT],
+    notes: ['Standing (if able) is a pillar; the right hand on the left is a recommended act (Abi Shuja\' p.9). WHERE the hands are placed: see "Differences" no. 1.'],
   }),
   position('rukuuc', 'Rukuuca', 'ruku', ['takbiir-intiqaal', 'rukuuc-dhikr'], "A child in ruku'", {
     title: 'Rukuuca',
-    somali: 'Dheh takbiirka oo foorarso. Calaacalaha jilbaha saar, faraha kala bixi, dhabarkana si siman u fidi.',
-    citations: [albani('128'), albani('129', 'صفة الركوع')],
+    somali: 'Dheh takbiirka oo foorarso. Calaacalaha jilbaha saar, dhabarkana si siman u fidi. Xoogaa ku degso.',
+    citations: [...ARKAN, HAYAT, albani('129', 'how to do ruku\'')],
+    notes: [
+      'Ruku\' and being still in it (tuma\'nina) are pillars (Safinat file p.4, Abi Shuja\' p.9).',
+      `Palms on the knees and a flat back: ${FROM_ALBANI} (p.129).`,
+    ],
   }),
   position('ictidaal', 'Ictidaalka', 'itidal', ['ictidaal-kac', 'ictidaal-taagan'], "A child standing straight after ruku'", {
     title: 'Ictidaalka',
-    somali: 'Madaxa iyo dhabarka kor u qaad ilaa aad si toos ah u istaagto.',
-    citations: [albani('135', 'الاعتدال من الركوع وما يقول فيه'), albani('136')],
-    notes: ['The book (p.136): the hands are raised when standing up from ruku\', as in the opening takbir.'],
+    somali: 'Madaxa kor u qaad ilaa aad si toos ah u istaagto. Xoogaa ku degso.',
+    citations: [...ARKAN, HAYAT],
+    notes: ['Rising, standing straight and being still in it are pillars (Safinat file p.4, Abi Shuja\' p.9). Raising the hands when rising is a recommended act (Abi Shuja\' p.9).'],
   }),
   position('sujuud', 'Sujuudda', 'sujud', ['takbiir-intiqaal', 'sujuud-dhikr'], 'A child in sujud', {
     title: 'Sujuudda',
-    somali:
-      'Dheh takbiirka oo sujuud. Dhulka dhig wejiga iyo sanka, labada calaacal, labada jilib iyo faraha cagaha. Suxulada dhulka ha dhigin.',
-    citations: [albani('139'), albani('142–143'), albani('144')],
-    notes: [`Going down: the book says hands before knees (p.140). ${ALBANI_VS_SHAFII}`],
+    somali: 'Dheh takbiirka oo sujuud. Dhulka dhig foolka, labada calaacal, labada jilib iyo faraha cagaha. Xoogaa ku degso.',
+    citations: [...ARKAN, safina('5', 'Khatima: the parts of sujud')],
+    notes: [
+      'The seven parts of sujud as listed in Safinat (file p.5). Al-Albani (p.142–143) also mentions the nose — please advise whether the children\'s text should mention it.',
+      'Which touches the ground first, hands or knees: see "Differences" no. 3.',
+    ],
   }),
   position('jalsa', 'Fadhiga labada sujuud', 'sitting-between-sujud', ['takbiir-intiqaal', 'jalsa-duco'], 'A child sitting between the two sujud', {
     title: 'Fadhiga labada sujuud',
-    somali: 'Dheh takbiirka oo madaxa kor u qaad. Ku fadhiiso cagta bidix, cagta midigna taag.',
-    citations: [albani('151', 'الرفع من السجود')],
+    somali: 'Dheh takbiirka oo madaxa kor u qaad. Ku fadhiiso cagta bidix, cagta midigna taag. Xoogaa ku degso.',
+    citations: [...ARKAN, HAYAT, albani('151', 'rising from sujud')],
+    notes: [
+      'Sitting between the sujud and being still in it are pillars; sitting on the left foot (iftirash) in all sittings except the last is a recommended act (Abi Shuja\' p.9).',
+      `The right foot upright: ${FROM_ALBANI} (p.151).`,
+    ],
   }),
   position(
     'tashahhud',
@@ -164,21 +294,26 @@ export const LESSONS: Lesson[] = [
     'A child sitting for the tashahhud',
     {
       title: 'Tashahhudka',
-      somali: 'Fadhiiso. Gacmaha bowdyaha saar. Gacanta midig, farta suulka ku xigta qiblada ugu fiiq.',
-      citations: [albani('156–157'), albani('158', 'تحريك الإصبع في التشهد'), albani('183', 'التشهد الأخير')],
+      somali:
+        'Fadhiiso, gacmahana bowdyaha saar. Gacanta bidix fidi. Gacanta midig xidh, farta suulka ku xigta mooyee: iyada ku tilmaan.',
+      citations: [...ARKAN, HAYAT, safina('6', 'Fasl: the ab\'ad of the prayer')],
       notes: [
-        `Moving the finger (p.158: "يحركها يدعو بها"). ${ALBANI_VS_SHAFII}`,
-        'Final tashahhud: sitting with tawarruk (p.183).',
+        'Hands on the thighs, the left open, the right closed except the index finger which points: recommended acts (Abi Shuja\' p.9). Iftirash in the first sitting, tawarruk in the last (Abi Shuja\' p.9).',
+        'The final sitting, the tashahhud and the salawat in it are pillars; the first tashahhud is a sunnah (Safinat file p.4 and p.6).',
+        'Moving the finger: see "Differences" no. 4.',
       ],
     },
   ),
   position('salaanta', 'Salaanta', 'salam', ['salaan'], 'A child turning the head to the right, then to the left', {
     title: 'Salaanta',
-    somali: 'Madaxa u jeedi dhanka midig oo salaan, kadibna dhanka bidix.',
-    citations: [albani('187', 'التسليم')],
+    somali: 'Madaxa u jeedi dhanka midig oo salaan. Kadibna dhanka bidix u jeedi oo salaan.',
+    citations: [...ARKAN, HAYAT, albani('187', 'the salam')],
+    notes: [
+      'The first salam is a pillar and the second is a recommended act (Abi Shuja\' p.9).',
+      `Turning the head to the right and to the left: ${FROM_ALBANI} (p.187).`,
+    ],
   }),
 
-  // All recitations and du'as of salah and wudu in one list.
   lesson('akhrinta', 'recitations', 'Waxa la akhriyo', '6-9', {
     recitationIds: [
       'takbiiratul-ixraam',
