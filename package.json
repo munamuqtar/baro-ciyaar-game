@@ -39,6 +39,7 @@
     "deen:review": "node scripts/deen-review.mjs",
     "deen:check": "node scripts/deen-check.mjs",
     "deen:pdf": "node scripts/deen-pdf.mjs",
+    "deen:sources": "node scripts/deen-sources.mjs",
     "prestart": "node scripts/audio.mjs",
     "icons": "node scripts/make-icons.mjs",
     "start": "expo start",

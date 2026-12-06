@@ -66,6 +66,7 @@ export function checkContent(
     if (!isSignedOff(t.review)) return;
     if (!t.somali) add(t.id, 'Somali text is empty.');
     if (t.needsArabic && !t.arabic) add(t.id, 'Arabic text is empty.');
+    if (t.needsArabic && t.arabic && t.harakat !== 'full') add(t.id, 'Arabic text needs full harakat before approval.');
     if (t.needsArabic && !t.transliteration) add(t.id, 'Transliteration is empty.');
     citations(t.id, t.citations, t.review.status);
   };

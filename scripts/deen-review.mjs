@@ -19,19 +19,28 @@ const { LESSONS, RECITATIONS, REFERENCES, CURRICULA, DEFAULT_CURRICULUM, reviewe
 const fill = (label, value, opts = {}) => ({ label, value: value ?? null, kind: 'fill', ...opts });
 const check = (label, value = null, opts = {}) => ({ label, value, kind: 'check', ...opts });
 
+const REF_NAMES = { 'kitaab-1': 'Al-Albani, Sifat Salat an-Nabi (Arabic ed.)', quran: "Qur'an (Uthmani, Quran.com)" };
+const citeText = (c) =>
+  [REF_NAMES[c.referenceId] ?? c.referenceId, c.chapter && (c.referenceId === 'quran' ? c.chapter : `«${c.chapter}»`), c.page && `p. ${c.page}`, c.note]
+    .filter(Boolean)
+    .join(', ');
 const citationFields = (list, what = 'Source') =>
-  list.length
-    ? list.map((c, i) =>
-        fill(`${what} ${i + 1}`, [c.referenceId, c.chapter && `ch. ${c.chapter}`, c.page && `p. ${c.page}`, c.note].filter(Boolean).join(', ')),
-      )
-    : [fill(`${what}: book, chapter and page`, null)];
+  list.length ? [fill(what, list.map(citeText).join(' · '))] : [fill(`${what}: book, chapter and page`, null)];
+
+// A note for the reviewer (questions, differences, how a text was copied).
+const note = (text) => ({ label: text, value: null, kind: 'note' });
 
 const textFields = (t, somaliLabel = 'Somali explanation for children') => [
   ...(t.needsArabic
-    ? [fill('Arabic text with full harakat', t.arabic, { arabic: true, lines: 3 }), fill('Transliteration (Latin letters)', t.transliteration, { lines: 2 })]
+    ? [
+        fill('Arabic text (copied from the source)', t.arabic, { arabic: true, lines: 3 }),
+        ...(t.arabic && t.harakat !== 'full' ? [fill('Add the full harakat to the Arabic above', null, { arabic: true, lines: 3 })] : []),
+        fill('Transliteration (Latin letters)', t.transliteration, { lines: 2 }),
+      ]
     : []),
   fill(somaliLabel, t.somali, { lines: 2 }),
   ...citationFields(t.citations),
+  ...(t.review?.notes ?? []).map(note),
 ];
 
 const audioFields = (a) => {
@@ -62,7 +71,13 @@ sections.push({
     ...REFERENCES.map((r) => ({
       heading: `Book "${r.id}"`,
       status: statusOf(r.review),
-      fields: [fill('Title', r.title), fill('Author', r.author), fill('Edition / publisher / year', r.edition), fill('Volume', r.volume)],
+      fields: [
+        fill('Title', r.title),
+        ...(r.kind === 'quran' ? [] : [fill('Author', r.author)]),
+        fill('Edition / publisher / year', r.edition),
+        ...(r.kind === 'quran' ? [] : [r.volume ? fill('Volume', r.volume) : check('Volume (if the book has more than one)')]),
+        ...r.review.notes.map(note),
+      ],
     })),
   ],
 });
@@ -78,7 +93,7 @@ sections.push({
     fields: [
       check('This slot belongs in the curriculum (keep / remove)', r.slotConfirmed ? 'confirmed' : null),
       ...textFields(r, 'Somali meaning for children'),
-      fill('How many times it is said', r.timesSaid),
+      r.timesSaid !== null ? fill('How many times it is said', r.timesSaid) : check('Said more than once? If so, write how many times'),
     ],
   })),
 });
@@ -109,11 +124,16 @@ sections.push({
           fill(`${p.id}: name in Somali`, p.name.somali),
           fill(`${p.id}: number of rak'ahs`, p.rakahs),
           ...citationFields(p.citations, `${p.id}: source`),
+          ...p.review.notes.map(note),
         );
       }
     }
     if (l.kind === 'rakah-structure') {
-      fields.push(fill(`Order of positions in a ${l.rakahCount}-rak'ah prayer`, l.sequence?.length ? l.sequence.join(' → ') : null, { lines: 4 }));
+      const titleOf = (id) => LESSONS.find((x) => x.id === id)?.title ?? id;
+      fields.push(
+        fill(`Order of positions in a ${l.rakahCount}-rak'ah prayer`, l.sequence?.length ? l.sequence.map(titleOf).join(' → ') : null, { lines: 4 }),
+        ...citationFields(l.citations),
+      );
     }
     for (const s of l.steps) {
       fields.push(
@@ -122,8 +142,10 @@ sections.push({
         ...textFields(s.explanation, `Step ${s.order}: what the child does (Somali)`),
         check(`Step ${s.order}: what is said here: ${s.recitationIds.join(', ') || '—'} (correct and complete?)`),
         check(`Step ${s.order}: picture — ${s.illustration.description} (posture correct?)`),
+        ...s.review.notes.map(note),
       );
     }
+    if (l.kind !== 'position') fields.push(...l.review.notes.map(note));
     if (l.kind === 'recitations') fields.push(check('The list and order of recitations in section B is complete'));
     return { heading: `${l.title}  (${l.id}, age ${l.ageLevel})`, status: statusOf(l.review), intro: kindIntro[l.kind], fields };
   }),
@@ -146,11 +168,16 @@ const ownerFields = ownerSection.items.flatMap((i) => i.fields).filter((f) => f.
 const toFill = allFields.filter((f) => f.kind === 'fill' && f.value === null).length;
 const toCheck = allFields.filter((f) => f.kind === 'check' && f.value === null).length;
 const date = new Date().toISOString().slice(0, 10);
+const filled = allFields.filter((f) => f.kind !== 'note' && f.value !== null).length;
+const stillEmpty = sections.flatMap((s) =>
+  s.items.flatMap((i) => i.fields.filter((f) => f.kind === 'fill' && f.value === null).map((f) => ({ item: i.heading, label: f.label }))),
+);
 
 // ---- 3. Markdown ----------------------------------------------------------------
 const mdValue = (f) =>
   f.value === null ? '' : f.arabic ? `\n\n    <p dir="rtl" lang="ar">${f.value}</p>\n` : ` ${f.value}`;
 const mdField = (f) => {
+  if (f.kind === 'note') return `  > ❓ ${f.label}`;
   const mark = f.value !== null ? '✔' : f.kind === 'fill' ? '⬜' : '☐';
   return `- ${mark} **${f.label}:**${mdValue(f)}`;
 };
@@ -160,7 +187,7 @@ let md = `# Diinteyda — review sheet for the scholar
 ⚠️ Generated by \`npm run deen:review\` from \`data/deen/\` — do not edit by hand.
 Printable version: \`npm run deen:pdf\`.
 
-**For the scholar — fields to fill from the book: ${toFill} · to check: ${toCheck}** (generated ${date})  
+**For the scholar — already filled, please check: ${filled} · still to fill: ${toFill} · to tick: ${toCheck}** (generated ${date})  
 For the app owner — audio permission fields: ${ownerFields} (section E)
 
 - ⬜ = write this from the approved book (with the page)
@@ -177,6 +204,14 @@ for (const s of sections) {
     md += i.fields.map(mdField).join('\n') + '\n\n';
   }
 }
+md += `## F. Still empty (${stillEmpty.length} fields)\n\n`;
+let lastItem = '';
+for (const e of stillEmpty) {
+  if (e.item !== lastItem) md += `\n**${e.item}**\n`;
+  md += `- ${e.label}\n`;
+  lastItem = e.item;
+}
+md += '\n';
 md += `## D. Sign-off\n\n- ☐ Reviewed by: ${reviewerLabel('sheikh-1')}\n- ⬜ Date:\n- ⬜ Signature:\n`;
 md += `\n## ${ownerSection.title}\n\n_${ownerSection.intro}_\n\n`;
 for (const i of ownerSection.items) md += `### ${i.heading}\n` + i.fields.map(mdField).join('\n') + '\n\n';
@@ -185,6 +220,7 @@ writeFileSync(join(root, 'docs', 'DEEN_REVIEW.md'), md);
 // ---- 4. Printable HTML ----------------------------------------------------------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const htmlField = (f) => {
+  if (f.kind === 'note') return `<div class="note">❓ ${esc(f.label)}</div>`;
   const box = f.kind === 'check' ? '☐' : '✎';
   const value =
     f.value !== null
@@ -216,10 +252,11 @@ const html = `<!doctype html>
   .value { padding: 2pt 4pt; background: #f4f4f4; border-radius: 4px; }
   .summary { border: 2px solid #444; padding: 6pt 8pt; border-radius: 6px; margin: 8pt 0; }
   .legend span { margin-right: 14pt; }
+  .note { margin: 3pt 0 3pt 20pt; padding: 3pt 6pt; background: #fff7e0; border-left: 3px solid #e0a800; font-size: 10pt; }
 </style></head><body>
 <h1>Diinteyda — review sheet for the scholar</h1>
 <div class="summary">
-  <div><b>For the scholar: ${toFill} fields to fill from the book, ${toCheck} to check</b> (sections A–D) — generated ${date}</div>
+  <div><b>For the scholar: ${filled} fields already filled — please check (✔); ${toFill} still to fill (✎); ${toCheck} to tick (☐)</b> — generated ${date}</div>
   <div class="legend"><span>✎ write from the approved book (with page)</span><span>☐ check and tick</span><span>✔ filled — please check</span></div>
   <div>Nothing is shown to children until it is <b>published</b> after your approval. No religious text here was written by the developer or by AI.</div>
 </div>
@@ -235,6 +272,17 @@ ${s.items
   .join('\n')}`,
   )
   .join('\n')}
+<h2>F. Still empty (${stillEmpty.length} fields)</h2>
+<div class="item">${(() => {
+  let html = '';
+  let last = '';
+  for (const e of stillEmpty) {
+    if (e.item !== last) html += `${last ? '</ul>' : ''}<b>${esc(e.item)}</b><ul>`;
+    html += `<li>${esc(e.label)}</li>`;
+    last = e.item;
+  }
+  return html + (last ? '</ul>' : '');
+})()}</div>
 <h2>D. Sign-off</h2>
 <div class="item">${[check(`Reviewed by: ${reviewerLabel('sheikh-1')}`), fill('Date', null), fill('Signature', null, { lines: 2 })].map(htmlField).join('')}</div>
 <h2 style="page-break-before: always">${esc(ownerSection.title)}</h2><div class="intro">${esc(ownerSection.intro)}</div>
@@ -244,6 +292,6 @@ ${ownerSection.items.map((i) => `<div class="item"><h3>${esc(i.heading)}</h3>${i
 mkdirSync(join(root, 'docs', 'print'), { recursive: true });
 writeFileSync(join(root, 'docs', 'print', 'DEEN_REVIEW.html'), html);
 
-console.log(`📖 docs/DEEN_REVIEW.md and docs/print/DEEN_REVIEW.html — scholar: ${toFill} to fill, ${toCheck} to check; owner: ${ownerFields} audio fields.`);
+console.log(`📖 docs/DEEN_REVIEW.md and docs/print/DEEN_REVIEW.html — scholar: ${filled} filled (to check), ${toFill} still empty, ${toCheck} to tick; owner: ${ownerFields} audio fields.`);
 const problems = runCheck({ quiet: true });
 if (problems.length) console.warn(`⚠️  ${problems.length} content problem(s) — run npm run deen:check for details.`);

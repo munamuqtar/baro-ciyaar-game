@@ -25,7 +25,7 @@ export type Review = {
   status: Status;
   reviewerId: string | Empty; // id from reviewers.ts (the app stores the role, never the private name)
   reviewedAt: string | Empty; // YYYY-MM-DD
-  notes: string | Empty; // short public-safe remark
+  notes: string[]; // remarks for the reviewer (sources, differences, doubts)
   history: ReviewEvent[];
 };
 
@@ -60,7 +60,8 @@ export type Curriculum = {
 export type DeenText = {
   id: string;
   needsArabic: boolean; // false for Somali-only instructions
-  arabic: string | Empty; // with full harakat, right-to-left
+  arabic: string | Empty; // copied exactly from the source, right-to-left
+  harakat: 'full' | 'partial' | 'none' | Empty; // harakat as found in the source (must be "full" before approval)
   transliteration: string | Empty; // Latin letters
   somali: string | Empty; // Somali explanation / meaning for children
   citations: Citation[];
@@ -152,12 +153,13 @@ export type Lesson = {
 
 // ---- Builders (empty placeholders) --------------------------------------------
 
-export const draft = (): Review => ({ status: 'draft', reviewerId: null, reviewedAt: null, notes: null, history: [] });
+export const draft = (): Review => ({ status: 'draft', reviewerId: null, reviewedAt: null, notes: [], history: [] });
 
 export const emptyText = (id: string, needsArabic = false): DeenText => ({
   id,
   needsArabic,
   arabic: null,
+  harakat: null,
   transliteration: null,
   somali: null,
   citations: [],
