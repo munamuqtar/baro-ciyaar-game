@@ -74,6 +74,7 @@ export function ProgressSection() {
           <View key={c.id} style={styles.chipsBlock}>
             <Text style={styles.label}>
               {c.title}: {opened.length} / {c.items.length}
+              {c.levels.length > 1 ? ` · Heerka ${Math.min(p.levels[c.id] ?? 1, c.levels.length)} / ${c.levels.length}` : ''}
             </Text>
             <View style={styles.chips}>
               {c.items.map((i) => (

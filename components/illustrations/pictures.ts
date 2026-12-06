@@ -20,6 +20,7 @@ import {
   type Point,
   type Shape,
 } from './shapes';
+import { animalPictures } from './pictures-animals';
 
 // ---- Reusable parts ---------------------------------------------------------
 
@@ -676,4 +677,7 @@ export const pictureArt: Record<IllustrationName, Shape[]> = {
     flat(circle(50, 80, 3), c.yellow),
     flat(circle(64, 76, 3), c.yellow),
   ],
+
+  // Xayawaanka levels 2–3 (pictures-animals.ts)
+  ...animalPictures,
 };

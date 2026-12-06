@@ -8,19 +8,21 @@ import ArrowNav from '@/components/ArrowNav';
 import Icon from '@/components/illustrations/Icon';
 import Illustration from '@/components/illustrations/Illustration';
 import ScreenHeader from '@/components/ScreenHeader';
-import { ENGINE_CATEGORIES, findEngineCategory } from '@/data/categories';
+import { ENGINE_CATEGORIES, findEngineCategory, openItems } from '@/data/categories';
 import { sfx } from '@/data/phrases';
 import { useBounce } from '@/hooks/useBounce';
 import { playSfx, playSound, usePlayOnOpen } from '@/hooks/useSound';
-import { markItemOpened } from '@/store/progress';
+import { markItemOpened, useProgress } from '@/store/progress';
 import { borderWidth, categoryColors, colors, fontSize, radius, SCREEN_PADDING, shadows, spacing, type } from '@/theme';
 
 // One item of a category, very big: tap the picture (or the word) to hear it.
 export default function CategoryItemScreen() {
   const params = useLocalSearchParams<{ category: string; item: string }>();
   const category = findEngineCategory(params.category) ?? ENGINE_CATEGORIES[0];
-  const index = Math.max(0, category.items.findIndex((i) => i.id === params.item));
-  const item = category.items[index];
+  const { levels } = useProgress();
+  const items = openItems(category, levels[category.id]); // ◀ ▶ go through the open levels only
+  const index = Math.max(0, items.findIndex((i) => i.id === params.item));
+  const item = items[index];
   const color = categoryColors[category.color];
   const { width, height } = useWindowDimensions();
   const anim = useBounce();
@@ -40,7 +42,7 @@ export default function CategoryItemScreen() {
 
   // ◀ / ▶ wrap around, so there is never a dead end.
   const goTo = (step: number) => {
-    const next = category.items[(index + step + category.items.length) % category.items.length];
+    const next = items[(index + step + items.length) % items.length];
     playSfx(sfx.tap);
     router.setParams({ item: next.id });
   };
@@ -64,7 +66,7 @@ export default function CategoryItemScreen() {
           <Icon name="speaker" size={40} tint={color} />
         </Pressable>
       </View>
-      <ArrowNav color={color} position={index + 1} total={category.items.length} onPrevious={() => goTo(-1)} onNext={() => goTo(1)} />
+      <ArrowNav color={color} position={index + 1} total={items.length} onPrevious={() => goTo(-1)} onNext={() => goTo(1)} />
     </SafeAreaView>
   );
 }

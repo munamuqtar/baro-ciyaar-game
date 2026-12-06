@@ -1,6 +1,6 @@
 import { jirkayga } from './jirkayga';
 import { qoyskayga } from './qoyskayga';
-import type { AgeGroup, Category, EngineCategory } from './types';
+import type { AgeGroup, Category, CategoryItem, EngineCategory } from './types';
 import { xayawaanka } from './xayawaanka';
 
 // Every card on the home screen, in order.
@@ -22,4 +22,14 @@ export function findEngineCategory(id: string | undefined): EngineCategory | und
 
 export function categoriesFor(age: AgeGroup | 'all'): Category[] {
   return age === 'all' ? CATEGORIES : CATEGORIES.filter((c) => c.ages.includes(age));
+}
+
+/** How many levels are open, kept inside the category's real number of levels. */
+export function clampLevels(category: EngineCategory, open: number | undefined): number {
+  return Math.min(Math.max(1, open ?? 1), category.levels.length);
+}
+
+/** The items the child can see: every item of the open levels. */
+export function openItems(category: EngineCategory, open: number | undefined): CategoryItem[] {
+  return category.levels.slice(0, clampLevels(category, open)).flat();
 }

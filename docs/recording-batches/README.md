@@ -46,3 +46,5 @@ These batches are a snapshot: after adding recordings, rebuild them so they only
 | 13 | Qayb: Xayawaanka | 13 | 170 |
 | 14 | Qayb: Jirkayga | 19 | 198 |
 | 15 | Qayb: Qoyskayga | 13 | 162 |
+| 16 | Heerarka (levels) | 4 | 67 |
+| 17 | Qayb: Xayawaanka | 33 | 415 |

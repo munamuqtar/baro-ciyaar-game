@@ -31,6 +31,7 @@ type Props = {
   promptText: string; // the question in words, e.g. "Imisa ayaa jira?"
   promptAudio: AudioKey;
   children: ReactNode; // the answer cards (use <AnswerCard />)
+  newLevel?: number; // shown on the Hambalyo! screen when the round opened a new level
 };
 
 // Geelo reacts to the child: thinks while waiting, hops when right,
@@ -40,11 +41,11 @@ const GEELO_SIZE = 104;
 
 // Shared layout for every Ciyaar quiz: header, progress dots, the prompt,
 // the answer cards, Geelo with gentle feedback — and the Hambalyo! screen at the end.
-export default function QuizScreen({ title, quiz, prompt, promptText, promptAudio, children }: Props) {
+export default function QuizScreen({ title, quiz, prompt, promptText, promptAudio, children, newLevel }: Props) {
   if (quiz.done) {
     return (
       <SafeAreaView style={styles.screen}>
-        <Celebration stars={quiz.earned} onAgain={quiz.playAgain} onHome={() => router.dismissTo('/')} />
+        <Celebration stars={quiz.earned} newLevel={newLevel} onAgain={quiz.playAgain} onHome={() => router.dismissTo('/')} />
       </SafeAreaView>
     );
   }

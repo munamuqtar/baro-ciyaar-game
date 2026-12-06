@@ -12,6 +12,8 @@ type Options<Q, C> = {
   isCorrect: (question: Q, choice: C) => boolean;
   promptAudio: (question: Q) => AudioKey; // spoken automatically for each question
   game: QuizGame; // which game the stars and finished rounds count for
+  // Called when the round is finished. Return a recording to say it instead of "Hambalyo!".
+  onFinish?: (round: Q[]) => AudioKey | undefined;
 };
 
 /**
@@ -19,7 +21,7 @@ type Options<Q, C> = {
  * one question at a time, +1 star per right answer, gentle "try again"
  * for wrong answers (never punishes), and a celebration at the end.
  */
-export function useQuizRound<Q, C>({ makeRound, isCorrect, promptAudio, game }: Options<Q, C>) {
+export function useQuizRound<Q, C>({ makeRound, isCorrect, promptAudio, game, onFinish }: Options<Q, C>) {
   const [round, setRound] = useState<Q[]>(() => makeRound());
   const [roundNumber, setRoundNumber] = useState(0);
   const [qIndex, setQIndex] = useState(0);
@@ -74,8 +76,9 @@ export function useQuizRound<Q, C>({ makeRound, isCorrect, promptAudio, game }: 
       setQIndex(next);
       if (next >= round.length) {
         finishQuizRound(game);
+        const praise = onFinish?.(round) ?? phrases.hambalyo.audio;
         playSfx(sfx.success);
-        later(() => playSound(phrases.hambalyo.audio), 500);
+        later(() => playSound(praise), 500);
       }
     }, 1700);
     return true;

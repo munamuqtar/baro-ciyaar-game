@@ -12,6 +12,7 @@ export type Progress = {
   seenVillage: string[]; // village items whose "Hambalyo!" the child has already seen
   finishedStories: string[]; // stories read to the end (shown with a ✓)
   openedItems: Record<string, string[]>; // category id → item ids the child has opened
+  levels: Record<string, number>; // category id → how many levels are open (1 when missing)
 };
 
 // Category quizzes use their category id, e.g. "cat:xayawaanka".
@@ -29,6 +30,7 @@ const EMPTY: Progress = {
   seenVillage: [],
   finishedStories: [],
   openedItems: {},
+  levels: {},
 };
 
 function load(): Progress {
@@ -51,6 +53,7 @@ function load(): Progress {
       seenVillage: Array.isArray(saved.seenVillage) ? saved.seenVillage : [],
       finishedStories: Array.isArray(saved.finishedStories) ? saved.finishedStories : [],
       openedItems: saved.openedItems && typeof saved.openedItems === 'object' ? saved.openedItems : {},
+      levels: saved.levels && typeof saved.levels === 'object' ? saved.levels : {},
     };
   } catch (error) {
     console.warn('Could not load progress', error);
@@ -90,6 +93,16 @@ export function markItemOpened(categoryId: string, itemId: string) {
   if (!list.includes(itemId)) {
     update({ ...state, openedItems: { ...state.openedItems, [categoryId]: [...list, itemId] } });
   }
+}
+
+/** How many levels of a category are open (at least 1). */
+export function openLevels(categoryId: string): number {
+  return Math.max(1, state.levels[categoryId] ?? 1);
+}
+
+/** Opens one more level of a category (when the child finished the newest one). */
+export function openNextLevel(categoryId: string) {
+  update({ ...state, levels: { ...state.levels, [categoryId]: openLevels(categoryId) + 1 } });
 }
 
 export function markStoryFinished(storyId: string) {

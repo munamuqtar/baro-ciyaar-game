@@ -1,0 +1,4 @@
+assets/audio/phrases/heer-cusub.mp3
+assets/audio/phrases/heerka-1.mp3
+assets/audio/phrases/heerka-2.mp3
+assets/audio/phrases/heerka-3.mp3

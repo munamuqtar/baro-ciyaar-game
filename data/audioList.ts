@@ -2,7 +2,7 @@ import { ENGINE_CATEGORIES } from './categories';
 import { somaliColors } from './colors';
 import { letters } from './letters';
 import { numbers } from './numbers';
-import { colorPrompt, phrases, quizPrompt } from './phrases';
+import { colorPrompt, levelPhrase, phrases, quizPrompt } from './phrases';
 import { stories } from './stories';
 import { questionAudio, sentenceAudio } from './stories/types';
 import { syllables } from './syllables';
@@ -24,7 +24,14 @@ export function expectedAudio(): ExpectedAudio[] {
       say: l.type === 'shaqal' ? l.lower : `${l.upper}a`,
     })),
     ...letters.map((l) => ({ group: 'Erayada (words)', key: l.wordAudio, say: l.word })),
-    ...Object.values(phrases).map((p) => ({ group: 'Weedho (phrases)', key: p.audio, say: p.text })),
+    ...Object.values(phrases)
+      .filter((p) => p !== phrases.heerCusub)
+      .map((p) => ({ group: 'Weedho (phrases)', key: p.audio, say: p.text })),
+    { group: 'Heerarka (levels)', key: phrases.heerCusub.audio, say: phrases.heerCusub.text },
+    ...Array.from({ length: Math.max(...ENGINE_CATEGORIES.map((c) => c.levels.length)) }, (_, i) => {
+      const p = levelPhrase(i + 1);
+      return { group: 'Heerarka (levels)', key: p.audio, say: p.text };
+    }),
     ...letters.map((l) => {
       const p = quizPrompt(l);
       return { group: 'Xarfaha Ciyaar (quiz prompts)', key: p.audio, say: p.text };

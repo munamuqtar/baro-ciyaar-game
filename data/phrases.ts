@@ -26,7 +26,13 @@ export const phrases = {
     text: 'Geelo wuu daalay, berri ayaan ciyaari doonnaa!',
     audio: 'phrases/geelo-daalay',
   }, // today's play time is over
+  heerCusub: { text: 'Hambalyo! Heer cusub ayaa kuu furmay!', audio: 'phrases/heer-cusub' }, // a new level opened
 } satisfies Record<string, Phrase>;
+
+// "Heerka 2" — the name of a level in a category (said on the level heading and the locked card).
+export function levelPhrase(level: number): Phrase {
+  return { text: `Heerka ${level}`, audio: `phrases/heerka-${level}` };
+}
 
 // "Taabo xarafka B" (or "... b") — the quiz question for one letter.
 // Capital and small sound the same, so both use one recording.

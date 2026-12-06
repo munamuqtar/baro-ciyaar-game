@@ -59,7 +59,23 @@ export type IllustrationName =
   | 'wiil'
   | 'gabar'
   | 'ayeeyo'
-  | 'ilmo';
+  | 'ilmo'
+  // Xayawaanka levels 2–3 (digaag, yaxaas and rah are shared with the letters)
+  | 'dameer'
+  | 'ido'
+  | 'geri'
+  | 'daanyeer'
+  | 'shabeel'
+  | 'dawaco'
+  | 'dhurwaa'
+  | 'mas'
+  | 'kalluun'
+  | 'bakayle'
+  | 'gorayo'
+  | 'balanbaalis'
+  | 'shinni'
+  | 'qudhaanjo'
+  | 'gorgor';
 
 // Geelo's moods (drawn in components/geelo/geeloArt.ts). Listed here so
 // content files (like stories) can use them without importing components.
