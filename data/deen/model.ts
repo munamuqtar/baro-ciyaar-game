@@ -203,3 +203,12 @@ export const emptyRecitation = (id: string, slot: string): Recitation => ({
   timesSaid: null,
   audio: [emptyAudio(`${id}.arabic-audio`, 'arabic'), emptyAudio(`${id}.somali-audio`, 'somali')],
 });
+
+/** A daily du'a (eating, home, clothes, sleep, toilet…). */
+export type DailyDua = DeenText & {
+  slot: string; // developer label, e.g. "Before eating"
+  title: string; // Somali title for children, e.g. "Ka hor cuntada"
+  question: string; // Somali quiz question, e.g. "Maxaad dhahdaa marka aad wax cunayso?"
+  extra: { label: string; textId: string }[]; // related texts (e.g. "if you forgot at the start")
+  audio: AudioAsset[]; // Arabic (recorded by a person) + Somali meaning
+};

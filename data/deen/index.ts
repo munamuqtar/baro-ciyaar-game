@@ -4,6 +4,7 @@
 // checked by the scholar. Nothing is shown to children (see docs/DEEN_REVIEW.md).
 export * from './config';
 export * from './differences';
+export * from './duas';
 export * from './lessons';
 export * from './model';
 export * from './recitations';

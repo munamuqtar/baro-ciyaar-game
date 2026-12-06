@@ -12,7 +12,7 @@ import { runCheck } from './deen-check.mjs';
 import { loadTs, root } from './lib/load-ts.mjs';
 
 const deen = loadTs(join(root, 'data', 'deen', 'index.ts'));
-const { LESSONS, RECITATIONS, REFERENCES, CURRICULA, DEFAULT_CURRICULUM, DIFFERENCES, SOURCE_QUOTES, reviewerLabel } = deen;
+const { LESSONS, RECITATIONS, REFERENCES, CURRICULA, DEFAULT_CURRICULUM, DIFFERENCES, SOURCE_QUOTES, DUAS, DUA_EXTRA_TEXTS, reviewerLabel } = deen;
 
 // ---- 1. Build the sheet: sections → items → fields ---------------------------
 // field: { label, value (null = empty), kind: 'fill' | 'check', arabic?, lines? }
@@ -23,6 +23,7 @@ const REF_NAMES = {
   safina: 'Safinat an-Naja',
   abishuja: "Matn Abi Shuja'",
   hisn: 'Hisn al-Muslim',
+  fathqarib: 'Fath al-Qarib',
   'kitaab-1': 'Al-Albani, Sifat Salat an-Nabi (secondary)',
   quran: "Qur'an (Uthmani, Quran.com)",
 };
@@ -175,8 +176,30 @@ sections.push({
   })),
 });
 
+// Section: daily du'as.
+sections.push({
+  title: "I. Daily du'as (Ducooyinka)",
+  intro: "Copied from Hisn al-Muslim. The Arabic audio will be recorded by a person. Please check the Arabic, the transliteration, the Somali meaning and the quiz question.",
+  items: DUAS.map((d) => ({
+    heading: `${d.title} — ${d.slot}  (${d.id})`,
+    status: statusOf(d.review),
+    fields: [
+      ...textFields(d, 'Somali meaning for children'),
+      check(`Quiz question for children: "${d.question}" (correct Somali?)`),
+      ...d.extra.flatMap((x) => {
+        const t = DUA_EXTRA_TEXTS[x.textId];
+        return t
+          ? [fill(`${x.label} — Arabic (${citeText(t.citation)})`, t.arabic, { arabic: true }), fill(`${x.label} — transliteration`, t.transliteration), fill(`${x.label} — Somali`, t.somali)]
+          : [];
+      }),
+    ],
+  })),
+});
+
 // Section: the exact Shafi'i texts used (for reference; nothing to fill).
-const shafiiQuotes = Object.entries(SOURCE_QUOTES).filter(([id]) => id.startsWith('safina.') || (id.startsWith('abishuja.') && !id.startsWith('abishuja.name.')));
+const shafiiQuotes = Object.entries(SOURCE_QUOTES).filter(
+  ([id]) => id.startsWith('safina.') || id.startsWith('fathqarib.') || (id.startsWith('abishuja.') && !id.startsWith('abishuja.name.')),
+);
 sections.push({
   title: "H. The Shafi'i texts used (exact quotes)",
   intro: 'Copied by script from the digital texts (no harakat). Please compare with your printed copies.',
@@ -187,6 +210,7 @@ sections.push({
 const audioAssets = [
   ...RECITATIONS.flatMap((r) => r.audio.map((a) => ({ owner: r.slot, a }))),
   ...LESSONS.flatMap((l) => l.steps.flatMap((st) => st.audio.map((a) => ({ owner: `${l.title}, step ${st.order}`, a })))),
+  ...DUAS.flatMap((d) => d.audio.map((a) => ({ owner: d.title, a }))),
 ];
 const ownerSection = {
   title: 'E. For the app owner (not the scholar): audio permissions',

@@ -36,6 +36,19 @@ export const REFERENCES: Reference[] = [
     review: inReview(['Shafi\'i source where Safinat does not cover a point. The digital text has no harakat.', 'Edition year not given in the digital metadata.']),
   },
   {
+    id: 'fathqarib',
+    kind: 'book',
+    title: 'فتح القريب المجيب في شرح ألفاظ التقريب — Fath al-Qarib (commentary on Matn Abi Shuja\')',
+    author: 'محمد بن قاسم الغزي — Ibn Qasim al-Ghazzi',
+    edition: 'الجفان والجابي للطباعة والنشر ودار ابن حزم، بيروت، الطبعة الأولى ١٤٢٥ — digital text: usul.ai, source "turath", version Q0LB8GZ5Ga. Page numbers as in this edition.',
+    volume: null,
+    review: inReview([
+      'Shafi\'i commentary, used where Safinat and Matn Abi Shuja\' do not settle a point.',
+      'Mostly without harakat; the quoted formulas are vocalized but some word endings are missing — please check.',
+      'The qunut wording is in the EDITOR\'s footnote, not in the author\'s text.',
+    ]),
+  },
+  {
     id: 'hisn',
     kind: 'book',
     title: 'حصن المسلم من أذكار الكتاب والسنة — Hisn al-Muslim (Fortress of the Muslim)',

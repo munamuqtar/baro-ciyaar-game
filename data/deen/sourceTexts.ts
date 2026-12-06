@@ -22,7 +22,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "بِسْمِ اللَّهِ",
     "citation": {
       "referenceId": "hisn",
-      "chapter": "٨ - الذكر قبل الوضوء",
+      "chapter": "٨ - الذِّكْرُ قَبْلَ الْوُضُوءِ",
       "page": "19",
       "note": "no. 12"
     },
@@ -35,7 +35,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
     "citation": {
       "referenceId": "hisn",
-      "chapter": "٩ - الذكر بعد الفراغ من الوضوء",
+      "chapter": "٩ - الذِّكْرُ بَعْدَ الْفَرَاغِ مِنَ الْوُضُوءِ",
       "page": "19",
       "note": "no. 13"
     },
@@ -50,7 +50,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "سُبْحانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلاَ إِلَهَ غَيْرُكَ",
     "citation": {
       "referenceId": "hisn",
-      "chapter": "١٦ - دعاء الاستفتاح",
+      "chapter": "١٦ - دُعَاءُ الاسْتِفْتَاحِ",
       "page": "27",
       "note": "no. 28"
     },
@@ -70,7 +70,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "سُبْحانَ رَبِّيَ الْعَظِيمِ",
     "citation": {
       "referenceId": "hisn",
-      "chapter": "١٧ - دعاء الركوع",
+      "chapter": "١٧ - دُعَاءُ الرُّكُوعِ",
       "page": "32",
       "note": "no. 33"
     },
@@ -78,7 +78,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "alsoIn": [
       {
         "referenceId": "kitaab-1",
-        "chapter": "أذكار الركوع",
+        "chapter": "dhikr of ruku'",
         "page": "132",
         "note": null
       }
@@ -90,7 +90,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ",
     "citation": {
       "referenceId": "hisn",
-      "chapter": "١٨ - دعاء الرفع من الركوع",
+      "chapter": "١٨ - دُعَاءُ الرَّفْعِ مِنَ الرُّكُوعِ",
       "page": "34",
       "note": "no. 38"
     },
@@ -98,7 +98,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "alsoIn": [
       {
         "referenceId": "kitaab-1",
-        "chapter": "الاعتدال من الركوع وما يقول فيه",
+        "chapter": "standing up from ruku'",
         "page": "135",
         "note": null
       }
@@ -110,7 +110,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثيرًا طَيِّبًا مُبارَكًا فِيهِ",
     "citation": {
       "referenceId": "hisn",
-      "chapter": "١٨ - دعاء الرفع من الركوع",
+      "chapter": "١٨ - دُعَاءُ الرَّفْعِ مِنَ الرُّكُوعِ",
       "page": "34",
       "note": "no. 39"
     },
@@ -120,7 +120,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
       {
         "citation": {
           "referenceId": "kitaab-1",
-          "chapter": "الاعتدال من الركوع وما يقول فيه",
+          "chapter": "standing up from ruku'",
           "page": "136",
           "note": null
         },
@@ -133,7 +133,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "سُبْحَانَ رَبِّيَ الأَعْلَى",
     "citation": {
       "referenceId": "hisn",
-      "chapter": "١٩ - دعاء السجود",
+      "chapter": "١٩ - دُعَاءُ السُّجُودِ",
       "page": "35",
       "note": "no. 41"
     },
@@ -141,7 +141,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "alsoIn": [
       {
         "referenceId": "kitaab-1",
-        "chapter": "أذكار السجود",
+        "chapter": "dhikr of sujud",
         "page": "145",
         "note": null
       }
@@ -153,7 +153,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي",
     "citation": {
       "referenceId": "hisn",
-      "chapter": "٢٠ - دعاء الجلسة بين السجدتين",
+      "chapter": "٢٠ - دُعَاءُ الْجلْسَةِ بَيْنَ السَّجْدَتَيْنِ",
       "page": "37",
       "note": "no. 48"
     },
@@ -163,7 +163,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
       {
         "citation": {
           "referenceId": "kitaab-1",
-          "chapter": "الأذكار بين السجدتين",
+          "chapter": "dhikr between the two sujud",
           "page": "153",
           "note": null
         },
@@ -173,30 +173,42 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "harakat": "full"
   },
   "tashahhud-hore": {
-    "arabic": "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَواتُ، وَالطَّيِّباتُ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسولُهُ",
+    "arabic": "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلوَاتُ الطَّيِّبَاتُ لِلّهِ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللهِ وبَرَكَاتُه، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللهِ الصَّالِحِينَ؛ أَشْهَدُ أَنْ لاَ إِلهَ إِلاَّ الله، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللهِ",
     "citation": {
-      "referenceId": "hisn",
-      "chapter": "٢٢ - التشهد",
-      "page": "39",
-      "note": "no. 52"
+      "referenceId": "fathqarib",
+      "chapter": "pillars of the prayer: the fullest tashahhud",
+      "page": "78",
+      "note": null
     },
     "edits": [],
-    "alsoIn": [
+    "alsoIn": [],
+    "otherWording": [
       {
-        "referenceId": "kitaab-1",
-        "chapter": "صيغ التشهد",
-        "page": "161",
-        "note": null
+        "citation": {
+          "referenceId": "hisn",
+          "chapter": "٢٢ - التَّشَهُّدُ",
+          "page": "39",
+          "note": "no. 52"
+        },
+        "arabic": "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَواتُ، وَالطَّيِّباتُ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسولُهُ"
+      },
+      {
+        "citation": {
+          "referenceId": "kitaab-1",
+          "chapter": "forms of the tashahhud",
+          "page": "161",
+          "note": null
+        },
+        "arabic": "التحيات لله والصلوات والطيبات السلام عليك أيها النبي ورحمة الله وبركاته السلام علينا وعلى عباد الله الصالحين أشهد أن لا إله إلا الله وأشهد أن محمدا عبده ورسوله"
       }
     ],
-    "otherWording": [],
     "harakat": "full"
   },
   "duco-salaanta-kahor": {
     "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَمِنْ عَذَابِ جَهَنَّمَ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ",
     "citation": {
       "referenceId": "hisn",
-      "chapter": "٢٤ - الدعاء بعد التشهد الأخير قبل السلام",
+      "chapter": "٢٤ - الدُّعَاءُ بَعْدَ التَّشَهُّدِ الأَخِيرِ قَبْلَ السَّلاَمِ",
       "page": "41",
       "note": "no. 55"
     },
@@ -206,7 +218,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
       {
         "citation": {
           "referenceId": "kitaab-1",
-          "chapter": "وجوب الاستعاذة من أربع قبل الدعاء",
+          "chapter": "seeking refuge from four things",
           "page": "182",
           "note": null
         },
@@ -219,7 +231,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
     "citation": {
       "referenceId": "hisn",
-      "chapter": "٢٣ - الصلاة على النبي ﷺ بعد التشهد",
+      "chapter": "٢٣ - الصَّلاةُ عَلَى النَّبيِّ ﷺ بَعْدَ التَّشَهُّدِ",
       "page": "39–40",
       "note": "no. 53"
     },
@@ -229,7 +241,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "alsoIn": [
       {
         "referenceId": "kitaab-1",
-        "chapter": "الصلاة على النبي ﷺ وموضعها وصيغها",
+        "chapter": "salawat on the Prophet ﷺ",
         "page": "165–166",
         "note": null
       }
@@ -238,25 +250,37 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "harakat": "full"
   },
   "tashahhud-dambe": {
-    "arabic": "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَواتُ، وَالطَّيِّباتُ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسولُهُ",
+    "arabic": "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلوَاتُ الطَّيِّبَاتُ لِلّهِ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللهِ وبَرَكَاتُه، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللهِ الصَّالِحِينَ؛ أَشْهَدُ أَنْ لاَ إِلهَ إِلاَّ الله، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللهِ",
     "citation": {
-      "referenceId": "hisn",
-      "chapter": "٢٢ - التشهد",
-      "page": "39",
-      "note": "no. 52"
+      "referenceId": "fathqarib",
+      "chapter": "pillars of the prayer: the fullest tashahhud",
+      "page": "78",
+      "note": null
     },
     "edits": [
-      "Same words as the tashahhud (Hisn al-Muslim no. 52)."
+      "Same words in the first and the final tashahhud."
     ],
-    "alsoIn": [
+    "alsoIn": [],
+    "otherWording": [
       {
-        "referenceId": "kitaab-1",
-        "chapter": "التشهد الأخير",
-        "page": "183",
-        "note": null
+        "citation": {
+          "referenceId": "hisn",
+          "chapter": "٢٢ - التَّشَهُّدُ",
+          "page": "39",
+          "note": "no. 52"
+        },
+        "arabic": "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَواتُ، وَالطَّيِّباتُ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسولُهُ"
+      },
+      {
+        "citation": {
+          "referenceId": "kitaab-1",
+          "chapter": "the final tashahhud",
+          "page": "183",
+          "note": null
+        },
+        "arabic": "التحيات لله والصلوات والطيبات السلام عليك أيها النبي ورحمة الله وبركاته السلام علينا وعلى عباد الله الصالحين أشهد أن لا إله إلا الله وأشهد أن محمدا عبده ورسوله"
       }
     ],
-    "otherWording": [],
     "harakat": "full"
   },
   "takbiiratul-ixraam": {
@@ -276,7 +300,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "أعوذ بالله من الشيطان الرجيم من همزه ونفخه ونفثه",
     "citation": {
       "referenceId": "kitaab-1",
-      "chapter": "القراءة",
+      "chapter": "reading",
       "page": "95",
       "note": null
     },
@@ -289,7 +313,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "الله أكبر",
     "citation": {
       "referenceId": "kitaab-1",
-      "chapter": "الرفع من السجود",
+      "chapter": "rising from sujud",
       "page": "151",
       "note": null
     },
@@ -302,7 +326,7 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "arabic": "السلام عليكم ورحمة الله",
     "citation": {
       "referenceId": "kitaab-1",
-      "chapter": "التسليم",
+      "chapter": "the salam",
       "page": "187",
       "note": null
     },
@@ -310,6 +334,145 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "alsoIn": [],
     "otherWording": [],
     "harakat": "none"
+  },
+  "dua.toosid": {
+    "arabic": "الْحَمْدُ للَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ",
+    "citation": {
+      "referenceId": "hisn",
+      "chapter": "١ - أَذْكَارُ الاسْتِيقَاظِ مِنَ النَّومِ",
+      "page": "12",
+      "note": "no. 1"
+    },
+    "edits": [],
+    "harakat": "full",
+    "alsoIn": [],
+    "otherWording": []
+  },
+  "dua.musqul-gelid": {
+    "arabic": "[بِسْمِ اللَّهِ] اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبْثِ وَالْخَبائِث",
+    "citation": {
+      "referenceId": "hisn",
+      "chapter": "٦ - دُعَاءُ دُخُولِ الْخَلاءِ",
+      "page": "18",
+      "note": "no. 10"
+    },
+    "edits": [],
+    "harakat": "full",
+    "alsoIn": [],
+    "otherWording": []
+  },
+  "dua.musqul-bixid": {
+    "arabic": "غُفْرَانَكَ",
+    "citation": {
+      "referenceId": "hisn",
+      "chapter": "٧ - دُعَاءُ الْخُرُوجِ مِنَ الْخَلاَءِ",
+      "page": "19",
+      "note": "no. 11"
+    },
+    "edits": [],
+    "harakat": "full",
+    "alsoIn": [],
+    "otherWording": []
+  },
+  "dua.guri-bixid": {
+    "arabic": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَاَ حَوْلَ وَلَا قُوَّةَ إِلاَّ بِاللَّهِ",
+    "citation": {
+      "referenceId": "hisn",
+      "chapter": "١٠ - الذِّكْرُ عِنْدَ الْخُرُوجِ مِنَ الْمَنْزِلِ",
+      "page": "20",
+      "note": "no. 16"
+    },
+    "edits": [],
+    "harakat": "full",
+    "alsoIn": [],
+    "otherWording": []
+  },
+  "dua.hurdo": {
+    "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+    "citation": {
+      "referenceId": "hisn",
+      "chapter": "٢٨ - أَذْكَارُ النَّوْمِ",
+      "page": "73",
+      "note": "no. 105"
+    },
+    "edits": [],
+    "harakat": "full",
+    "alsoIn": [],
+    "otherWording": []
+  },
+  "dua.cunto-kadib": {
+    "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ، مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ",
+    "citation": {
+      "referenceId": "hisn",
+      "chapter": "٧٠ - الدُّعَاءُ عِنْدَ الْفَرَاغِ مِنَ الطَّعَامِ",
+      "page": "109",
+      "note": "no. 180"
+    },
+    "edits": [],
+    "harakat": "full",
+    "alsoIn": [],
+    "otherWording": []
+  },
+  "dua.guri-gelid": {
+    "arabic": "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",
+    "citation": {
+      "referenceId": "hisn",
+      "chapter": "١١ - الذِّكْرُ عِنْدَ دُخُولِ المَنْزِلِ",
+      "page": "21",
+      "note": "no. 18"
+    },
+    "edits": [
+      "Removed the instruction at the end, «ثُمَّ لِيُسَلِّمْ عَلَى أَهْلِهِ» (it is done, not said)."
+    ],
+    "harakat": "full",
+    "alsoIn": [],
+    "otherWording": []
+  },
+  "dua.dhar": {
+    "arabic": "الْحَمْدُ للَّهِ الَّذِي كَسَانِي هَذَا (الثَّوْبَ) وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّة",
+    "citation": {
+      "referenceId": "hisn",
+      "chapter": "٢ - دُعَاءُ لُبْسِ الثَّوْبِ",
+      "page": "16–17",
+      "note": "no. 5"
+    },
+    "edits": [
+      "Joined p.16 and p.17.",
+      "Removed the \"...\" at the end (it marks that the narration continues)."
+    ],
+    "harakat": "full",
+    "alsoIn": [],
+    "otherWording": []
+  },
+  "dua.cunto-kahor": {
+    "arabic": "بِسْمِ اللَّهِ",
+    "citation": {
+      "referenceId": "hisn",
+      "chapter": "٦٩ - الدُّعَاءُ قَبْلَ الطَّعَامِ",
+      "page": "108",
+      "note": "no. 178"
+    },
+    "edits": [
+      "The words to say, taken from inside the hadith text of no. 178."
+    ],
+    "harakat": "full",
+    "alsoIn": [],
+    "otherWording": []
+  },
+  "dua.cunto-kahor-hilmaan": {
+    "arabic": "بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+    "citation": {
+      "referenceId": "hisn",
+      "chapter": "٦٩ - الدُّعَاءُ قَبْلَ الطَّعَامِ",
+      "page": "108–109",
+      "note": "no. 178"
+    },
+    "edits": [
+      "What to say if you forgot at the start — from inside the same hadith (no. 178), joined over pp.108–109."
+    ],
+    "harakat": "full",
+    "alsoIn": [],
+    "otherWording": []
   },
   "faatixa": {
     "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ مَـٰلِكِ يَوْمِ ٱلدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
@@ -388,6 +551,21 @@ export const SOURCE_TEXTS: Record<string, SourceText> = {
     "alsoIn": [],
     "otherWording": [],
     "harakat": "full"
+  },
+  "qunuut": {
+    "arabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، إِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+    "harakat": "full",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "sunnahs: qunut — editor's footnote",
+      "page": "80",
+      "note": "footnote cites Abu Dawud 1425 and al-Tirmidhi 464"
+    },
+    "edits": [
+      "The full wording is in the EDITOR's footnote (the author gives the first words and \"etc.\")."
+    ],
+    "alsoIn": [],
+    "otherWording": []
   }
 };
 
@@ -397,7 +575,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "فروض الوضوء ستة: الأول:النية ، الثاني : غسل الوجه ، الثالث: غسل اليدين مع المرفقين ، الرابع : مسح شيء من الرأس ، الخامس : غسل الرجلين مع الكعبين ، السادس :الترتيب .",
     "citation": {
       "referenceId": "safina",
-      "chapter": "فصل: فروض الوضوء",
+      "chapter": "fasl: obligatory parts of wudu",
       "page": "1",
       "note": "OpenITI digital text: page = file page, not a printed page"
     }
@@ -406,7 +584,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "النية : قصد الشيء مقترنا بفعله ، ومحلها القلب والتلفظ بها سنة ، ووقتها عند غسل أول جزء من الوجه ، والترتيب أن لا يقدم عضو على عضو .",
     "citation": {
       "referenceId": "safina",
-      "chapter": "فصل: النية",
+      "chapter": "fasl: the intention",
       "page": "1",
       "note": "OpenITI digital text: page = file page, not a printed page"
     }
@@ -415,7 +593,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "أركان الصلاة سبعة عشر : الأول النية ،الثاني تكبيرة الإحرام ، الثالث القيام على القادر في الفرض ،الرابع قراءة الفاتحة ، الخامس الركوع ، السادس الطمأنينة فية ، السابع الإعتدال ،الثامن الطمأنينة فيه ، التاسع السجود مرتين ،العاشر الطمأنينة فية ، الحادي عشر الجلوس بين السجدتين ، الثاني عشر الطمأنينة فية ،الثالث عشر التشهد الأخير ،الرابع عشر القعود فيه ،الخامس عشر : الصلاة على النبي صلى الله عليه وسلم ،السادس عشر السلام ،السابع عشر الترتيب .",
     "citation": {
       "referenceId": "safina",
-      "chapter": "فصل: أركان الصلاة",
+      "chapter": "fasl: pillars of the prayer",
       "page": "4",
       "note": "OpenITI digital text: page = file page, not a printed page"
     }
@@ -424,7 +602,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "أعضاء السجود سبعة : الجبهة وبطون الكفين والركبتان وبطون الأصابع والرجلين.",
     "citation": {
       "referenceId": "safina",
-      "chapter": "خاتمة: أعضاء السجود",
+      "chapter": "khatima: parts of sujud",
       "page": "5",
       "note": "OpenITI digital text: page = file page, not a printed page"
     }
@@ -433,7 +611,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "أبعاض الصلاة سبعة : التشهد الأول وقعوده والصلاه على النبي صلى الله عليه وسلم فيه ، والصلاه على الآل التشهد الأخير، والقنوت ،والصلاة على النبي صلى الله علية وسلم وآله فيه.",
     "citation": {
       "referenceId": "safina",
-      "chapter": "فصل: أبعاض الصلاة",
+      "chapter": "fasl: ab'ad of the prayer",
       "page": "6",
       "note": "OpenITI digital text: page = file page, not a printed page"
     }
@@ -442,7 +620,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "وسننه عشرة أشياء: التسمية وغسل الكفين قبل إدخالهما الإناء والمضمضة والاستنشاق ومسح الأذنين ظاهرهما وباطنهما بماء جديد وتخليل اللحية الكثة وتخليل أصابع اليدين والرجلين وتقديم اليمنى على اليسرى والطهارة ثلاثا ثلاثا والموالاة.",
     "citation": {
       "referenceId": "abishuja",
-      "chapter": "فصل: فروض الوضوء وسننه",
+      "chapter": "fasl: wudu, obligatory and sunnah",
       "page": "4",
       "note": null
     }
@@ -451,7 +629,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "الصلاة المفروضة خمس الظهر وأول وقتها زوال الشمسوآخره إذا صار ظل كل شيء مثله بعد ظل الزوال والعصر وأول وقتها الزيادة على ظل المثل وآخره في الاختيار إلى ظل المثلين وفي الجواز إلى غروب الشمس والمغرب ووقتها واحد وهو غروب الشمس وبمقدار مايؤذن ويتوضأ ويستر العورة ويقيم الصلاة ويصلي خمس ركعات والعشاء وأول وقتها إذا غاب الشفق الأحمر وآخره في الاختيار إلى ثلث الليل وفي الجواز إلى طلوع الفجر الثاني والصبح وأول وقتها طلوع الفجر الثاني وآخره في الاختيار إلى الأسفار وفي الجواز إلى طلوع الشمس.",
     "citation": {
       "referenceId": "abishuja",
-      "chapter": "كتاب الصلاة",
+      "chapter": "book of the prayer",
       "page": "8",
       "note": null
     }
@@ -460,7 +638,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "وأركان الصلاة ثمانية عشر ركنا النية والقيام مع القدرة وتكبيرة الإحرام وقراءة الفاتحة وبسم الله الرحمن الرحيم آية منها والركوع والطمأنينة فيه والرفع واعتدال والطمأنينة فيه والسجود والطمأنينة فيه والجلوس بين السجدتين والطمأنينة فيه والجلوس الأخير والتشهد فيه والصلاة على النبي ﷺ فيه والتسليمة الأولى ونية الخروج من الصلاة وترتيب الأركان على ما ذكرناه",
     "citation": {
       "referenceId": "abishuja",
-      "chapter": "فصل: أركان الصلاة",
+      "chapter": "fasl: pillars of the prayer",
       "page": "9",
       "note": null
     }
@@ -469,7 +647,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "وسننها قبل الدخول فيها شيئان الأذان والإقامة وبعد الدخول فيها شيئان التشهد الأول والقنوت في الصبح وفي الوتر في النصف الثاني من شهر رمضان",
     "citation": {
       "referenceId": "abishuja",
-      "chapter": "فصل: أركان الصلاة وسننها",
+      "chapter": "fasl: pillars and sunnahs of the prayer",
       "page": "9",
       "note": null
     }
@@ -478,7 +656,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "وهيأتها خمسة عشر خصلة رفع اليدين عند تكبيرة الإحرام وعند الركوع والرفع منه ووضع اليمين على الشمال والتوجه والاستعاذة والجهر في موضعه والإسرار في موضعه والتأمين وقراءة سورة بعد الفاتحة والتكبيرات عند الرفع والخفض وقول سمع الله لمن حمده ربنا لك الحمد والتسبيح في الركوع والسجود ووضع اليدين على الفخذين في الجلوس يبسط اليسرى ويقبض اليمنى إلا المسبحة فإنه يشير بها متشهدا والافتراش في جميع الجلسات والتورك في الجلسة الأخيرة والتسليمة الثانية.",
     "citation": {
       "referenceId": "abishuja",
-      "chapter": "فصل: أركان الصلاة وسننها",
+      "chapter": "fasl: pillars and sunnahs of the prayer",
       "page": "9",
       "note": null
     }
@@ -487,7 +665,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "الظهر",
     "citation": {
       "referenceId": "abishuja",
-      "chapter": "كتاب الصلاة",
+      "chapter": "book of the prayer",
       "page": "8",
       "note": null
     }
@@ -496,7 +674,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "العصر",
     "citation": {
       "referenceId": "abishuja",
-      "chapter": "كتاب الصلاة",
+      "chapter": "book of the prayer",
       "page": "8",
       "note": null
     }
@@ -505,7 +683,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "المغرب",
     "citation": {
       "referenceId": "abishuja",
-      "chapter": "كتاب الصلاة",
+      "chapter": "book of the prayer",
       "page": "8",
       "note": null
     }
@@ -514,7 +692,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "العشاء",
     "citation": {
       "referenceId": "abishuja",
-      "chapter": "كتاب الصلاة",
+      "chapter": "book of the prayer",
       "page": "8",
       "note": null
     }
@@ -523,7 +701,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "الصبح",
     "citation": {
       "referenceId": "abishuja",
-      "chapter": "كتاب الصلاة",
+      "chapter": "book of the prayer",
       "page": "8",
       "note": null
     }
@@ -541,7 +719,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "ثم يقرأ: (بسم الله الرحمن الرحيم) ولا يجهر بها",
     "citation": {
       "referenceId": "kitaab-1",
-      "chapter": "القراءة",
+      "chapter": "reading",
       "page": "95",
       "note": null
     }
@@ -559,7 +737,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "كان رفع إصبعه يحركها يدعو بها",
     "citation": {
       "referenceId": "kitaab-1",
-      "chapter": "تحريك الإصبع في التشهد",
+      "chapter": "moving the finger",
       "page": "158",
       "note": null
     }
@@ -568,7 +746,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "وعلمهم ﷺ أنواعا من صيغ التشهد:",
     "citation": {
       "referenceId": "kitaab-1",
-      "chapter": "صيغ التشهد",
+      "chapter": "forms of the tashahhud",
       "page": "161",
       "note": null
     }
@@ -577,7 +755,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "وكان ﷺ يصلي على نفسه في التشهد الأول وغيره",
     "citation": {
       "referenceId": "kitaab-1",
-      "chapter": "الصلاة على النبي ﷺ وموضعها وصيغها",
+      "chapter": "salawat on the Prophet ﷺ",
       "page": "164",
       "note": null
     }
@@ -586,7 +764,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "إذا فرغ أحدكم من التشهد [الآخر] فليستعذ بالله من أربع",
     "citation": {
       "referenceId": "kitaab-1",
-      "chapter": "وجوب الاستعاذة من أربع قبل الدعاء",
+      "chapter": "seeking refuge from four things",
       "page": "182",
       "note": null
     }
@@ -595,7 +773,7 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "كان لا يقنت فيها إلا إذا دعا لقوم أو على قوم",
     "citation": {
       "referenceId": "kitaab-1",
-      "chapter": "القنوت في الصلوات الخمس للنازلة",
+      "chapter": "qunut for a calamity",
       "page": "178",
       "note": "unnumbered part of p.178"
     }
@@ -604,8 +782,116 @@ export const SOURCE_QUOTES: Record<string, SourceQuote> = {
     "arabic": "يستوي قاعدا [على رجله اليسرى معتدلا حتى يرجع كل عظم إلى موضعه]",
     "citation": {
       "referenceId": "kitaab-1",
-      "chapter": "جلسة الاستراحة",
+      "chapter": "the short sitting",
       "page": "154",
+      "note": null
+    }
+  },
+  "fathqarib.basmala": {
+    "arabic": "(وبسم اللهِ الرحمن الرحيم آيةٌ منها) كاملة",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "pillars: Al-Fatiha",
+      "page": "76",
+      "note": null
+    }
+  },
+  "fathqarib.knees-first": {
+    "arabic": "وأكمله أن يكبر لهويه للسجود بلا رفع يديه، ويضع ركبتيه ثم يديه ثم جبهته وأنفه",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "pillars: sujud",
+      "page": "77",
+      "note": null
+    }
+  },
+  "fathqarib.salawat-least": {
+    "arabic": "وأقل الصلاة على النبي ﷺ «اللهُمَّ صَلِّ عَلَى مُحَمَّدٍ»",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "pillars: salawat",
+      "page": "78",
+      "note": null
+    }
+  },
+  "fathqarib.salam": {
+    "arabic": "وأقله «السَّلامُ عَلَيْكُمْ» مرةً واحدة؛ وأكمله «السَّلامُ عَلَيْكُمْ ورَحمَةُ اللهِ» مرتين يمينا وشمالا",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "pillars: the salam",
+      "page": "79",
+      "note": null
+    }
+  },
+  "fathqarib.rakaat-total": {
+    "arabic": "(وركعات الفرائض) أي في كل يوم وليلة في صلاة الحضر إلا يوم الجمعة (سبعةَ عشرَ ركعة).",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "number of rak'ahs",
+      "page": "86",
+      "note": null
+    }
+  },
+  "fathqarib.qunut": {
+    "arabic": "والقنوت في الصبح) أي في اعتدال الركعة الثانية منه؛ وهو لغةً الدعاء، وشرعًا ذكرٌ مخصوص، وهو «اللهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وعَافِنِي فِيمَنْ عَافَيْتَ»",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "sunnahs: qunut",
+      "page": "80",
+      "note": null
+    }
+  },
+  "fathqarib.takbir-height": {
+    "arabic": "رفع اليدين عند تكبيرة الإحرام) إلى حذو منكبيه",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "recommended acts",
+      "page": "80",
+      "note": null
+    }
+  },
+  "fathqarib.hands-place": {
+    "arabic": "ووضع اليمين على الشمال)، ويكونان تحت صدره وفوق سرته",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "recommended acts",
+      "page": "81",
+      "note": null
+    }
+  },
+  "fathqarib.taawwudh": {
+    "arabic": "(والاستعاذة) بعد التوجه. وتحصل بكل لفظ يشتمل على التعوذ؛ والأفضل «أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيمِ»",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "recommended acts: isti'adha",
+      "page": "81",
+      "note": null
+    }
+  },
+  "fathqarib.jahr": {
+    "arabic": "(والجهر في موضعه) وهو الصبح وأولتا المغرب والعشاء والجمعة والعيدان",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "recommended acts: reciting aloud",
+      "page": "81",
+      "note": null
+    }
+  },
+  "fathqarib.finger": {
+    "arabic": "(فإنه يشير بها) رافعا لها حال كونه (مُتشهدا)؛ وذلك عند قوله: «إلاَّ الله»، ولا يحركها؛ فإن حرَّكها كره، ولا تبطل صلاتُه في الأصح",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "recommended acts: the index finger",
+      "page": "82",
+      "note": null
+    }
+  },
+  "fathqarib.istiraha": {
+    "arabic": "(والافتراش في جميع الجلسات) الواقعة في الصلاة، كجلوس الاستراحة والجلوس بين السجدتين وجلوس التشهد الأول",
+    "citation": {
+      "referenceId": "fathqarib",
+      "chapter": "recommended acts: iftirash",
+      "page": "82",
       "note": null
     }
   }

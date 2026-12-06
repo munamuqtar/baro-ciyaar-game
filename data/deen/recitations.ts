@@ -69,7 +69,10 @@ export const RECITATIONS: Recitation[] = [
   }),
   fromSource('takbiiratul-ixraam', 'Opening takbir (takbiratul ihram)', {
     somali: 'Alle ayaa ka weyn wax walba.',
-    notes: ["Safinat (file p.4) and Abi Shuja' (p.9) list takbiratul ihram among the pillars of the prayer."],
+    notes: [
+      "Safinat (file p.4) and Abi Shuja' (p.9) list takbiratul ihram among the pillars of the prayer.",
+      'Left without harakat for the sheikh to vocalize by hand.',
+    ],
   }),
   fromSource('istiftaax', "Opening du'a (istiftah)", {
     transliteration: 'Subxaanaka Allaahumma wa bixamdika, wa tabaarakasmuka, wa tacaalaa jadduka, wa laa ilaaha ghayruka.',
@@ -86,6 +89,7 @@ export const RECITATIONS: Recitation[] = [
       'The Somali is simplified (the three words after "ar-rajim" are not translated one by one).',
       'Matn Abi Shuja\' (p.9) lists the isti\'adha among the recommended acts, without its wording.',
       'Hisn al-Muslim has a different ta\'awwudh inside opening du\'a no. 31 (p.30) — not used here.',
+      'Fath al-Qarib (p.81, Shafi\'i) gives a SHORTER preferred ta\'awwudh, vocalized — see section H. Should children learn that one instead?',
     ],
   }),
   fromSource('faatixa', 'Surah Al-Fatiha', {
@@ -111,6 +115,7 @@ export const RECITATIONS: Recitation[] = [
     notes: [
       'Matn Abi Shuja\' (p.9) lists the takbirs when going down and rising among the recommended acts.',
       'Al-Albani mentions it before ruku\' (p.128), going into sujud (p.139), rising from sujud (p.151) and standing for the next rak\'ah (p.177).',
+      'Left without harakat for the sheikh to vocalize by hand.',
     ],
   }),
   fromSource('rukuuc-dhikr', "Dhikr in ruku'", {
@@ -147,7 +152,8 @@ export const RECITATIONS: Recitation[] = [
     somali:
       'Salaanta, salaadaha iyo wanaagga oo dhan waxaa leh Alle. Nabadgelyo korkaaga ha ahaato Nabiyow, iyo naxariista Alle iyo barakadiisa. Nabadgelyo korkeenna ha ahaato iyo addoomaha Alle ee wanaagsan. Waxaan qirayaa inaan ilaah xaq ah jirin Alle mooyee, waxaanan qirayaa in Muxammad yahay addoonkiisa iyo Rasuulkiisa.',
     notes: [
-      'This is the tashahhud of Ibn Mas\'ud (Hisn al-Muslim no. 52; Al-Albani p.161 form no. 1). The Shafi\'i wording is not given in Safinat or Abi Shuja\' — see "Differences" no. 5.',
+      'The fullest tashahhud as given in Fath al-Qarib p.78 (Shafi\'i). Fath al-Qarib also gives the least that is enough (same page).',
+      'Some word endings in this edition have no harakat — please check every mark.',
       'Safinat (file p.6): the first tashahhud and its sitting are among the "ab\'ad" (sunnahs) of the prayer.',
     ],
   }),
@@ -155,13 +161,17 @@ export const RECITATIONS: Recitation[] = [
     transliteration: 'Attaxiyyaatu lillaah, was-salawaatu, wad-dayyibaat. Assalaamu calayka ayyuhan-nabiyyu wa raxmatullaahi wa barakaatuh. Assalaamu calaynaa wa calaa cibaadillaahis-saalixiin. Ash-hadu an laa ilaaha illallaah, wa ash-hadu anna Muxammadan cabduhu wa rasuuluh.',
     somali:
       'Salaanta, salaadaha iyo wanaagga oo dhan waxaa leh Alle. Nabadgelyo korkaaga ha ahaato Nabiyow, iyo naxariista Alle iyo barakadiisa. Nabadgelyo korkeenna ha ahaato iyo addoomaha Alle ee wanaagsan. Waxaan qirayaa inaan ilaah xaq ah jirin Alle mooyee, waxaanan qirayaa in Muxammad yahay addoonkiisa iyo Rasuulkiisa.',
-    notes: ['Safinat (file p.4) and Abi Shuja\' (p.9): the final tashahhud and sitting for it are pillars of the prayer.'],
+    notes: [
+      'Safinat (file p.4) and Abi Shuja\' (p.9): the final tashahhud and sitting for it are pillars of the prayer.',
+      'Some word endings in this edition have no harakat — please check every mark.',
+    ],
   }),
   fromSource('salawaat', 'Salawat on the Prophet ﷺ', {
     transliteration: 'Allaahumma salli calaa Muxammadin wa calaa aali Muxammad, kamaa sallayta calaa Ibraahiima wa calaa aali Ibraahiim, innaka xamiidun majiid. Allaahumma baarik calaa Muxammadin wa calaa aali Muxammad, kamaa baarakta calaa Ibraahiima wa calaa aali Ibraahiim, innaka xamiidun majiid.',
     somali:
       'Alloow, ku salli Muxammad iyo ehelka Muxammad, sidaad ugu sallisay Ibraahim iyo ehelka Ibraahim; adigu waa kan la mahadiyo ee sharafta leh. Alloow, barakee Muxammad iyo ehelka Muxammad, sidaad u barakaysay Ibraahim iyo ehelka Ibraahim; adigu waa kan la mahadiyo ee sharafta leh.',
     notes: [
+      'Fath al-Qarib (p.78) gives the least that is enough, and says the salawat on the family is a sunnah.',
       'Safinat (file p.4) and Abi Shuja\' (p.9): the salawat in the final tashahhud is a pillar. Safinat (file p.6): in the first tashahhud it is one of the "ab\'ad" (sunnahs) — see "Differences" no. 6.',
     ],
   }),
@@ -174,12 +184,22 @@ export const RECITATIONS: Recitation[] = [
       'Whether it is obligatory is a difference — see "Differences" no. 7.',
     ],
   }),
+  fromSource('qunuut', 'Qunut (in Subh)', {
+    transliteration:
+      'Allaahumma-hdinii fiiman hadayt, wa caafinii fiiman caafayt, wa tawallanii fiiman tawallayt, wa baarik lii fiimaa acdayt, wa qinii sharra maa qadayt, innaka taqdii wa laa yuqdaa calayk, wa innahu laa yadhillu man waalayt, wa laa yacizzu man caadayt, tabaarakta rabbanaa wa tacaalayt.',
+    somali:
+      'Alloow, igu hanuuni kuwaad hanuunisay; i caafi kuwaad caafisay; i daryeel kuwaad daryeeshay; ii barakee waxaad i siisay; iga ilaali sharka waxaad qaddartay. Adigu waad xukuntaa, laguma xukumo. Lama dulleeyo qofkaad daryeesho, lamana sharfo qofkaad cadow la noqoto. Rabbigayow, waad barakaysan tahay oo waad sarraysaa.',
+    notes: [
+      'Shafi\'i: qunut is a sunnah in Subh, standing after ruku\' of the second rak\'ah (Fath al-Qarib p.80; Abi Shuja\' p.9).',
+      'The author gives the first words and "etc."; this full wording is from the EDITOR\'s footnote, which cites Abu Dawud and al-Tirmidhi (narrated for qunut al-witr). Is this the wording children should learn for Subh?',
+    ],
+  }),
   fromSource('salaan', 'The salam (ending the prayer)', {
     somali: 'Nabadgelyo iyo naxariista Alle korkiinna ha ahaato.',
     timesSaid: 2,
     notes: [
       'Abi Shuja\' (p.9): the first salam is a pillar and the second salam is recommended. Al-Albani: to the right, then to the left (p.187).',
-      'No vocalized source with these exact words in the salah chapters of Hisn al-Muslim.',
+      'Fath al-Qarib (p.79, Shafi\'i) gives the least and the fullest salam, vocalized — see section H.',
     ],
   }),
 ];

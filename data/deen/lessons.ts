@@ -20,7 +20,6 @@ import { SOURCE_QUOTES } from './sourceTexts';
 
 const FILLED_ON = '2026-12-06';
 const DRAFT_TRANSLATION = 'Somali: draft explanation for children, based on the cited pages — sheikh to check.';
-const FROM_ALBANI = 'Detail taken from Al-Albani (secondary reference); the Shafi\'i texts used here do not describe it.';
 
 const inReview = (notes: string[]): Review => ({
   status: 'in_review',
@@ -39,6 +38,7 @@ const c = (referenceId: string, page: string, chapter: string | null = null, not
 const SAFINA_FILE = 'OpenITI digital text: page = file page';
 const safina = (page: string, chapter: string) => c('safina', page, chapter, SAFINA_FILE);
 const abishuja = (page: string, chapter: string | null = null) => c('abishuja', page, chapter);
+const fath = (page: string, chapter: string | null = null) => c('fathqarib', page, chapter);
 const albani = (page: string, chapter: string | null = null) => c('kitaab-1', page, chapter);
 const hisn = (page: string, chapter: string, entry: number) => c('hisn', page, chapter, `no. ${entry}`);
 
@@ -194,10 +194,42 @@ const STRUCTURE_CITATIONS = [...ARKAN, albani('156', 'the first tashahhud'), alb
 const STRUCTURE_NOTES = [
   'The order of the pillars follows Safinat (file p.4) and Abi Shuja\' (p.9): ...the second sujud, the final sitting, the tashahhud, the salawat, the salam, in order (tartib).',
   'Where the first tashahhud comes (after the second rak\'ah) and standing up for the third: from Al-Albani (secondary: p.156, p.177) — the Shafi\'i texts used here only say the first tashahhud is a sunnah.',
-  'Qunut and the short sitting before standing up: see "Differences".',
+  'Qunut (in Subh, after ruku\' of the second rak\'ah) and the short sitting before standing up (jalsat al-istiraha): see "Differences" nos. 8 and 9 — they are not yet separate steps in this order.',
 ];
 
-export const LESSONS: Lesson[] = [
+// Short summaries for children (Somali drafts, from the step texts).
+const SUMMARIES: Record<string, string> = {
+  weyso: 'Weysadu waa nadaafad aynu samayno ka hor salaadda. Waxaynu dhaqnaa wejiga, gacmaha iyo cagaha, madaxana waan marnaa.',
+  salaadaha: 'Maalin kasta waxaynu tukannaa shan salaadood: Subax, Duhur, Casar, Maqrib iyo Cishaa.',
+  'rakac-2': 'Salaad laba rakcadood ah: laba jeer ayaynu istaagnaa, rukuucnaa oo sujuudnaa. Kadib tashahhud iyo salaan.',
+  'rakac-3': 'Salaad saddex rakcadood ah: laba rakcadood kadib waan fadhiisannaa oo tashahhud akhrinnaa, kadib rakcad kale, kadib tashahhud iyo salaan.',
+  'rakac-4': 'Salaad afar rakcadood ah: laba rakcadood kadib waan fadhiisannaa oo tashahhud akhrinnaa, kadib laba rakcadood oo kale, kadib tashahhud iyo salaan.',
+  takbiir: 'Salaadda waxaynu ku bilownaa takbiirka: labada gacmood ayaynu kor u qaadnaa.',
+  qiyaam: 'Marka aynu istaagno, waxaynu akhrinnaa Suuradda Al-Faatixa.',
+  rukuuc: 'Rukuuca waxaynu u foorarsannaa, oo Alle ayaynu nazaahinnaa.',
+  ictidaal: 'Rukuuca kadib, si toos ah ayaynu u istaagnaa.',
+  sujuud: 'Sujuudda foolka iyo sanka ayaynu dhulka dhignaa, oo Alle ayaynu nazaahinnaa.',
+  jalsa: 'Labada sujuud dhexdooda waan fadhiisannaa, oo Alle ayaynu dambi dhaaf weydiisannaa.',
+  tashahhud: 'Tashahhudka waan fadhiisannaa, oo waxaynu akhrinnaa attaxiyyaatu iyo salawaadka Nabiga ﷺ.',
+  salaanta: 'Salaadda waxaynu ku dhammaynaa salaan: dhanka midig iyo dhanka bidix.',
+  akhrinta: 'Halkan waxaa ku qoran waxa aynu ku akhrinno salaadda iyo weysada.',
+};
+
+function withSummary(l: Lesson): Lesson {
+  const somali = SUMMARIES[l.id];
+  if (!somali) return l;
+  return {
+    ...l,
+    summary: {
+      ...l.summary,
+      somali,
+      citations: l.citations,
+      review: inReview(['Somali: draft summary for children, made from the step texts — sheikh to check.']),
+    },
+  };
+}
+
+const ALL_LESSONS: Lesson[] = [
   lesson('weyso', 'wudu', 'Weysada', 'all', {
     steps: WUDU_STEPS,
     citations: [WUDU_FARD, WUDU_FARD_AS, WUDU_SUNAN],
@@ -209,13 +241,16 @@ export const LESSONS: Lesson[] = [
       prayer('subax', 'Subax', 2, [albani('156', 'the first tashahhud')], [
         'Two rak\'ahs: from Al-Albani p.156 (secondary reference) — no Shafi\'i source found in Safinat or Abi Shuja\'.',
       ]),
-      prayer('duhur', 'Duhur', null),
+      prayer('duhur', 'Duhur', null, [], []),
       prayer('casar', 'Casar', null),
       prayer('maqrib', 'Maqrib', null),
       prayer('cishaa', 'Cishaa', null),
     ],
     citations: [abishuja('8', 'Book of the prayer')],
-    review: inReview(['The five obligatory prayers are listed in Matn Abi Shuja\' p.8 (with their times).']),
+    review: inReview([
+      'The five obligatory prayers are listed in Matn Abi Shuja\' p.8 (with their times).',
+      'Fath al-Qarib p.86: the obligatory prayers are 17 rak\'ahs a day in total — it does not give the number for each prayer.',
+    ]),
   }),
 
   lesson('rakac-2', 'rakah-structure', 'Salaad laba rakcadood ah', '6-9', {
@@ -240,50 +275,53 @@ export const LESSONS: Lesson[] = [
   // The positions — children's text follows the Shafi'i texts.
   position('takbiir', 'Takbiiratul-ixraam', 'takbir', ['takbiiratul-ixraam'], 'A child raising both hands for the opening takbir', {
     title: 'Takbiirka',
-    somali: 'Labada gacmood kor u qaad oo dheh takbiirka.',
-    citations: [...ARKAN, HAYAT, albani('86')],
+    somali: 'Labada gacmood kor u qaad ilaa garbaha, oo dheh takbiirka.',
+    citations: [...ARKAN, HAYAT, fath('80', 'recommended acts')],
     notes: [
-      'Takbiratul ihram is a pillar; raising the hands with it is a recommended act (Abi Shuja\' p.9).',
-      `How high the hands are raised is not described in the Shafi'i texts used here. Al-Albani (p.86): to the shoulders or the ears. ${FROM_ALBANI}`,
+      'Takbiratul ihram is a pillar; raising the hands with it is a recommended act (Abi Shuja\' p.9), up to the shoulders (Fath al-Qarib p.80).',
+      'Al-Albani (secondary, p.86) also mentions the ears — not used in the children\'s text.',
     ],
   }),
   position('qiyaam', 'Istaagga (Qiyaam)', 'standing', ['istiftaax', 'tacawwudh', 'faatixa', 'suurad-gaaban'], 'A child standing on a prayer mat', {
     title: 'Istaagga',
-    somali: 'Si toos ah u istaag. Gacanta midig saar gacanta bidix.',
-    citations: [...ARKAN, HAYAT],
-    notes: ['Standing (if able) is a pillar; the right hand on the left is a recommended act (Abi Shuja\' p.9). WHERE the hands are placed: see "Differences" no. 1.'],
+    somali: 'Si toos ah u istaag. Gacanta midig saar gacanta bidix, xabadka hoostiisa iyo xuddunta korkeeda.',
+    citations: [...ARKAN, HAYAT, fath('81', 'recommended acts')],
+    notes: ['Standing (if able) is a pillar; the right hand on the left is a recommended act (Abi Shuja\' p.9), below the chest and above the navel (Fath al-Qarib p.81). See "Differences" no. 1.'],
   }),
   position('rukuuc', 'Rukuuca', 'ruku', ['takbiir-intiqaal', 'rukuuc-dhikr'], "A child in ruku'", {
     title: 'Rukuuca',
     somali: 'Dheh takbiirka oo foorarso. Calaacalaha jilbaha saar, dhabarkana si siman u fidi. Xoogaa ku degso.',
-    citations: [...ARKAN, HAYAT, albani('129', 'how to do ruku\'')],
+    citations: [...ARKAN, HAYAT, fath('76–77', 'pillars: ruku\'')],
     notes: [
       'Ruku\' and being still in it (tuma\'nina) are pillars (Safinat file p.4, Abi Shuja\' p.9).',
-      `Palms on the knees and a flat back: ${FROM_ALBANI} (p.129).`,
+      'The fullest ruku\' — back and neck level, holding the knees with the hands: Fath al-Qarib p.77.',
     ],
   }),
-  position('ictidaal', 'Ictidaalka', 'itidal', ['ictidaal-kac', 'ictidaal-taagan'], "A child standing straight after ruku'", {
+  position('ictidaal', 'Ictidaalka', 'itidal', ['ictidaal-kac', 'ictidaal-taagan', 'qunuut'], "A child standing straight after ruku'", {
     title: 'Ictidaalka',
     somali: 'Madaxa kor u qaad ilaa aad si toos ah u istaagto. Xoogaa ku degso.',
     citations: [...ARKAN, HAYAT],
-    notes: ['Rising, standing straight and being still in it are pillars (Safinat file p.4, Abi Shuja\' p.9). Raising the hands when rising is a recommended act (Abi Shuja\' p.9).'],
+    notes: [
+      'Rising, standing straight and being still in it are pillars (Safinat file p.4, Abi Shuja\' p.9). Raising the hands when rising is a recommended act (Abi Shuja\' p.9).',
+      'In Subh, in the second rak\'ah, the qunut is said here (Fath al-Qarib p.80) — see "Differences" no. 8.',
+    ],
   }),
   position('sujuud', 'Sujuudda', 'sujud', ['takbiir-intiqaal', 'sujuud-dhikr'], 'A child in sujud', {
     title: 'Sujuudda',
-    somali: 'Dheh takbiirka oo sujuud. Dhulka dhig foolka, labada calaacal, labada jilib iyo faraha cagaha. Xoogaa ku degso.',
-    citations: [...ARKAN, safina('5', 'Khatima: the parts of sujud')],
+    somali:
+      'Dheh takbiirka oo sujuud: marka hore jilbaha dhulka dhig, kadib calaacalaha, kadib foolka iyo sanka. Faraha cagaha dhulka saar. Xoogaa ku degso.',
+    citations: [...ARKAN, safina('5', 'Khatima: the parts of sujud'), fath('77', 'pillars: sujud')],
     notes: [
-      'The seven parts of sujud as listed in Safinat (file p.5). Al-Albani (p.142–143) also mentions the nose — please advise whether the children\'s text should mention it.',
-      'Which touches the ground first, hands or knees: see "Differences" no. 3.',
+      'The seven parts of sujud: Safinat (file p.5). The fullest way — knees, then hands, then forehead and nose: Fath al-Qarib p.77. See "Differences" no. 3.',
     ],
   }),
   position('jalsa', 'Fadhiga labada sujuud', 'sitting-between-sujud', ['takbiir-intiqaal', 'jalsa-duco'], 'A child sitting between the two sujud', {
     title: 'Fadhiga labada sujuud',
     somali: 'Dheh takbiirka oo madaxa kor u qaad. Ku fadhiiso cagta bidix, cagta midigna taag. Xoogaa ku degso.',
-    citations: [...ARKAN, HAYAT, albani('151', 'rising from sujud')],
+    citations: [...ARKAN, HAYAT, fath('82', 'recommended acts: iftirash')],
     notes: [
       'Sitting between the sujud and being still in it are pillars; sitting on the left foot (iftirash) in all sittings except the last is a recommended act (Abi Shuja\' p.9).',
-      `The right foot upright: ${FROM_ALBANI} (p.151).`,
+      'Iftirash — sitting on the left foot with the right foot upright: Fath al-Qarib p.82.',
     ],
   }),
   position(
@@ -295,26 +333,26 @@ export const LESSONS: Lesson[] = [
     {
       title: 'Tashahhudka',
       somali:
-        'Fadhiiso, gacmahana bowdyaha saar. Gacanta bidix fidi. Gacanta midig xidh, farta suulka ku xigta mooyee: iyada ku tilmaan.',
-      citations: [...ARKAN, HAYAT, safina('6', 'Fasl: the ab\'ad of the prayer')],
+        'Fadhiiso, gacmahana bowdyaha saar. Gacanta bidix fidi. Gacanta midig xidh, farta suulka ku xigta mooyee: kor u qaad marka aad leedahay "illallaah", hana dhaqaajin.',
+      citations: [...ARKAN, HAYAT, safina('6', 'Fasl: the ab\'ad of the prayer'), fath('82', 'recommended acts: the index finger')],
       notes: [
         'Hands on the thighs, the left open, the right closed except the index finger which points: recommended acts (Abi Shuja\' p.9). Iftirash in the first sitting, tawarruk in the last (Abi Shuja\' p.9).',
         'The final sitting, the tashahhud and the salawat in it are pillars; the first tashahhud is a sunnah (Safinat file p.4 and p.6).',
-        'Moving the finger: see "Differences" no. 4.',
+        'The index finger is raised at "illallaah" and not moved (Fath al-Qarib p.82) — see "Differences" no. 4.',
       ],
     },
   ),
   position('salaanta', 'Salaanta', 'salam', ['salaan'], 'A child turning the head to the right, then to the left', {
     title: 'Salaanta',
     somali: 'Madaxa u jeedi dhanka midig oo salaan. Kadibna dhanka bidix u jeedi oo salaan.',
-    citations: [...ARKAN, HAYAT, albani('187', 'the salam')],
+    citations: [...ARKAN, HAYAT, fath('79', 'pillars: the salam')],
     notes: [
-      'The first salam is a pillar and the second is a recommended act (Abi Shuja\' p.9).',
-      `Turning the head to the right and to the left: ${FROM_ALBANI} (p.187).`,
+      'The first salam is a pillar and the second is a recommended act (Abi Shuja\' p.9). The fullest: twice, to the right and to the left (Fath al-Qarib p.79).',
     ],
   }),
 
   lesson('akhrinta', 'recitations', 'Waxa la akhriyo', '6-9', {
+    review: inReview(['Lists the recitations of section B in the order they are said.']),
     recitationIds: [
       'takbiiratul-ixraam',
       'istiftaax',
@@ -331,12 +369,15 @@ export const LESSONS: Lesson[] = [
       'tashahhud-dambe',
       'salawaat',
       'duco-salaanta-kahor',
+      'qunuut',
       'salaan',
       'wudu-bilow',
       'wudu-dhammaad',
     ],
   }),
 ];
+
+export const LESSONS: Lesson[] = ALL_LESSONS.map(withSummary);
 
 export function findLesson(id: string): Lesson | undefined {
   return LESSONS.find((l) => l.id === id);

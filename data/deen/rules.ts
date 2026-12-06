@@ -1,6 +1,7 @@
 // The Diinteyda content rules, as code. Used by the app (what may be shown) and
 // by `npm run deen:check` (what may be approved / published).
 import { ALLOWED_DEEN_ILLUSTRATIONS, CURRICULA, REVIEWERS } from './config';
+import { DUAS } from './duas';
 import { LESSONS } from './lessons';
 import type { AudioAsset, Citation, DeenText, Illustration, Lesson, Recitation, Review, Status } from './model';
 import { RECITATIONS } from './recitations';
@@ -139,6 +140,12 @@ export function checkContent(
       if (l.kind === 'wudu' && !l.steps.length) add(l.id, 'Published wudu lesson has no steps.');
       if (l.kind === 'rakah-structure' && !l.sequence?.length) add(l.id, 'Published lesson has no sequence of positions.');
     }
+  }
+
+  // Daily du'as
+  for (const d of DUAS) {
+    text(d);
+    d.audio.forEach(audio);
   }
 
   // Reviewers: a name may only be shown with written consent.
