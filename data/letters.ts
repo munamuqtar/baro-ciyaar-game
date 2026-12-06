@@ -43,7 +43,7 @@ export const consonants: Letter[] = [
   letter('R', 'shibbane', 'rah', 'frog'),
   letter('S', 'shibbane', 'saacad', 'clock'),
   letter('Sh', 'shibbane', 'shimbir', 'bird'),
-  letter('Dh', 'shibbane', 'dhagax', 'stone'),
+  letter('Dh', 'shibbane', 'dheg', 'ear'),
   letter('C', 'shibbane', 'caano', 'milk'),
   letter('G', 'shibbane', 'geel', 'camel'),
   letter('F', 'shibbane', 'faras', 'horse'),

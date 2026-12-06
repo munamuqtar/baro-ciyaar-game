@@ -12,7 +12,7 @@ import ScreenHeader from '@/components/ScreenHeader';
 import { findNumber, numbers, type SomaliNumber } from '@/data/numbers';
 import { phrases, sfx } from '@/data/phrases';
 import { useBounce } from '@/hooks/useBounce';
-import { playSfx, playSound, usePlayOnOpen } from '@/hooks/useSound';
+import { playSfx, playSound, playVoiceThen } from '@/hooks/useSound';
 import { markNumberOpened } from '@/store/progress';
 import {
   borderWidth,
@@ -34,7 +34,18 @@ export default function CountScreen() {
   const number = findNumber(value) ?? numbers[0];
   const color = numberColor(number.value);
   const digitAnim = useBounce();
-  usePlayOnOpen(phrases.tiriGeela.audio);
+  useEffect(() => {
+    // Say the number ("saddex"), then "Tiri geela!" (or just the phrase if the number is not recorded).
+    let cancel: (() => void) | null = null;
+    const t = setTimeout(() => {
+      cancel = playVoiceThen(number.audio, () => playSound(phrases.tiriGeela.audio));
+      if (!cancel) playSound(phrases.tiriGeela.audio);
+    }, 350);
+    return () => {
+      clearTimeout(t);
+      cancel?.();
+    };
+  }, [number.audio]);
 
   useEffect(() => {
     markNumberOpened(number.value);

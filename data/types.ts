@@ -17,7 +17,7 @@ export type IllustrationName =
   | 'rah'
   | 'saacad'
   | 'shimbir'
-  | 'dhagax'
+  | 'dheg'
   | 'caano'
   | 'geel'
   | 'faras'

@@ -214,11 +214,17 @@ export const pictureArt: Record<IllustrationName, Shape[]> = {
     ...eye(62, 44, 3.8),
   ],
 
-  dhagax: [
-    fill('M16,76 C12,58 24,42 42,40 C56,30 78,36 85,54 C92,70 82,84 64,84 L30,84 C22,84 18,82 16,76 Z', c.gray),
-    flat(ellipse(40, 54, 10, 6, -20), c.grayLight, 0.9),
-    line('M60,62 L66,70 L64,78', 3),
-    fill(ellipse(88, 86, 8, 5), c.grayDark, 3),
+  dheg: [
+    // an ear, listening (little sound waves next to it)
+    fill(
+      'M30,34 C30,14 50,6 64,10 C80,15 86,32 80,48 C76,58 66,62 63,72 C60,84 52,92 42,90 C34,88 32,80 36,74 L28,66 C24,56 30,46 30,34 Z',
+      c.tan,
+    ),
+    line('M44,36 C46,22 66,22 68,36 C69,48 58,50 56,60', 4, c.brownDark),
+    line('M48,48 C54,46 57,54 52,58', 3.5, c.brownDark),
+    shine(46, 20, 6, 3, -25),
+    line('M84,64 Q90,70 86,78', 3.5, c.blue),
+    line('M90,56 Q100,70 92,86', 3.5, c.blue),
   ],
 
   caano: [
